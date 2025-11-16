@@ -1,0 +1,200 @@
+{
+  "existingTableCount": 54,
+  "proposedTableCount": 20,
+  "tablesToRename": [
+    {
+      "from": "core_tenants",
+      "to": "tenant_accounts",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "core_contacts",
+      "to": "tenant_contacts",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "core_users",
+      "to": "tenant_users",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "config_tenant_settings",
+      "to": "tenant_settings",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "pricing_tiers",
+      "to": "subscription_plans",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "pricing_subscriptions",
+      "to": "subscription_tenants",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "billing_transactions",
+      "to": "billing_payments",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "usage_events",
+      "to": "usage_metrics",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "audit_log",
+      "to": "system_audit_log",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "config_feature_flags",
+      "to": "system_feature_flags",
+      "reason": "Standardize naming"
+    },
+    {
+      "from": "notifications",
+      "to": "system_notifications",
+      "reason": "Standardize naming"
+    }
+  ],
+  "tablesToCreate": [
+    {
+      "name": "tenant_addresses",
+      "description": "Normalized addresses"
+    },
+    {
+      "name": "tenant_bar_associations",
+      "description": "Bar associations"
+    },
+    {
+      "name": "tenant_integrations",
+      "description": "Third-party integrations"
+    },
+    {
+      "name": "subscription_plan_features",
+      "description": "Plan features"
+    },
+    {
+      "name": "subscription_history",
+      "description": "Subscription audit trail"
+    },
+    {
+      "name": "billing_invoice_line_items",
+      "description": "Invoice line items"
+    },
+    {
+      "name": "system_admin_users",
+      "description": "Admin users"
+    },
+    {
+      "name": "system_health_checks",
+      "description": "Health monitoring"
+    }
+  ],
+  "tablesThatMatch": [
+    "billing_invoices"
+  ],
+  "tablesExtraInExisting": [
+    "analytics_channel_usage",
+    "analytics_platform",
+    "billing_adjustments",
+    "billing_payment_methods",
+    "billing_usage_events",
+    "channel_catalog",
+    "channel_lead_attribution",
+    "channel_tenant_connections",
+    "config_audit_log",
+    "config_onboarding_progress",
+    "config_provisioning_logs",
+    "config_system_tags",
+    "config_tenant_tags",
+    "core_user_roles",
+    "integration_api_keys",
+    "integration_catalog",
+    "integration_credentials",
+    "integration_email_providers",
+    "integration_tenant_connections",
+    "integration_webhook_logs",
+    "integration_webhooks",
+    "invoices",
+    "onboarding_progress",
+    "payment_methods",
+    "platform_analytics",
+    "pricing_county_capacity",
+    "pricing_discount_codes",
+    "pricing_waitlist",
+    "referral_affiliates",
+    "referral_regional_teams",
+    "referral_team_members",
+    "referral_tracking",
+    "subscriptions",
+    "support_announcements",
+    "support_email_logs",
+    "support_email_templates",
+    "support_messages",
+    "support_notifications",
+    "support_sms_templates",
+    "support_tickets",
+    "tenants",
+    "users"
+  ],
+  "fieldComparisons": {
+    "core_tenants": {
+      "existingColumns": [
+        "tenant_id",
+        "firm_name",
+        "firm_legal_name",
+        "slug",
+        "primary_contact_name",
+        "primary_contact_email",
+        "primary_contact_phone",
+        "street_address",
+        "city",
+        "state_code",
+        "zip_code",
+        "country",
+        "practice_areas",
+        "jurisdictions",
+        "firm_size",
+        "bar_number",
+        "bar_state",
+        "tax_id",
+        "primary_county",
+        "primary_state",
+        "pricing_tier",
+        "price_per_booking",
+        "free_bookings_remaining",
+        "monthly_subscription_price",
+        "status",
+        "onboarding_status",
+        "subscription_status",
+        "container_id",
+        "container_status",
+        "phone_channel_enabled",
+        "twilio_phone_number",
+        "twilio_account_sid",
+        "website_channel_enabled",
+        "website_widget_id",
+        "website_domain",
+        "widget_theme",
+        "database_name",
+        "database_host",
+        "database_status",
+        "activated_at",
+        "cancelled_at",
+        "trial_ends_at",
+        "created_by",
+        "modified_by",
+        "created_at",
+        "updated_at",
+        "is_active",
+        "deactivated_at",
+        "deactivated_by",
+        "metadata"
+      ],
+      "proposedTable": "tenant_accounts",
+      "needsAnalysis": true
+    }
+  }
+}

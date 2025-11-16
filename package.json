@@ -1,0 +1,75 @@
+{
+  "name": "truevow-saas-admin",
+  "version": "1.0.0",
+  "description": "TrueVow SaaS Administration Dashboard - Internal tenant management and billing platform",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "deploy-schema": "node scripts/deploy-saas-admin-schema.js",
+    "test-db": "node scripts/test-connection.js",
+    "test-connection": "node scripts/test-connection.js",
+    "inspect-schema": "node scripts/inspect-existing-schema.js",
+    "inspect-tenant-db": "node scripts/inspect-tenant-database.js",
+    "compare-databases": "node scripts/compare-saas-admin-vs-tenant.js",
+    "inspect-marketing-db": "node scripts/inspect-marketing-database.js",
+    "check-tenants-refs": "node scripts/check-tenants-references.js",
+    "fix-redundant-tenants": "node scripts/fix-redundant-tenants.js",
+    "create-missing-tables": "node scripts/create-missing-tables.js",
+    "check-missing-columns": "node scripts/check-missing-columns.js",
+    "analyze-tenant-fields": "node scripts/analyze-tenant-field-standardization.js",
+    "verify-migration-007": "node scripts/verify-migration-007.js",
+    "verify-migration-008": "node scripts/verify-migration-008.js",
+    "find-tenant-code-refs": "node scripts/find-tenant-code-references.js",
+    "update-schema-file": "node scripts/update-schema-definition-files.js",
+    "analyze-code-report": "node scripts/analyze-code-update-report.js",
+    "find-and-analyze": "node scripts/find-and-analyze-report.js"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.39.0",
+    "@tanstack/react-query": "^5.17.0",
+    "clsx": "^2.1.0",
+    "next": "^14.0.4",
+    "pg": "^8.11.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.49.2",
+    "recharts": "^2.10.3",
+    "stripe": "^14.9.0",
+    "tailwind-merge": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "autoprefixer": "^10.4.16",
+    "dotenv": "^16.3.1",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": {
+    "name": "Afghan S. Yasha Ullah Khan",
+    "email": "yasha@truevow.law",
+    "company": "TrueVow Global Technologies FZ-LLC"
+  },
+  "repository": {
+    "type": "git",
+    "url": "private"
+  },
+  "keywords": [
+    "saas",
+    "admin",
+    "dashboard",
+    "billing",
+    "tenant-management",
+    "legal-tech",
+    "truevow"
+  ],
+  "license": "PROPRIETARY"
+}

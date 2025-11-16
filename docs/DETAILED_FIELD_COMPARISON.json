@@ -1,0 +1,1592 @@
+{
+  "core_tenants": {
+    "proposedTable": "tenant_accounts",
+    "existingColumns": [
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "firm_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "firm_legal_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "slug",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "primary_contact_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "primary_contact_email",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "primary_contact_phone",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "street_address",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "city",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "state_code",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "zip_code",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "country",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'USA'::character varying"
+      },
+      {
+        "name": "practice_areas",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "jurisdictions",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "firm_size",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "bar_number",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "bar_state",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "tax_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "primary_county",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "primary_state",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "pricing_tier",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'standard'::character varying"
+      },
+      {
+        "name": "price_per_booking",
+        "type": "numeric",
+        "nullable": true,
+        "default": "29.00"
+      },
+      {
+        "name": "free_bookings_remaining",
+        "type": "integer",
+        "nullable": true,
+        "default": "11"
+      },
+      {
+        "name": "monthly_subscription_price",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'onboarding'::character varying"
+      },
+      {
+        "name": "onboarding_status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'not_started'::character varying"
+      },
+      {
+        "name": "subscription_status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'active'::character varying"
+      },
+      {
+        "name": "container_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "container_status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'not_deployed'::character varying"
+      },
+      {
+        "name": "phone_channel_enabled",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "twilio_phone_number",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "twilio_account_sid",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "website_channel_enabled",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "website_widget_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "website_domain",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "widget_theme",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "database_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "database_host",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "database_status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'not_created'::character varying"
+      },
+      {
+        "name": "activated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cancelled_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "trial_ends_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 50
+  },
+  "core_users": {
+    "proposedTable": "tenant_users",
+    "existingColumns": [
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contact_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_type",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "contact_type",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "email",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "password_hash",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "auth_provider",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "auth_provider_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "first_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "last_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "full_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "preferred_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "phone",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "secondary_phone",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "role_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "role_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "department",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "permissions",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "business_hours",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "timezone",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'America/Los_Angeles'::character varying"
+      },
+      {
+        "name": "practice_areas",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'active'::character varying"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "email_verified",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "email_verified_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "invited_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "joined_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "hired_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_login_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_login_ip",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "failed_login_attempts",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "locked_until",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "mfa_enabled",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "mfa_secret",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 42
+  },
+  "core_contacts": {
+    "proposedTable": "tenant_contacts",
+    "existingColumns": [
+      {
+        "name": "contact_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "first_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "last_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "full_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "preferred_name",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "email",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "phone",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "secondary_phone",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "contact_type",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 18
+  },
+  "pricing_tiers": {
+    "proposedTable": "subscription_plans",
+    "existingColumns": [
+      {
+        "name": "tier_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tier_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tier_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "tier_description",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "pricing_model",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "price_per_booking",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "free_bookings_included",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "monthly_price",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "monthly_price_discounted",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "unlimited_intakes",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "unlimited_bookings",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "unlimited_settle",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "unlimited_drafts",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "unlimited_connect",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "currency",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'USD'::character varying"
+      },
+      {
+        "name": "max_spots",
+        "type": "integer",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "current_enrollments",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "eligible_states",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "eligible_counties",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "is_founding_member",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "price_locked_forever",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "is_visible",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "sort_order",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "available_from",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "available_until",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 33
+  },
+  "pricing_subscriptions": {
+    "proposedTable": "subscription_tenants",
+    "existingColumns": [
+      {
+        "name": "subscription_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "pricing_tier_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "stripe_customer_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "stripe_subscription_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "pricing_model",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "price_per_booking",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "free_bookings_remaining",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "total_bookings_count",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "monthly_price",
+        "type": "numeric",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "billing_interval",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'monthly'::character varying"
+      },
+      {
+        "name": "status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'active'::character varying"
+      },
+      {
+        "name": "current_period_start",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "current_period_end",
+        "type": "timestamp with time zone",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "cancel_at_period_end",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "cancelled_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cancellation_reason",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "cancellation_feedback",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 26
+  },
+  "billing_invoices": {
+    "proposedTable": "billing_invoices",
+    "existingColumns": [
+      {
+        "name": "invoice_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "subscription_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "invoice_number",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "stripe_invoice_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "subtotal",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "tax_percent",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "tax_amount",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "discount_amount",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "amount_due",
+        "type": "numeric",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "amount_paid",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "amount_remaining",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "currency",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'USD'::character varying"
+      },
+      {
+        "name": "status",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'draft'::character varying"
+      },
+      {
+        "name": "invoice_date",
+        "type": "date",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "due_date",
+        "type": "date",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "paid_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "voided_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "period_start",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "period_end",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "line_items",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "notes",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "columnCount": 30
+  },
+  "billing_transactions": {
+    "proposedTable": "billing_payments",
+    "existingColumns": [
+      {
+        "name": "transaction_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "invoice_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "payment_method_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "stripe_payment_intent_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "stripe_charge_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "amount",
+        "type": "numeric",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "currency",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'USD'::character varying"
+      },
+      {
+        "name": "transaction_status",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "failure_code",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "failure_message",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "refunded_amount",
+        "type": "numeric",
+        "nullable": true,
+        "default": "0.00"
+      },
+      {
+        "name": "refunded_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "processed_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 22
+  },
+  "config_feature_flags": {
+    "proposedTable": "system_feature_flags",
+    "existingColumns": [
+      {
+        "name": "flag_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "flag_name",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "flag_code",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "flag_description",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "rollout_percentage",
+        "type": "integer",
+        "nullable": true,
+        "default": "0"
+      },
+      {
+        "name": "rollout_strategy",
+        "type": "character varying",
+        "nullable": true,
+        "default": "'all'::character varying"
+      },
+      {
+        "name": "enabled_for_all",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "enabled_tenant_ids",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "enabled_tier_codes",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'[]'::jsonb"
+      },
+      {
+        "name": "activated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "modified_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": "now()"
+      },
+      {
+        "name": "is_active",
+        "type": "boolean",
+        "nullable": true,
+        "default": "false"
+      },
+      {
+        "name": "deactivated_at",
+        "type": "timestamp with time zone",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "deactivated_by",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 18
+  },
+  "audit_log": {
+    "proposedTable": "system_audit_log",
+    "existingColumns": [
+      {
+        "name": "audit_id",
+        "type": "uuid",
+        "nullable": false,
+        "default": "uuid_generate_v4()"
+      },
+      {
+        "name": "user_id",
+        "type": "uuid",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "actor_email",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "actor_role",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "action",
+        "type": "character varying",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "name": "action_category",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "target_type",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "target_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "tenant_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "changes",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      },
+      {
+        "name": "ip_address",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "user_agent",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "request_id",
+        "type": "character varying",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "success",
+        "type": "boolean",
+        "nullable": true,
+        "default": "true"
+      },
+      {
+        "name": "error_message",
+        "type": "text",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp without time zone",
+        "nullable": true,
+        "default": "CURRENT_TIMESTAMP"
+      },
+      {
+        "name": "metadata",
+        "type": "jsonb",
+        "nullable": true,
+        "default": "'{}'::jsonb"
+      }
+    ],
+    "columnCount": 17
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "adminTables": 54,
+  "tenantTables": 50,
+  "namingInconsistencies": [
+    {
+      "adminTable": "integration_api_keys",
+      "tenantTable": "api_keys",
+      "issue": "Same base name but different prefixes"
+    },
+    {
+      "adminTable": "core_contacts",
+      "tenantTable": "contacts",
+      "issue": "Same base name but different prefixes"
+    },
+    {
+      "adminTable": "core_tenants",
+      "tenantTable": "tenants",
+      "issue": "Same base name but different prefixes"
+    },
+    {
+      "adminTable": "core_user_roles",
+      "tenantTable": "user_roles",
+      "issue": "Same base name but different prefixes"
+    },
+    {
+      "adminTable": "integration_webhooks",
+      "tenantTable": "webhooks",
+      "issue": "Same base name but different prefixes"
+    }
+  ],
+  "redundantFields": [
+    {
+      "type": "exact_match",
+      "adminTable": "tenants",
+      "tenantTable": "tenants",
+      "issue": "Same table name in both databases - may be redundant"
+    }
+  ],
+  "mappingOpportunities": [
+    {
+      "adminTable": "core_contacts",
+      "tenantTable": "contacts",
+      "commonFields": [
+        "contact_id",
+        "first_name",
+        "last_name",
+        "preferred_name",
+        "contact_type",
+        "created_by",
+        "modified_by",
+        "created_at",
+        "updated_at"
+      ],
+      "adminOnlyFields": [
+        "tenant_id",
+        "full_name",
+        "email",
+        "phone",
+        "secondary_phone",
+        "is_active",
+        "deactivated_at",
+        "deactivated_by",
+        "metadata"
+      ],
+      "tenantOnlyFields": [
+        "prefix",
+        "middle_initials",
+        "primary_email",
+        "work_email",
+        "cell_phone_number",
+        "work_phone_number",
+        "linkedin_url",
+        "law_firm_id",
+        "is_primary",
+        "is_archived",
+        "communication_preferences",
+        "preferred_language",
+        "is_deleted",
+        "deleted_at",
+        "deleted_by",
+        "deletion_reason",
+        "date_of_birth",
+        "gender",
+        "marital_status",
+        "occupation",
+        "nationality",
+        "accessibility_needs",
+        "tags",
+        "status",
+        "assigned_to"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "HIGH",
+      "issue": "Naming inconsistencies found",
+      "action": "Standardize table names to use consistent prefixes across both databases"
+    },
+    {
+      "priority": "MEDIUM",
+      "issue": "Potential redundant tables",
+      "action": "Review and define master data source for each table"
+    }
+  ]
+}
