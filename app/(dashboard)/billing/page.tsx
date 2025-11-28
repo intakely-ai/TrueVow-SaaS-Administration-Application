@@ -3,20 +3,20 @@ import { formatDate, formatCurrency } from '@/lib/utils/formatters'
 
 export default async function BillingPage() {
   const { data: invoices } = await adminSupabase
-    .from('invoices')
+    .from('billing_invoices')
     .select(
       'invoice_id, invoice_number, tenant_id, total_amount, status, due_date, created_at, core_tenants(firm_name)',
     )
-    .eq('deleted_at', null)
+    .is('deleted_at', null)
     .order('created_at', { ascending: false })
     .limit(50)
 
   const { data: payments } = await adminSupabase
-    .from('payment_transactions')
+    .from('billing_payments')
     .select(
-      'transaction_id, invoice_id, amount, status, payment_method, created_at, invoices(invoice_number)',
+      'payment_id, invoice_id, amount, status, payment_method, created_at, billing_invoices(invoice_number)',
     )
-    .eq('deleted_at', null)
+    .is('deleted_at', null)
     .order('created_at', { ascending: false })
     .limit(50)
 
@@ -239,7 +239,7 @@ export default async function BillingPage() {
                 {payments && payments.length > 0 ? (
                   payments.map((payment: any, idx: number) => (
                     <tr
-                      key={payment.transaction_id}
+                      key={payment.payment_id}
                       className={
                         'border-t border-tv-border transition-colors ' +
                         (idx % 2 === 1 ? 'bg-black/0 dark:bg:white/5' : 'bg-transparent') +
@@ -247,7 +247,7 @@ export default async function BillingPage() {
                       }
                     >
                       <td className="whitespace-nowrap px-4 py-3 text-sm text-tv-text-primary">
-                        {payment.invoices?.invoice_number || 'N/A'}
+                        {payment.billing_invoices?.invoice_number || 'N/A'}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-sm text-tv-text-primary">
                         {formatCurrency(payment.amount || 0)}

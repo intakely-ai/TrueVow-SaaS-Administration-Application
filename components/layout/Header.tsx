@@ -21,10 +21,10 @@ export function Header() {
   }
 
   return (
-    <header className="bg-background-secondary border-b border-border theme-transition">
+    <header className="bg-tv-bg-secondary border-b border-tv-border">
       <div className="flex items-center justify-between h-16 px-6">
         <div className="flex items-center">
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-lg font-semibold text-tv-text-primary">
             SaaS Administration Dashboard
           </h2>
         </div>
@@ -33,12 +33,12 @@ export function Header() {
           {user && (
             <div className="flex items-center space-x-3">
               <div className="text-right">
-                <p className="text-sm font-medium text-foreground">{user.email}</p>
-                <p className="text-xs text-foreground-muted">Admin User</p>
+                <p className="text-sm font-medium text-tv-text-primary">{user.email}</p>
+                <p className="text-xs text-tv-text-secondary">Admin User</p>
               </div>
               <button
                 onClick={handleSignOut}
-                className="px-4 py-2 text-sm font-medium text-foreground bg-background border border-border rounded-lg hover:bg-accent transition-colors"
+                className="px-4 py-2 text-sm font-medium text-tv-text-primary bg-tv-bg-primary border border-tv-border rounded-lg hover:bg-tv-bg-secondary transition-colors"
               >
                 Sign Out
               </button>

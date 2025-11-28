@@ -1,0 +1,38 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { syncLeadToCRM } from '@/lib/integrations/crm/fastapi-client'
+
+/**
+ * POST /api/v1/integrations/crm/internal/mycase/sync-lead
+ * Internal endpoint that calls FastAPI CRM service
+ */
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json()
+    const { api_key, lead_data, action, account_id } = body
+
+    if (!api_key || !lead_data) {
+      return NextResponse.json({ error: 'Missing api_key or lead_data' }, { status: 400 })
+    }
+
+    // Call FastAPI service
+    const result = await syncLeadToCRM({
+      provider: 'mycase',
+      api_key,
+      lead_data,
+      action: action || 'create',
+      account_id,
+    })
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: result.error || 'CRM sync failed' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json(result)
+  } catch (error: any) {
+    console.error('Error calling CRM API:', error)
+    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+  }
+}

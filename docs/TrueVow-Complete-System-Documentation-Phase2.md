@@ -2014,3 +2014,684 @@ CREATE TABLE system_admin_permissions (
 
 This mapping serves as the **master reference** for all SaaS Admin features. Each item is either implemented, planned with a clear path, or documented for future work. Nothing is deleted or reduced—only organized and expanded for clarity.
 
+---
+
+## 12. Complete Implementation Status & Integration Guide
+
+### 12.1 Implementation Status Summary
+
+**Status Legend:**
+- ✅ **Implemented** - Fully built, tested, and ready for backend integration
+- 📋 **Planned** - Designed but not yet implemented
+- 🔄 **In Progress** - Currently being developed
+
+### 12.2 Fully Implemented Features (50+ Pages)
+
+#### 12.2.1 Leads & Pipeline (4/4) ✅
+- **Partners** (`/leads/partners`) - Partner law firms, referral networks management
+- **Founder Members** (`/leads/founder-members`) - Founding member cohort management with activity tracking
+- **Affiliates** (`/leads/affiliates`) - Affiliate program management, referral tracking, payouts
+- **Sales** (`/sales`) - Inbound/outbound lead approval workflow to convert to tenants
+
+#### 12.2.2 Marketing (7/7) ✅
+- **Overview** (`/marketing`) - Marketing hub with channel performance
+- **Outreach** (`/marketing/outreach/linkedin`, `/facebook`, `/google`, `/instagram`) - Campaign tracking
+- **Emails** (`/marketing/emails`) - Email campaigns, newsletters, drip sequences
+- **SMS** (`/marketing/sms`) - TCPA-compliant SMS marketing campaigns
+- **WhatsApp** (`/marketing/whatsapp`) - WhatsApp campaign management
+- **Blogs** (`/marketing/blogs`) - Blog post management, SEO tracking
+- **Videos** (`/marketing/videos`) - Video content library, YouTube/Vimeo integration
+
+#### 12.2.3 Tenants (4/4) ✅
+- **Overview** (`/tenants`) - Central dashboard for tenant management
+- **Cluster Admin** (`/tenants/cluster-admin`) - Multi-tenant cluster management, resource allocation
+- **Agent Script Builder** (`/tenants/agent-script-builder`) - FSM script builder UI for intake flows
+- **Snapshot** (`/tenants/snapshot`) - Tenant state snapshots, audit trails, version history
+
+#### 12.2.4 Companies (1/1) ✅
+- **Companies** (`/companies`) - Multi-firm management interface for tenant users
+
+#### 12.2.5 Contacts & Relationships (1/1) ✅
+- **Contacts** (`/contacts`) - Complete contact management with Airtable-style grid, full Add Contact modal with all tabs (Basic Info, Legal Info, Client Details, Address, Personal Info, Employment, Family/Spouse, Financial Info, Emergency Contact, Communication, Social Media)
+
+#### 12.2.6 Appointments & Schedule (1/1) ✅
+- **Appointments** (`/appointments`) - Day/Week/Month views, scheduled/pending appointments, staff calendars, event types, Add/Edit Appointment modal
+
+#### 12.2.7 Account Settings (5/5) ✅
+- **Law Firm Timings** (`/settings/timings`) - Business hours, time zones, availability windows
+- **Law Firm Staff** (`/settings/staff`) - Staff management (attorneys, partners, paralegals, admin)
+- **Practice Areas** (`/settings/practice-areas`) - Practice area hierarchy management
+- **Specialization** (`/settings/specialization`) - Specialization management within practice areas
+- **Branches** (`/settings/branches`) - Multi-branch law firm management
+
+#### 12.2.8 Customer Success & Support (2/2) ✅
+- **Customer Success** (`/customer-success`) - Success dashboard, health scores, retention metrics
+- **Customer Support** (`/customer-support`) - Support tickets, ticket management, SLA tracking
+
+#### 12.2.9 Financials (5/5) ✅
+- **Subscriptions** (`/billing/subscriptions`) - Subscription management, plan changes, upgrades/downgrades
+- **Discounts** (`/billing/discounts`) - Discount code management, promotional pricing
+- **Upgrade** (`/billing/upgrade`) - Upgrade workflow UI for tenant plan changes
+- **Payments** (`/billing/payments`) - Payment tracking, payment methods, failed payment handling
+- **Disputes** (`/billing/disputes`) - Billing dispute management, resolution workflow
+
+#### 12.2.10 Tools & Integrations (5/5) ✅
+- **Tools** (`/tools`) - Tool configuration, enable/disable, settings
+- **API Keys** (`/tools/api-keys`) - API key generation, management, rotation
+- **Email Integration** (`/tools/email`) - Email integration settings, SMTP configuration (SendGrid)
+- **Phone Integration** (`/tools/phone`) - Phone integration settings (Twilio)
+- **CRM Integration** (`/tools/crm`) - CRM integration settings (Clio, PracticePanther, MyCase, FileVine)
+
+#### 12.2.11 Communications & Messaging (1/1) ✅
+- **Communications Log** (`/communications/log`) - Communications log, message history, templates
+
+#### 12.2.12 Interactions (4/4) ✅
+- **Task Management** (`/interactions/tasks`) - Task creation, assignment, tracking, completion
+- **Notification Center** (`/interactions/notifications`) - Central notification hub
+- **Tags** (`/interactions/tags`) - Tag management, tag assignment to leads/tenants/contacts
+- **Custom Fields** (`/interactions/custom-fields`) - Custom field creation, field types, field assignment
+
+#### 12.2.13 Analytics (7/7) ✅
+- **Dashboard** (`/analytics`) - Module-aware analytics with filters
+- **Leads** (`/analytics/leads`) - Lead source analytics, conversion funnels, lead quality metrics
+- **Sales** (`/analytics/sales`) - Sales performance, pipeline analytics, win/loss analysis
+- **Billing** (`/analytics/billing`) - Revenue analytics, MRR trends, churn analysis
+- **Calls** (`/analytics/calls`) - Call volume, success rates, latency metrics, call quality
+- **Drafts** (`/analytics/drafts`) - Draft module analytics (stub for future module)
+- **Reports** (`/analytics/reports`) - Report generation, custom reports, scheduled reports
+
+#### 12.2.14 Organization (1/1) ✅
+- **Organization** (`/organization`) - Teams, Users, Roles, Permissions, Territories management
+
+#### 12.2.15 Settings (6/6) ✅
+- **Profile** (`/settings?tab=profile`) - Tenant profile settings
+- **Integrations** (`/settings?tab=integrations`) - Calendar Connections suite (5 sub-tabs), Attorney Assignments, Tool Configuration, Sync Settings, User Access
+- **Compliance** (`/settings?tab=compliance`) - TCPA, HIPAA, UPL, engagement letter management
+- **Voice & AI** (`/settings?tab=voice-ai`) - Voice selection, VAD sensitivity, deterministic FSM messaging
+- **Notifications** (`/settings?tab=notifications`) - Recipients & Channels, Routing Rules
+- **Billing & Plan** (`/settings?tab=billing`) - Current plan, usage meter, plan features, Modules card
+
+#### 12.2.16 Modules (1/1) ✅
+- **Modules** (`/modules`) - Product modules overview (Intake, Draft, Settle, Connect)
+
+---
+
+### 12.3 Navigation Structure (Complete)
+
+**Primary Navigation** (Sidebar - `components/layout/Sidebar.tsx`):
+1. Dashboard (`/`)
+2. Leads & Pipeline (`/leads`)
+3. Sales (`/sales`)
+4. Marketing (`/marketing`)
+5. Tenants (`/tenants`)
+6. Companies (`/companies`)
+7. Contacts & Relationships (`/contacts`)
+8. Appointments & Schedule (`/appointments`)
+9. Customer Success (`/customer-success`)
+10. Customer Support (`/customer-support`)
+11. Organization (`/organization`)
+12. Modules (`/modules`)
+13. Billing (`/billing`)
+14. Analytics (`/analytics`)
+15. Settings (`/settings`)
+
+**Secondary Navigation** (within pages):
+- **Analytics**: Dashboard, Leads, Sales, Billing, Calls, Drafts, Reports
+- **Settings**: Profile, Integrations, Compliance, Voice & AI, Notifications, Billing & Plan
+- **Billing**: Subscriptions, Discounts, Upgrade, Payments, Disputes
+- **Tools**: Tools, API Keys, Email, Phone, CRM
+- **Interactions**: Tasks, Notifications, Tags, Custom Fields
+- **Leads**: Partners, Founder Members, Affiliates
+- **Marketing**: Overview, Outreach (LinkedIn, Facebook, Google, Instagram), Emails, SMS, WhatsApp, Blogs, Videos
+
+---
+
+### 12.4 Integration Points for Tenant App Team
+
+#### 12.4.1 Configuration API Endpoints
+
+The Tenant App should read configuration from SaaS Admin via secure API endpoints:
+
+**Base URL**: `https://admin.truevow.com/api/v1` (or environment-specific)
+
+**1. Get Tenant Configuration**
+```
+GET /tenants/{tenant_id}/config
+Authorization: Bearer {tenant_api_key}
+
+Response:
+{
+  "tenant_id": "uuid",
+  "firm_name": "string",
+  "plan": {
+    "type": "solo_standard" | "solo_founding" | "free_webchat",
+    "features": {
+      "phone_intake": boolean,
+      "web_chat": boolean,
+      "web_voice": boolean,
+      "sms": boolean
+    },
+    "limits": {
+      "monthly_free_bookings": number,
+      "max_bookings_per_month": number | null
+    }
+  },
+  "integrations": {
+    "twilio": {
+      "account_sid": "string",
+      "auth_token": "string",
+      "phone_number": "string"
+    },
+    "calendar": {
+      "provider": "google" | "office365" | "calcom",
+      "calendar_id": "string",
+      "sync_enabled": boolean
+    },
+    "crm": {
+      "provider": "clio" | "practicepanther" | "mycase" | null,
+      "api_key": "string",
+      "sync_enabled": boolean
+    }
+  },
+  "compliance": {
+    "tcpa_consent_text": "string",
+    "tcpa_consent_required": boolean,
+    "hipaa_redaction_enabled": boolean,
+    "upl_disclaimer": "string",
+    "engagement_letter_url": "string | null"
+  },
+  "voice": {
+    "voice_id": "string",
+    "vad_sensitivity": number,
+    "language": "en" | "es"
+  },
+  "notifications": {
+    "recipients": [
+      {
+        "email": "string",
+        "channels": {
+          "email": boolean,
+          "sms": boolean,
+          "in_app": boolean
+        }
+      }
+    ],
+    "rules": [
+      {
+        "event_type": "string",
+        "enabled": boolean,
+        "conditions": object
+      }
+    ]
+  }
+}
+```
+
+**2. Get FSM Script Configuration**
+```
+GET /tenants/{tenant_id}/fsm-script
+Authorization: Bearer {tenant_api_key}
+
+Response:
+{
+  "version": "string",
+  "states": [
+    {
+      "id": "string",
+      "name": "string",
+      "type": "prompt" | "condition" | "action" | "endpoint",
+      "content": "string",
+      "next_node_id": "string | null"
+    }
+  ]
+}
+```
+
+#### 12.4.2 Usage Event Emission
+
+The Tenant App must emit usage events to SaaS Admin for billing and analytics:
+
+**Endpoint**: `POST /usage-events`
+**Authentication**: Bearer token (tenant-specific API key)
+
+**Event Types** (Canonical):
+```typescript
+// Intake Module Events
+'CALL_STARTED'
+'CALL_COMPLETED'
+'CALL_FAILED'
+'CALL_QUALIFIED'
+'BOOKING_CREATED'
+'BOOKING_CANCELLED'
+'LEAD_QUALIFIED'
+'LEAD_DISQUALIFIED'
+'SMS_SENT'
+'SMS_DELIVERED'
+'SMS_FAILED'
+'WEB_CHAT_STARTED'
+'WEB_CHAT_COMPLETED'
+'WEB_VOICE_STARTED'
+'WEB_VOICE_COMPLETED'
+
+// Draft Module Events (Future)
+'DOCUMENT_GENERATED'
+'DOCUMENT_SENT'
+'TEMPLATE_USED'
+
+// Settle Module Events (Future)
+'SETTLEMENT_OFFER_CREATED'
+'SETTLEMENT_OFFER_ACCEPTED'
+'SETTLEMENT_OFFER_REJECTED'
+
+// Connect Module Events (Future)
+'CONNECTION_REQUESTED'
+'CONNECTION_ESTABLISHED'
+```
+
+**Event Payload**:
+```json
+{
+  "tenant_id": "uuid",
+  "event_type": "CALL_COMPLETED",
+  "module": "intake",
+  "timestamp": "2025-01-19T10:30:00Z",
+  "metadata": {
+    "call_duration_seconds": 180,
+    "call_quality_score": 0.95,
+    "latency_ms": 520,
+    "booking_id": "uuid | null",
+    "lead_id": "uuid | null",
+    "qualified": boolean
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "event_id": "uuid",
+  "status": "recorded",
+  "billing_applicable": boolean
+}
+```
+
+#### 12.4.3 Calendar Data Ownership
+
+**SaaS Admin Stores** (Configuration):
+- `tenant_calendar_assignments` - Which attorneys have which calendars
+- `tenant_calendar_connections` - Connected calendar providers (Google, Office 365, Cal.com)
+- `tenant_calendar_sync_settings` - Sync frequency, conflict resolution, two-way sync
+
+**Tenant App Stores** (Operational):
+- `appointments` - Individual appointment records
+- `staff_availability` - Staff availability windows
+- `calendar_events` - Synced calendar events
+
+**Integration Pattern**:
+1. Tenant App reads calendar configuration from SaaS Admin API
+2. Tenant App manages operational calendar data in its own database
+3. Tenant App can optionally sync appointment aggregates back to SaaS Admin for monitoring (via usage events or dedicated endpoint)
+
+#### 12.4.4 Compliance Data Flow
+
+**TCPA Consent**:
+- SaaS Admin stores: `tenant_compliance.tcpa_consent_text`, `tcpa_consent_expires_at`
+- Tenant App reads: TCPA consent text and expiration from SaaS Admin
+- Tenant App enforces: TCPA consent collection during intake
+- Tenant App emits: `TCPA_CONSENT_COLLECTED` event to SaaS Admin
+
+**HIPAA Redaction**:
+- SaaS Admin stores: `tenant_compliance.hipaa_redaction_enabled`
+- Tenant App reads: HIPAA redaction setting from SaaS Admin
+- Tenant App enforces: Medical data redaction in transcripts/storage
+
+**UPL Disclaimer**:
+- SaaS Admin stores: `tenant_compliance.upl_disclaimer`
+- Tenant App reads: UPL disclaimer text from SaaS Admin
+- Tenant App displays: UPL disclaimer in appropriate UI contexts
+
+---
+
+### 12.5 Data Models & Mock Data Structures
+
+#### 12.5.1 TypeScript Interfaces (Reference for Tenant App Team)
+
+All mock data in SaaS Admin follows these TypeScript interfaces. Tenant App should align data structures accordingly:
+
+**Tenant Configuration**:
+```typescript
+interface TenantConfig {
+  id: string
+  firmName: string
+  slug: string
+  status: 'trial' | 'active' | 'at_risk' | 'suspended' | 'cancelled'
+  planType: 'free_webchat' | 'solo_standard' | 'solo_founding'
+  createdAt: string
+  onboardingComplete: boolean
+}
+```
+
+**Usage Event**:
+```typescript
+interface UsageEvent {
+  id: string
+  tenantId: string
+  eventType: string
+  module: 'intake' | 'draft' | 'settle' | 'connect'
+  timestamp: string
+  metadata: Record<string, any>
+}
+```
+
+**Calendar Assignment**:
+```typescript
+interface CalendarAssignment {
+  id: string
+  tenantId: string
+  attorneyId: string
+  calendarProvider: 'google' | 'office365' | 'calcom'
+  calendarId: string
+  isPrimary: boolean
+}
+```
+
+**Compliance Settings**:
+```typescript
+interface ComplianceSettings {
+  tenantId: string
+  tcpaConsentText: string
+  tcpaConsentExpiresAt?: string
+  hipaaRedactionEnabled: boolean
+  uplDisclaimer: string
+  engagementLetterUrl?: string
+}
+```
+
+#### 12.5.2 Database Schema Alignment
+
+**SaaS Admin Tables** (Tenant App should NOT duplicate):
+- `core_tenants` / `tenant_accounts` - Firm identity
+- `subscription_tenants` - Plan and billing
+- `tenant_settings` - Configuration
+- `tenant_integrations` - Integration credentials
+- `tenant_compliance` - Compliance settings
+- `usage_events` - Usage metrics (written by Tenant App)
+
+**Tenant App Tables** (Operational data):
+- `leads` - Individual lead records
+- `appointments` - Appointment records
+- `calls` - Call logs and transcripts
+- `bookings` - Booking records
+- `contacts` - Contact records (firm-specific)
+- `fsm_state_history` - FSM execution history
+
+---
+
+### 12.6 UI/UX Patterns & Design System
+
+#### 12.6.1 Design System: Saaste v2.0.0
+
+**Token Usage**: All UI components use `tv-*` Tailwind tokens exclusively:
+- `tv-bg-primary`, `tv-bg-secondary` - Background colors
+- `tv-text-primary`, `tv-text-secondary` - Text colors
+- `tv-accent-primary`, `tv-accent-secondary` - Accent colors
+- `tv-border` - Border colors
+- `tv-accent-warning` - Warning/alert colors
+
+**Components**:
+- **Pill Buttons**: `rounded-pill` class for all buttons
+- **Cards**: `rounded-lg border border-tv-border bg-tv-bg-secondary shadow-soft`
+- **Status Pills**: Color-coded badges for status indicators
+- **Tables**: Alternating row colors, hover states
+- **Modals**: Full-screen overlays with `tv-*` styling
+
+**Tenant App Alignment**: Tenant App should use the same design system tokens for consistency.
+
+#### 12.6.2 Common UI Patterns
+
+**1. Filter Bars**:
+- Horizontal chip-based filters
+- Active state: `border-tv-accent-primary bg-tv-accent-primary/15 text-tv-accent-primary`
+- Inactive state: `border-tv-border bg-tv-bg-secondary text-tv-text-secondary`
+
+**2. Data Tables**:
+- Header: `bg-tv-bg-primary/60`
+- Rows: Alternating `bg-tv-bg-primary` and `bg-tv-bg-secondary/60`
+- Hover: `hover:bg-tv-bg-secondary`
+
+**3. Stats Cards**:
+- Grid layout: `grid grid-cols-1 gap-4 md:grid-cols-3` or `md:grid-cols-4`
+- Card: `rounded-lg border border-tv-border bg-tv-bg-secondary p-4 shadow-soft`
+
+**4. Status Indicators**:
+- Success: `bg-emerald-500/10 text-emerald-300`
+- Warning: `bg-tv-accent-warning/10 text-tv-accent-warning`
+- Error: `bg-red-500/10 text-red-300`
+- Info: `bg-blue-500/10 text-blue-300`
+
+---
+
+### 12.7 Compliance & Security Requirements
+
+#### 12.7.1 Zero-Knowledge Architecture
+
+**Tenant App Must**:
+- Never send raw audio to SaaS Admin
+- Delete raw audio after transcription (configurable retention)
+- Only send usage events (not call content) to SaaS Admin
+- Store transcripts only if explicitly configured by tenant
+
+**SaaS Admin Must**:
+- Never request raw audio or transcripts from Tenant App
+- Only aggregate usage metrics and billing data
+- Respect tenant data sovereignty
+
+#### 12.7.2 Deterministic FSM (No LLM)
+
+**Critical**: Both SaaS Admin and Tenant App must explicitly state:
+- "TrueVow uses deterministic FSMs only — no generative AI, LLMs, or ML"
+- All decision logic is pre-scripted and auditable
+- LLM toggle in UI is **always disabled** with explanatory tooltip
+
+**Tenant App FSM**:
+- Reads FSM script from SaaS Admin API
+- Executes deterministic state transitions
+- No LLM calls in execution path
+- All prompts are pre-defined in FSM script
+
+#### 12.7.3 TCPA Compliance
+
+**Requirements**:
+- TCPA consent text stored in SaaS Admin (`tenant_compliance.tcpa_consent_text`)
+- Tenant App must display consent text during intake
+- Tenant App must collect explicit consent before SMS/phone contact
+- Consent expiration tracked in SaaS Admin
+- SaaS Admin alerts when consent expires
+
+#### 12.7.4 HIPAA Compliance
+
+**Requirements**:
+- HIPAA redaction toggle in SaaS Admin (`tenant_compliance.hipaa_redaction_enabled`)
+- Tenant App must redact medical data if enabled
+- Redaction rules defined in Tenant App (not SaaS Admin)
+- SaaS Admin never receives redacted or unredacted medical data
+
+#### 12.7.5 Bar Compliance (UPL)
+
+**Requirements**:
+- UPL disclaimer stored in SaaS Admin (`tenant_compliance.upl_disclaimer`)
+- Tenant App must display UPL disclaimer in appropriate contexts
+- Engagement letter URL stored in SaaS Admin
+- Tenant App links to engagement letter when required
+
+---
+
+### 12.8 Testing & Validation
+
+#### 12.8.1 Integration Testing Checklist
+
+**Tenant App Team Should Test**:
+1. ✅ Configuration API: Can read tenant config from SaaS Admin
+2. ✅ Usage Events: Can emit events to SaaS Admin successfully
+3. ✅ Calendar Sync: Can read calendar assignments from SaaS Admin
+4. ✅ Compliance: Can read and apply compliance settings
+5. ✅ FSM Script: Can load and execute FSM script from SaaS Admin
+6. ✅ Error Handling: Handles SaaS Admin API failures gracefully
+
+**SaaS Admin Team Should Test**:
+1. ✅ Configuration API: Returns correct config for each tenant
+2. ✅ Usage Events: Receives and processes events correctly
+3. ✅ Billing: Calculates usage-based billing from events
+4. ✅ Analytics: Aggregates usage data correctly
+5. ✅ Compliance: Alerts on compliance violations
+
+#### 12.8.2 Mock Data Alignment
+
+**SaaS Admin Mock Data** (for development):
+- Located in each page component (e.g., `MOCK_TENANTS`, `MOCK_USAGE_EVENTS`)
+- TypeScript interfaces defined inline
+- Matches database schema structure
+
+**Tenant App Mock Data** (should align):
+- Use same TypeScript interfaces where applicable
+- Mock API responses should match SaaS Admin API contracts
+- Test with same tenant IDs for consistency
+
+---
+
+### 12.9 Deployment & Environment Configuration
+
+#### 12.9.1 Environment Variables
+
+**SaaS Admin**:
+```
+NEXT_PUBLIC_API_URL=https://admin.truevow.com
+SUPABASE_URL=...
+SUPABASE_ANON_KEY=...
+STRIPE_SECRET_KEY=...
+TWILIO_ACCOUNT_SID=...
+SENDGRID_API_KEY=...
+```
+
+**Tenant App** (should configure):
+```
+SAAS_ADMIN_API_URL=https://admin.truevow.com/api/v1
+TENANT_API_KEY=... (per-tenant, from SaaS Admin)
+TENANT_ID=... (from SaaS Admin)
+```
+
+#### 12.9.2 API Versioning
+
+**Current Version**: `v1`
+**Base Path**: `/api/v1`
+
+**Future Versions**: `/api/v2`, `/api/v3`, etc.
+
+**Tenant App Should**:
+- Specify API version in requests
+- Handle version deprecation gracefully
+- Support multiple API versions during transition
+
+---
+
+### 12.10 Support & Troubleshooting
+
+#### 12.10.1 Common Integration Issues
+
+**Issue**: Tenant App cannot read configuration
+- **Check**: API key is valid and not expired
+- **Check**: Tenant ID matches between systems
+- **Check**: Network connectivity to SaaS Admin API
+
+**Issue**: Usage events not appearing in SaaS Admin
+- **Check**: Event payload matches schema
+- **Check**: Authentication token is valid
+- **Check**: Event type is in canonical list
+- **Check**: SaaS Admin API is processing events
+
+**Issue**: Calendar sync not working
+- **Check**: Calendar provider credentials in SaaS Admin
+- **Check**: Calendar assignment exists for attorney
+- **Check**: Sync settings are enabled
+
+#### 12.10.2 Debugging Tools
+
+**SaaS Admin**:
+- `/analytics` - View usage events in real-time
+- `/tenants/[id]` - View tenant configuration
+- `/tools/api-keys` - Manage API keys
+
+**Tenant App** (should implement):
+- Configuration cache with TTL
+- Event queue for offline scenarios
+- Retry logic for failed API calls
+- Logging for all SaaS Admin API interactions
+
+---
+
+### 12.11 Future Enhancements
+
+#### 12.11.1 Planned Features
+
+**Phase 2.4**:
+- Real-time WebSocket connections for live updates
+- Advanced analytics dashboards
+- Automated compliance reporting
+- Multi-region deployment support
+
+**Phase 3** (Draft, Settle, Connect Modules):
+- Module-specific configuration UI
+- Module-specific analytics
+- Cross-module workflows
+
+#### 12.11.2 API Enhancements
+
+**Planned Endpoints**:
+- `GET /tenants/{tenant_id}/health` - Tenant health check
+- `POST /tenants/{tenant_id}/impersonate` - Support impersonation
+- `GET /usage-events/stream` - Real-time event stream
+- `POST /tenants/{tenant_id}/snapshot` - Create configuration snapshot
+
+---
+
+## 13. Developer Quick Reference
+
+### 13.1 Key Files & Locations
+
+**SaaS Admin**:
+- Pages: `app/(dashboard)/[feature]/page.tsx`
+- Components: `components/`
+- Layout: `app/(dashboard)/layout.tsx`
+- Sidebar: `components/layout/Sidebar.tsx`
+- Documentation: `docs/TrueVow-Complete-System-Documentation-Phase2.md`
+
+**Tenant App** (reference):
+- Should mirror structure where applicable
+- API client: Should implement SaaS Admin API client
+- Configuration: Should cache SaaS Admin config
+
+### 13.2 Code Standards
+
+**TypeScript**:
+- Strict mode enabled
+- All interfaces exported
+- No `any` types (use `unknown` if needed)
+
+**Styling**:
+- `tv-*` tokens only (no legacy classes)
+- Tailwind CSS with JIT compilation
+- Responsive: Mobile-first approach
+
+**Testing**:
+- Unit tests for utilities
+- Integration tests for API endpoints
+- E2E tests for critical flows
+
+---
+
+**Document Version**: 2.0  
+**Last Updated**: 2025-01-19  
+**Maintained By**: TrueVow Engineering Team
+
+This document is the **single source of truth** for Phase 2 SaaS Admin Platform development and integration with the Tenant Application.
+

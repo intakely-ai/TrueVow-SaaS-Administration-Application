@@ -54,10 +54,10 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-background theme-transition">
+      <div className="flex h-screen items-center justify-center bg-tv-bg-primary">
         <div className="text-center">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent"></div>
-          <p className="mt-4 text-foreground-secondary">Loading...</p>
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-tv-accent-primary border-r-transparent"></div>
+          <p className="mt-4 text-tv-text-secondary">Loading...</p>
         </div>
       </div>
     )
@@ -68,11 +68,11 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="flex h-screen bg-background theme-transition">
+    <div className="flex h-screen bg-tv-bg-primary">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
-        <main className="flex-1 overflow-y-auto p-6 bg-background">
+        <main className="flex-1 overflow-y-auto p-6 bg-tv-bg-primary">
           {children}
         </main>
       </div>

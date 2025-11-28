@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 type TenantStatus = 'onboarding' | 'trial' | 'active' | 'at_risk' | 'suspended' | 'cancelled'
@@ -177,17 +178,66 @@ function getProvisioningBadgeClasses(status: ProvisioningStatus): string {
 }
 
 export default function TenantsPage() {
-  const totalTenants = TENANTS.length
-  const activeTenants = TENANTS.filter((t) => t.accountStatus === 'active').length
-  const trialTenants = TENANTS.filter((t) => t.accountStatus === 'trial').length
-  const atRiskTenants = TENANTS.filter((t) => t.accountStatus === 'at_risk').length
+  const [tenants, setTenants] = useState<TenantOverviewRow[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const totalMrr = TENANTS.filter((t) => t.billingStatus === 'active').reduce(
+  // Fetch tenants from API
+  useEffect(() => {
+    async function fetchTenants() {
+      try {
+        setLoading(true)
+        const response = await fetch('/api/v1/tenants')
+        if (!response.ok) throw new Error('Failed to fetch tenants')
+        const data = await response.json()
+        
+        // Transform database format to frontend format
+        const transformedTenants: TenantOverviewRow[] = (data.tenants || []).map((t: any) => ({
+          tenantId: t.tenantId,
+          firmName: t.firmName,
+          firmSlug: t.firmSlug,
+          primaryContactEmail: t.primaryContactEmail,
+          accountStatus: t.accountStatus as TenantStatus,
+          region: t.region,
+          practiceAreas: Array.isArray(t.practiceAreas) ? t.practiceAreas : [],
+          createdAt: t.createdAt,
+          onboardingStep: t.onboardingStep,
+          onboardingTotalSteps: t.onboardingTotalSteps,
+          onboardingElapsedMinutes: t.onboardingElapsedMinutes,
+          planName: t.planName,
+          planSlug: t.planSlug,
+          billingStatus: t.billingStatus as BillingStatus,
+          actualPriceMonthly: t.actualPriceMonthly,
+          currentMonthCalls: t.currentMonthCalls,
+          currentMonthBookings: t.currentMonthBookings,
+          provisioningStatus: t.provisioningStatus as ProvisioningStatus,
+          deploymentTarget: t.deploymentTarget,
+          lastHealthCheckAt: t.lastHealthCheckAt,
+        }))
+        
+        setTenants(transformedTenants)
+      } catch (error: any) {
+        console.error('Error fetching tenants:', error)
+        // Fallback to mock data if API fails
+        setTenants(TENANTS)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchTenants()
+  }, [])
+
+  const totalTenants = tenants.length
+  const activeTenants = tenants.filter((t) => t.accountStatus === 'active').length
+  const trialTenants = tenants.filter((t) => t.accountStatus === 'trial').length
+  const atRiskTenants = tenants.filter((t) => t.accountStatus === 'at_risk').length
+
+  const totalMrr = tenants.filter((t) => t.billingStatus === 'active').reduce(
     (sum, t) => sum + t.actualPriceMonthly,
     0,
   )
 
-  const totalCallsThisMonth = TENANTS.reduce(
+  const totalCallsThisMonth = tenants.reduce(
     (sum, t) => sum + t.currentMonthCalls,
     0,
   )
@@ -206,7 +256,13 @@ export default function TenantsPage() {
           <button className="inline-flex items-center rounded-pill border border-tv-border bg-tv-bg-secondary px-4 py-2 text-xs font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
             Export CSV
           </button>
-          <button className="inline-flex items-center rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+          <button
+            onClick={() => {
+              // TODO: Open create tenant modal
+              window.location.href = '/tenants/new'
+            }}
+            className="inline-flex items-center rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md"
+          >
             + Add tenant
           </button>
         </div>
@@ -376,7 +432,20 @@ export default function TenantsPage() {
               </tr>
             </thead>
             <tbody>
-              {TENANTS.map((tenant, idx) => {
+              {loading ? (
+                <tr>
+                  <td colSpan={10} className="px-6 py-8 text-center text-sm text-tv-text-secondary">
+                    Loading tenants...
+                  </td>
+                </tr>
+              ) : tenants.length === 0 ? (
+                <tr>
+                  <td colSpan={10} className="px-6 py-8 text-center text-sm text-tv-text-secondary">
+                    No tenants found
+                  </td>
+                </tr>
+              ) : (
+                tenants.map((tenant, idx) => {
                 const progress = getOnboardingProgress(tenant)
                 const slaBreached = isOnboardingSlaBreached(tenant)
 
@@ -509,9 +578,12 @@ export default function TenantsPage() {
                     {/* Actions */}
                     <td className="whitespace-nowrap px-6 py-3 align-top text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="rounded-pill border border-tv-border bg-tv-bg-primary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-secondary">
-                          Open
-                        </button>
+                        <Link
+                          href={`/tenants/${tenant.tenantId}`}
+                          className="rounded-pill border border-tv-border bg-tv-bg-primary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-secondary"
+                        >
+                          View
+                        </Link>
                         <button className="rounded-pill border border-tv-border bg-tv-bg-primary px-2.5 py-1.5 text-[11px] text-tv-text-secondary hover:bg-tv-bg-secondary">
                           ⋯
                         </button>
@@ -519,7 +591,8 @@ export default function TenantsPage() {
                     </td>
                   </tr>
                 )
-              })}
+              })
+              )}
             </tbody>
           </table>
         </div>

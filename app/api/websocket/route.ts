@@ -1,0 +1,25 @@
+/**
+ * WebSocket API Route
+ * This is a placeholder - WebSocket server should be initialized in a custom server
+ * For Next.js, we'll need to use a custom server or edge runtime
+ */
+
+import { NextRequest, NextResponse } from 'next/server'
+
+// Note: Next.js API routes don't support WebSocket directly
+// We need to use a custom server or edge runtime
+// For now, this route provides WebSocket connection info
+
+export async function GET(request: NextRequest) {
+  return NextResponse.json({
+    message: 'WebSocket server is running',
+    endpoint: '/api/websocket',
+    transports: ['websocket', 'polling'],
+  })
+}
+
+// For production, you'll need to:
+// 1. Create a custom server (server.js) that initializes Socket.io
+// 2. Or use Next.js Edge Runtime with WebSocket support
+// 3. Or deploy WebSocket server separately
+

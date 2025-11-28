@@ -1,0 +1,96 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { adminSupabase } from '@/lib/supabaseClient'
+import { getCurrentUser } from '@/lib/auth'
+
+/**
+ * GET /api/v1/analytics/usage-events
+ * Get aggregated usage events for analytics dashboard
+ */
+export async function GET(request: NextRequest) {
+  try {
+    const user = await getCurrentUser()
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const { searchParams } = new URL(request.url)
+    const module = searchParams.get('module') // 'all' | 'intake' | 'draft' | 'settle' | 'connect'
+    const startDate = searchParams.get('startDate')
+    const endDate = searchParams.get('endDate')
+    const tenantId = searchParams.get('tenantId')
+
+    // Build query
+    let query = adminSupabase
+      .from('billing_usage_events')
+      .select(`
+        event_id,
+        tenant_id,
+        event_type,
+        module,
+        timestamp,
+        metadata,
+        core_tenants (
+          firm_name,
+          slug
+        )
+      `)
+      .order('timestamp', { ascending: false })
+      .limit(1000) // Limit for performance
+
+    // Apply filters
+    if (module && module !== 'all') {
+      query = query.eq('module', module)
+    }
+
+    if (tenantId) {
+      query = query.eq('tenant_id', tenantId)
+    }
+
+    if (startDate) {
+      query = query.gte('timestamp', startDate)
+    }
+
+    if (endDate) {
+      query = query.lte('timestamp', endDate)
+    }
+
+    const { data, error } = await query
+
+    if (error) {
+      console.error('Error fetching usage events:', error)
+      return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+
+    // Transform data to match frontend format
+    const events = (data || []).map((event: any) => ({
+      tenantId: event.tenant_id,
+      tenantName: event.core_tenants?.firm_name || 'Unknown',
+      eventType: event.event_type,
+      module: event.module || 'intake',
+      createdAt: event.timestamp,
+      metadata: event.metadata || {},
+    }))
+
+    // Calculate aggregates
+    const totalEvents = events.length
+    const uniqueTenants = new Set(events.map((e: any) => e.tenantId)).size
+
+    const eventsByType = events.reduce<Record<string, number>>((acc, event: any) => {
+      acc[event.eventType] = (acc[event.eventType] || 0) + 1
+      return acc
+    }, {})
+
+    return NextResponse.json({
+      events,
+      aggregates: {
+        totalEvents,
+        uniqueTenants,
+        eventsByType,
+      },
+    })
+  } catch (error: any) {
+    console.error('Error fetching analytics usage events:', error)
+    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+  }
+}
+

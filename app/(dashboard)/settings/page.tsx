@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 interface TenantSettings {
   // Profile
@@ -211,6 +211,7 @@ type SettingsTabId =
   | 'voice_ai'
   | 'notifications'
   | 'billing'
+  | 'security'
 
 type CalendarConnectionsTabId =
   | 'connections'
@@ -226,6 +227,7 @@ const TABS: { id: SettingsTabId; label: string }[] = [
   { id: 'voice_ai', label: 'Voice & AI' },
   { id: 'notifications', label: 'Notifications' },
   { id: 'billing', label: 'Billing & Plan' },
+  { id: 'security', label: 'Security' },
 ]
 
 const CALENDAR_CONNECTIONS_TABS: { id: CalendarConnectionsTabId; label: string }[] = [
@@ -459,14 +461,68 @@ function formatCurrency(amount: number): string {
 }
 
 export default function SettingsPage() {
+  // TODO: Get tenant_id from context/auth (for now, use a placeholder)
+  const [tenantId] = useState<string>('current-tenant-id') // Replace with actual tenant ID from auth
   const [activeTab, setActiveTab] = useState<SettingsTabId>('profile')
   const [calendarConnectionsTab, setCalendarConnectionsTab] = useState<CalendarConnectionsTabId>('connections')
   const [showRuleConfig, setShowRuleConfig] = useState<null | 'qualifiedLead' | 'errorRateAlert' | 'droppedCall' | 'bookingCreated' | 'atRiskTenant' | 'complianceConsentExpired'>(null)
-  const [notificationsState] = useState(TENANT_SETTINGS.notifications)
+  const [settings, setSettings] = useState<TenantSettings>(TENANT_SETTINGS)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+
+  // Fetch settings from API
+  useEffect(() => {
+    async function fetchSettings() {
+      try {
+        setLoading(true)
+        const response = await fetch(`/api/v1/tenants/${tenantId}/settings`)
+        if (!response.ok) throw new Error('Failed to fetch settings')
+        const data = await response.json()
+        setSettings(data)
+      } catch (error: any) {
+        console.error('Error fetching settings:', error)
+        // Fallback to mock data if API fails
+        setSettings(TENANT_SETTINGS)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    if (tenantId && tenantId !== 'current-tenant-id') {
+      fetchSettings()
+    } else {
+      setLoading(false)
+    }
+  }, [tenantId])
+
+  // Save settings handler
+  async function handleSaveSettings(tab: SettingsTabId) {
+    try {
+      setSaving(true)
+      const response = await fetch(`/api/v1/tenants/${tenantId}/settings`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tab, ...settings }),
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || 'Failed to save settings')
+      }
+
+      // Show success message (you can add a toast notification here)
+      console.log('Settings saved successfully')
+    } catch (error: any) {
+      console.error('Error saving settings:', error)
+      // Show error message (you can add a toast notification here)
+    } finally {
+      setSaving(false)
+    }
+  }
 
   const callsUsagePct = Math.min(
     100,
-    Math.round((TENANT_SETTINGS.callsThisMonth / TENANT_SETTINGS.totalCallsLimit) * 100),
+    Math.round((settings.callsThisMonth / (settings.totalCallsLimit || 1)) * 100),
   )
 
   return (
@@ -480,11 +536,18 @@ export default function SettingsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2 text-xs">
-          <button className="rounded-pill border border-tv-border bg-tv-bg-secondary px-4 py-2 font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+          <button 
+            onClick={() => window.location.reload()}
+            className="rounded-pill border border-tv-border bg-tv-bg-secondary px-4 py-2 font-medium text-tv-text-secondary hover:bg-tv-bg-primary"
+          >
             Cancel
           </button>
-          <button className="rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 font-medium text-tv-text-primary shadow-md">
-            Save changes
+          <button 
+            onClick={() => handleSaveSettings(activeTab)}
+            disabled={saving || loading}
+            className="rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 font-medium text-tv-text-primary shadow-md disabled:opacity-50"
+          >
+            {saving ? 'Saving...' : 'Save changes'}
           </button>
         </div>
       </div>
@@ -525,7 +588,8 @@ export default function SettingsPage() {
                   <label className="font-medium text-tv-text-primary">Firm name</label>
                   <input
                     type="text"
-                    defaultValue={TENANT_SETTINGS.firmName}
+                    value={settings.firmName}
+                    onChange={(e) => setSettings(prev => ({ ...prev, firmName: e.target.value }))}
                     className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
                   />
                 </div>
@@ -533,7 +597,8 @@ export default function SettingsPage() {
                   <label className="font-medium text-tv-text-primary">Bar number</label>
                   <input
                     type="text"
-                    defaultValue={TENANT_SETTINGS.barNumber}
+                    value={settings.barNumber}
+                    onChange={(e) => setSettings(prev => ({ ...prev, barNumber: e.target.value }))}
                     className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
                   />
                 </div>
@@ -541,14 +606,16 @@ export default function SettingsPage() {
                   <label className="font-medium text-tv-text-primary">Office address</label>
                   <textarea
                     rows={2}
-                    defaultValue={TENANT_SETTINGS.address}
+                    value={settings.address}
+                    onChange={(e) => setSettings(prev => ({ ...prev, address: e.target.value }))}
                     className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
                   />
                 </div>
                 <div className="space-y-1 text-xs">
                   <label className="font-medium text-tv-text-primary">Timezone</label>
                   <select
-                    defaultValue={TENANT_SETTINGS.timezone}
+                    value={settings.timezone}
+                    onChange={(e) => setSettings(prev => ({ ...prev, timezone: e.target.value }))}
                     className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
                   >
                     <option value="America/Los_Angeles">Pacific (PT)</option>
@@ -560,7 +627,8 @@ export default function SettingsPage() {
                 <div className="space-y-1 text-xs">
                   <label className="font-medium text-tv-text-primary">Default language</label>
                   <select
-                    defaultValue={TENANT_SETTINGS.defaultLanguage}
+                    value={settings.defaultLanguage}
+                    onChange={(e) => setSettings(prev => ({ ...prev, defaultLanguage: e.target.value as 'en' | 'es' }))}
                     className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
                   >
                     <option value="en">English (Benjamin)</option>
@@ -577,7 +645,7 @@ export default function SettingsPage() {
                 <div className="flex flex-wrap gap-2">
                   {['Personal injury', 'Motor vehicle accidents', 'Workers’ compensation'].map(
                     (area) => {
-                      const selected = TENANT_SETTINGS.practiceAreas.includes(area)
+                      const selected = settings.practiceAreas.includes(area)
                       return (
                         <button
                           key={area}
@@ -599,118 +667,675 @@ export default function SettingsPage() {
           )}
 
           {activeTab === 'integrations' && (
-            <section className="rounded-lg border border-tv-border bg-tv-bg-secondary p-6 shadow-soft">
-              <h2 className="text-lg font-semibold text-tv-text-primary">Integrations</h2>
-              <p className="mt-1 text-xs text-tv-text-secondary">
-                Connect phone, calendar, and CRM systems used by your firm.
-              </p>
+            <div className="space-y-6">
+              {/* Twilio & Clio Sections (Top) */}
+              <section className="rounded-lg border border-tv-border bg-tv-bg-secondary p-6 shadow-soft">
+                <h2 className="text-lg font-semibold text-tv-text-primary">Phone & CRM Integrations</h2>
+                <p className="mt-1 text-xs text-tv-text-secondary">
+                  Connect phone, calendar, and CRM systems used by your firm.
+                </p>
 
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="space-y-1 text-xs md:col-span-2">
-                  <h3 className="text-sm font-semibold text-tv-text-primary">Twilio</h3>
-                  <p className="text-[11px] text-tv-text-secondary">
-                    Used for phone numbers, call routing, and SMS notifications.
-                  </p>
-                </div>
-                <div className="space-y-1 text-xs">
-                  <label className="font-medium text-tv-text-primary">Account SID</label>
-                  <input
-                    type="text"
-                    defaultValue={TENANT_SETTINGS.twilioSid}
-                    className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
-                  />
-                </div>
-                <div className="space-y-1 text-xs">
-                  <label className="font-medium text-tv-text-primary">Auth token</label>
-                  <input
-                    type="password"
-                    defaultValue={TENANT_SETTINGS.twilioAuthToken}
-                    className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
-                  />
-                </div>
-                <div className="space-y-1 text-xs">
-                  <label className="font-medium text-tv-text-primary">Primary phone number</label>
-                  <input
-                    type="tel"
-                    defaultValue={TENANT_SETTINGS.primaryPhoneNumber}
-                    className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="space-y-2 rounded-lg border border-tv-border bg-tv-bg-primary px-4 py-3 text-xs">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-semibold text-tv-text-primary">Clio</h3>
-                      <p className="text-[11px] text-tv-text-secondary">
-                        Sync qualified leads into Clio as matters.
-                      </p>
-                    </div>
-                    <span className="rounded-pill bg-tv-bg-secondary px-2 py-[3px] text-[10px] text-tv-text-secondary">
-                      {TENANT_SETTINGS.clioApiKey ? 'Connected' : 'Not connected'}
-                    </span>
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="space-y-1 text-xs md:col-span-2">
+                    <h3 className="text-sm font-semibold text-tv-text-primary">Twilio</h3>
+                    <p className="text-[11px] text-tv-text-secondary">
+                      Used for phone numbers, call routing, and SMS notifications.
+                    </p>
                   </div>
-                  <input
-                    type="password"
-                    placeholder="Paste Clio API key"
-                    className="mt-2 w-full rounded-md border border-tv-border bg-tv-bg-secondary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
-                  />
+                  <div className="space-y-1 text-xs">
+                    <label className="font-medium text-tv-text-primary">Account SID</label>
+                    <input
+                      type="text"
+                      value={settings.twilioSid}
+                      onChange={(e) => setSettings(prev => ({ ...prev, twilioSid: e.target.value }))}
+                      className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <label className="font-medium text-tv-text-primary">Auth token</label>
+                    <input
+                      type="password"
+                      value={settings.twilioAuthToken}
+                      onChange={(e) => setSettings(prev => ({ ...prev, twilioAuthToken: e.target.value }))}
+                      className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <label className="font-medium text-tv-text-primary">Primary phone number</label>
+                    <input
+                      type="tel"
+                      value={settings.primaryPhoneNumber}
+                      onChange={(e) => setSettings(prev => ({ ...prev, primaryPhoneNumber: e.target.value }))}
+                      className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                    />
+                  </div>
                 </div>
 
-                <div className="space-y-2 rounded-lg border border-tv-border bg-tv-bg-primary px-4 py-3 text-xs">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-semibold text-tv-text-primary">Google Calendar</h3>
-                      <p className="text-[11px] text-tv-text-secondary">
-                        Send bookings directly into your attorneys&apos; calendars.
-                      </p>
+                <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="space-y-2 rounded-lg border border-tv-border bg-tv-bg-primary px-4 py-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-sm font-semibold text-tv-text-primary">Clio</h3>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          Sync qualified leads into Clio as matters.
+                        </p>
+                      </div>
+                      <span className="rounded-pill bg-tv-bg-secondary px-2 py-[3px] text-[10px] text-tv-text-secondary">
+                        {settings.clioApiKey ? 'Connected' : 'Not connected'}
+                      </span>
                     </div>
-                    <span className="rounded-pill bg-tv-bg-secondary px-2 py-[3px] text-[10px] text-tv-text-secondary">
-                      {TENANT_SETTINGS.googleCalendarConnected ? 'Connected' : 'Not connected'}
-                    </span>
+                    <input
+                      type="password"
+                      placeholder="Paste Clio API key"
+                      className="mt-2 w-full rounded-md border border-tv-border bg-tv-bg-secondary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
+                    />
                   </div>
-                  <button className="mt-2 inline-flex items-center rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
-                    {TENANT_SETTINGS.googleCalendarConnected
-                      ? 'Reconnect Google Calendar'
-                      : 'Connect Google Calendar'}
+                </div>
+
+                <div className="mt-6 space-y-2 text-xs">
+                  <h3 className="text-sm font-semibold text-tv-text-primary">Enabled channels</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {['phone', 'web_chat', 'web_voice', 'sms'].map((channel) => {
+                      const selected = settings.enabledChannels.includes(
+                        channel as TenantSettings['enabledChannels'][number],
+                      )
+                      const label =
+                        channel === 'phone'
+                          ? 'Phone'
+                          : channel === 'web_chat'
+                          ? 'Web chat'
+                          : channel === 'web_voice'
+                          ? 'Web voice'
+                          : 'SMS (coming soon)'
+                      return (
+                        <button
+                          key={channel}
+                          type="button"
+                          disabled={channel === 'sms'}
+                          className={`rounded-pill border px-3 py-1 text-[11px] ${
+                            selected
+                              ? 'border-tv-accent-secondary bg-tv-accent-secondary/10 text-tv-accent-secondary'
+                              : 'border-tv-border bg-tv-bg-primary text-tv-text-secondary hover:bg-tv-bg-secondary'
+                          } ${channel === 'sms' ? 'opacity-50' : ''}`}
+                        >
+                          {label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              </section>
+
+              {/* Calendar Connections Suite */}
+              <section className="rounded-lg border border-tv-border bg-tv-bg-secondary p-6 shadow-soft">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-semibold text-tv-text-primary">Calendar Connections</h2>
+                    <p className="mt-1 text-xs text-tv-text-secondary">
+                      Manage your calendar connections for scheduling and availability.
+                    </p>
+                  </div>
+                  <button className="inline-flex items-center rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+                    + Add Calendar
                   </button>
                 </div>
-              </div>
 
-              <div className="mt-6 space-y-2 text-xs">
-                <h3 className="text-sm font-semibold text-tv-text-primary">Enabled channels</h3>
-                <div className="flex flex-wrap gap-2">
-                  {['phone', 'web_chat', 'web_voice', 'sms'].map((channel) => {
-                    const selected = TENANT_SETTINGS.enabledChannels.includes(
-                      channel as TenantSettings['enabledChannels'][number],
-                    )
-                    const label =
-                      channel === 'phone'
-                        ? 'Phone'
-                        : channel === 'web_chat'
-                        ? 'Web chat'
-                        : channel === 'web_voice'
-                        ? 'Web voice'
-                        : 'SMS (coming soon)'
+                {/* Secondary Tabs */}
+                <div className="mt-6 flex flex-wrap gap-2 border-b border-tv-border pb-2">
+                  {CALENDAR_CONNECTIONS_TABS.map((tab) => {
+                    const isActive = calendarConnectionsTab === tab.id
                     return (
                       <button
-                        key={channel}
+                        key={tab.id}
                         type="button"
-                        disabled={channel === 'sms'}
-                        className={`rounded-pill border px-3 py-1 text-[11px] ${
-                          selected
-                            ? 'border-tv-accent-secondary bg-tv-accent-secondary/10 text-tv-accent-secondary'
-                            : 'border-tv-border bg-tv-bg-primary text-tv-text-secondary hover:bg-tv-bg-secondary'
-                        } ${channel === 'sms' ? 'opacity-50' : ''}`}
+                        onClick={() => setCalendarConnectionsTab(tab.id)}
+                        className={`inline-flex items-center gap-2 rounded-pill border px-3 py-1.5 text-xs font-medium transition-colors ${
+                          isActive
+                            ? 'border-tv-accent-primary bg-tv-accent-primary/15 text-tv-accent-primary'
+                            : 'border-tv-border bg-tv-bg-secondary text-tv-text-secondary hover:bg-tv-bg-primary'
+                        }`}
                       >
-                        {label}
+                        <span>
+                          {tab.id === 'connections' && '📅'}
+                          {tab.id === 'attorney_assignments' && '👥'}
+                          {tab.id === 'tool_configuration' && '🔧'}
+                          {tab.id === 'sync_settings' && '⚙️'}
+                          {tab.id === 'user_access' && '🔐'}
+                        </span>
+                        {tab.label}
                       </button>
                     )
                   })}
                 </div>
-              </div>
-            </section>
+
+                {/* Calendar Connections Tab */}
+                {calendarConnectionsTab === 'connections' && (
+                  <div className="mt-6">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                      {MOCK_CALENDAR_CONNECTIONS.map((connection) => {
+                        const isConnected = connection.status === 'connected'
+                        const statusColor =
+                          connection.status === 'connected'
+                            ? 'bg-emerald-500/10 text-emerald-300'
+                            : connection.status === 'error'
+                            ? 'bg-tv-accent-danger/10 text-tv-accent-danger'
+                            : 'bg-tv-bg-primary text-tv-text-secondary'
+
+                        return (
+                          <div
+                            key={connection.id}
+                            className="rounded-lg border border-tv-border bg-tv-bg-primary p-4 shadow-soft"
+                          >
+                            <div className="flex items-start justify-between">
+                              <div className="flex items-center gap-3">
+                                <div className="text-2xl">{connection.providerIcon}</div>
+                                <div>
+                                  <h3 className="text-sm font-semibold text-tv-text-primary">
+                                    {connection.provider === 'google' && 'Work Gmail'}
+                                    {connection.provider === 'office365' && 'Office 365'}
+                                    {connection.provider === 'calcom' && 'Cal.com'}
+                                  </h3>
+                                  <p className="text-[11px] text-tv-text-secondary">
+                                    {connection.providerName}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 flex items-center justify-between">
+                              <span
+                                className={`inline-flex rounded-pill px-2.5 py-[3px] text-[11px] font-semibold ${statusColor}`}
+                              >
+                                {isConnected ? 'Connected' : connection.status === 'error' ? 'Error' : 'Setup Required'}
+                              </span>
+                            </div>
+
+                            {isConnected && connection.lastSyncedAt && (
+                              <p className="mt-2 text-[11px] text-tv-text-secondary">
+                                Last synced:{' '}
+                                {new Date(connection.lastSyncedAt).toLocaleTimeString('en-US', {
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                  second: '2-digit',
+                                })}
+                              </p>
+                            )}
+
+                            {isConnected && connection.calendars.length > 0 && (
+                              <div className="mt-3 space-y-1">
+                                <p className="text-[11px] font-medium text-tv-text-secondary">
+                                  Connected Calendars:
+                                </p>
+                                {connection.calendars.map((cal) => (
+                                  <label
+                                    key={cal.id}
+                                    className="flex items-center gap-2 text-[11px] text-tv-text-secondary"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={cal.selected}
+                                      className="h-3 w-3 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                    />
+                                    <span
+                                      className={`h-2 w-2 rounded-full ${
+                                        cal.selected ? 'bg-tv-accent-primary' : 'bg-tv-border'
+                                      }`}
+                                    />
+                                    <span>{cal.name}</span>
+                                  </label>
+                                ))}
+                              </div>
+                            )}
+
+                            <div className="mt-4 flex gap-2">
+                              {isConnected ? (
+                                <>
+                                  <button className="flex-1 rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                                    🔄 Sync
+                                  </button>
+                                  <button className="flex-1 rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                                    ⚙️ Settings
+                                  </button>
+                                </>
+                              ) : (
+                                <button className="w-full rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+                                  Connect Calendar
+                                </button>
+                              )}
+                              {!isConnected && (
+                                <button className="rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                                  🗑️ Remove
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Attorney Assignments Tab */}
+                {calendarConnectionsTab === 'attorney_assignments' && (
+                  <div className="mt-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-semibold text-tv-text-primary">
+                        Attorney Calendar Assignments
+                      </h3>
+                      <button className="inline-flex items-center rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+                        + Assign Calendar
+                      </button>
+                    </div>
+
+                    <div className="mt-4 space-y-4">
+                      {MOCK_ATTORNEY_ASSIGNMENTS.map((attorney) => (
+                        <div
+                          key={attorney.id}
+                          className="rounded-lg border border-tv-border bg-tv-bg-primary p-4 shadow-soft"
+                        >
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h4 className="text-sm font-semibold text-tv-text-primary">{attorney.name}</h4>
+                              <p className="text-[11px] text-tv-text-secondary">
+                                {attorney.role} • {attorney.email}
+                              </p>
+                            </div>
+                            <span
+                              className={`inline-flex rounded-pill px-2.5 py-[3px] text-[11px] font-semibold ${
+                                attorney.calendarCount > 0
+                                  ? 'bg-emerald-500/10 text-emerald-300'
+                                  : 'bg-tv-accent-warning/10 text-tv-accent-warning'
+                              }`}
+                            >
+                              {attorney.calendarCount} {attorney.calendarCount === 1 ? 'Calendar' : 'Calendars'}
+                            </span>
+                          </div>
+
+                          {attorney.calendars.length > 0 && (
+                            <div className="mt-4 overflow-hidden rounded-lg border border-tv-border">
+                              <table className="min-w-full text-[11px]">
+                                <thead className="bg-tv-bg-secondary/60">
+                                  <tr>
+                                    <th className="px-3 py-2 text-left font-semibold text-tv-text-secondary">
+                                      Calendar
+                                    </th>
+                                    <th className="px-3 py-2 text-left font-semibold text-tv-text-secondary">
+                                      Provider
+                                    </th>
+                                    <th className="px-3 py-2 text-left font-semibold text-tv-text-secondary">
+                                      Primary
+                                    </th>
+                                    <th className="px-3 py-2 text-right font-semibold text-tv-text-secondary">
+                                      Actions
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {attorney.calendars.map((cal) => (
+                                    <tr
+                                      key={cal.id}
+                                      className="border-t border-tv-border bg-tv-bg-primary hover:bg-tv-bg-secondary/60"
+                                    >
+                                      <td className="px-3 py-2 text-tv-text-primary">{cal.calendarName}</td>
+                                      <td className="px-3 py-2 text-tv-text-secondary">
+                                        {cal.provider === 'google' ? 'Google Calendar' : cal.provider}
+                                      </td>
+                                      <td className="px-3 py-2">
+                                        {cal.isPrimary ? (
+                                          <span className="inline-flex rounded-pill bg-emerald-500/10 px-2 py-[2px] text-[10px] font-medium text-emerald-300">
+                                            Primary
+                                          </span>
+                                        ) : (
+                                          <button className="rounded-pill border border-tv-border bg-tv-bg-secondary px-2 py-[2px] text-[10px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                                            Set Primary
+                                          </button>
+                                        )}
+                                      </td>
+                                      <td className="px-3 py-2 text-right">
+                                        <button className="text-tv-text-secondary hover:text-tv-accent-danger">
+                                          🗑️
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Tool Configuration Tab */}
+                {calendarConnectionsTab === 'tool_configuration' && (
+                  <div className="mt-6">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-semibold text-tv-text-primary">Calendar Tool Configuration</h3>
+                      <div className="flex items-center gap-3">
+                        <select className="rounded-pill border border-tv-border bg-tv-bg-primary px-3 py-1.5 text-xs text-tv-text-primary focus:border-tv-accent-primary focus:outline-none">
+                          <option>All Providers</option>
+                          <option>Google Calendar</option>
+                          <option>Office 365</option>
+                          <option>Cal.com</option>
+                        </select>
+                        <button className="inline-flex items-center rounded-pill border border-tv-border bg-tv-bg-primary px-3 py-1.5 text-xs font-medium text-tv-text-secondary hover:bg-tv-bg-secondary">
+                          + Create Custom Tool
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                      {MOCK_CALENDAR_TOOLS.map((tool) => (
+                        <div
+                          key={tool.id}
+                          className="rounded-lg border border-tv-border bg-tv-bg-primary p-4 shadow-soft"
+                        >
+                          <div className="flex items-start justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xl">{tool.icon}</span>
+                              <div>
+                                <h4 className="text-sm font-semibold text-tv-text-primary">{tool.name}</h4>
+                                <p className="mt-1 text-[11px] text-tv-text-secondary">{tool.description}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-3">
+                            <span className="inline-flex rounded-pill bg-tv-accent-primary/10 px-2 py-[2px] text-[10px] font-medium text-tv-accent-primary">
+                              {tool.integrationProvider === 'google'
+                                ? 'Google Calendar'
+                                : tool.integrationProvider === 'office365'
+                                ? 'Office 365'
+                                : tool.integrationProvider === 'calcom'
+                                ? 'Cal.com'
+                                : 'None'}
+                            </span>
+                          </div>
+
+                          {tool.details && (
+                            <p className="mt-2 text-[11px] text-tv-text-secondary">{tool.details}</p>
+                          )}
+
+                          <div className="mt-4 flex gap-2">
+                            <button className="flex-1 rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                              🔄 Sync
+                            </button>
+                            <button className="flex-1 rounded-pill border border-tv-border bg-tv-bg-secondary px-3 py-1.5 text-[11px] font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                              Configure Tool
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Sync Settings Tab */}
+                {calendarConnectionsTab === 'sync_settings' && (
+                  <div className="mt-6">
+                    <h3 className="text-sm font-semibold text-tv-text-primary">
+                      Calendar Synchronization Settings
+                    </h3>
+                    <p className="mt-1 text-xs text-tv-text-secondary">
+                      Configure global synchronization settings for calendar integration.
+                    </p>
+
+                    <div className="mt-6 space-y-6">
+                      {/* Sync Frequency */}
+                      <div className="space-y-2 text-xs">
+                        <label className="font-medium text-tv-text-primary">Default Sync Interval</label>
+                        <select
+                          defaultValue={MOCK_SYNC_SETTINGS.syncFrequencyMinutes.toString()}
+                          className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                        >
+                          <option value="1">1 minute</option>
+                          <option value="5">5 minutes</option>
+                          <option value="15">15 minutes</option>
+                          <option value="30">30 minutes</option>
+                          <option value="60">1 hour</option>
+                        </select>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          How often calendars should synchronize by default.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2 text-xs">
+                        <label className="font-medium text-tv-text-primary">
+                          Real-time Sync for Upcoming Events
+                        </label>
+                        <select
+                          defaultValue="24"
+                          className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                        >
+                          <option value="1">Events within 1 hour</option>
+                          <option value="6">Events within 6 hours</option>
+                          <option value="24">Events within 24 hours</option>
+                          <option value="48">Events within 48 hours</option>
+                        </select>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          Provides more frequent sync for imminent appointments.
+                        </p>
+                      </div>
+
+                      {/* Conflict Resolution */}
+                      <div className="space-y-2 text-xs">
+                        <label className="font-medium text-tv-text-primary">Default Resolution Strategy</label>
+                        <select
+                          defaultValue={MOCK_SYNC_SETTINGS.conflictResolution}
+                          className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                        >
+                          <option value="newest_wins">Newest Modification Wins</option>
+                          <option value="tenant_wins">Tenant App Wins</option>
+                          <option value="manual">Manual Resolution Required</option>
+                        </select>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          How to resolve conflicts between calendar sources.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2 text-xs">
+                        <label className="font-medium text-tv-text-primary">Auto-Resolve Threshold</label>
+                        <select
+                          defaultValue="minor"
+                          className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                        >
+                          <option value="minor">Minor Changes Only</option>
+                          <option value="all">All Changes</option>
+                          <option value="none">Never Auto-Resolve</option>
+                        </select>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          When to automatically apply the resolution strategy.
+                        </p>
+                      </div>
+
+                      {/* Sync Direction & Data */}
+                      <div className="space-y-3 rounded-lg border border-tv-border bg-tv-bg-primary px-4 py-3 text-xs">
+                        <label className="flex items-center gap-2">
+                          <input
+                            type="checkbox"
+                            checked={MOCK_SYNC_SETTINGS.twoWaySync}
+                            className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                          />
+                          <span className="font-medium text-tv-text-primary">Enable Two-way Synchronization</span>
+                        </label>
+                        <p className="text-[11px] text-tv-text-secondary">
+                          Changes can flow both to and from external calendars.
+                        </p>
+
+                        <div className="mt-3 space-y-2">
+                          <p className="font-medium text-tv-text-primary">Data to Synchronize:</p>
+                          {[
+                            { key: 'syncEventDetails', label: 'Event Details', checked: MOCK_SYNC_SETTINGS.syncEventDetails },
+                            { key: 'syncReminders', label: 'Reminders', checked: MOCK_SYNC_SETTINGS.syncReminders },
+                            { key: 'syncMeetingLinks', label: 'Meeting Links', checked: MOCK_SYNC_SETTINGS.syncMeetingLinks },
+                            { key: 'syncParticipantInfo', label: 'Participant Information', checked: MOCK_SYNC_SETTINGS.syncParticipantInfo },
+                            { key: 'syncAttachments', label: 'Attachments', checked: MOCK_SYNC_SETTINGS.syncAttachments },
+                            { key: 'syncPrivateNotes', label: 'Private Notes', checked: MOCK_SYNC_SETTINGS.syncPrivateNotes },
+                          ].map((item) => (
+                            <label key={item.key} className="flex items-center gap-2 text-[11px] text-tv-text-secondary">
+                              <input
+                                type="checkbox"
+                                checked={item.checked}
+                                className="h-3 w-3 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                              />
+                              <span>{item.label}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 flex justify-end gap-2">
+                      <button className="rounded-pill border border-tv-border bg-tv-bg-primary px-4 py-2 text-xs font-medium text-tv-text-secondary hover:bg-tv-bg-secondary">
+                        Reset to Defaults
+                      </button>
+                      <button className="rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+                        Save Sync Settings
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* User Access Tab */}
+                {calendarConnectionsTab === 'user_access' && (
+                  <div className="mt-6">
+                    <h3 className="text-sm font-semibold text-tv-text-primary">Calendar Permissions</h3>
+                    <p className="mt-1 text-xs text-tv-text-secondary">
+                      Manage which users and roles can access calendar features.
+                    </p>
+
+                    {/* User Permissions Table */}
+                    <div className="mt-6">
+                      <h4 className="mb-3 text-xs font-semibold text-tv-text-primary">User Permissions</h4>
+                      <div className="overflow-hidden rounded-lg border border-tv-border">
+                        <table className="min-w-full text-[11px]">
+                          <thead className="bg-tv-bg-secondary/60">
+                            <tr>
+                              <th className="px-3 py-2 text-left font-semibold text-tv-text-secondary">USER</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">VIEW</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">
+                                ADD/EDIT
+                              </th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">DELETE</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">
+                                MANAGE CONNECTIONS
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {MOCK_USER_PERMISSIONS.map((user) => (
+                              <tr
+                                key={user.userId}
+                                className="border-t border-tv-border bg-tv-bg-primary hover:bg-tv-bg-secondary/60"
+                              >
+                                <td className="px-3 py-2">
+                                  <div className="text-tv-text-primary">{user.userName}</div>
+                                  <div className="text-[10px] text-tv-text-secondary">{user.role}</div>
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={user.view}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={user.addEdit}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={user.delete}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={user.manageConnections}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    {/* Role Defaults Table */}
+                    <div className="mt-6">
+                      <h4 className="mb-3 text-xs font-semibold text-tv-text-primary">Role Defaults</h4>
+                      <div className="overflow-hidden rounded-lg border border-tv-border">
+                        <table className="min-w-full text-[11px]">
+                          <thead className="bg-tv-bg-secondary/60">
+                            <tr>
+                              <th className="px-3 py-2 text-left font-semibold text-tv-text-secondary">ROLE</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">VIEW</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">
+                                ADD/EDIT
+                              </th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">DELETE</th>
+                              <th className="px-3 py-2 text-center font-semibold text-tv-text-secondary">
+                                MANAGE CONNECTIONS
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {[
+                              { role: 'Administrator', view: true, addEdit: true, delete: true, manageConnections: true },
+                              { role: 'Attorney', view: true, addEdit: true, delete: false, manageConnections: false },
+                              { role: 'Paralegal', view: true, addEdit: false, delete: false, manageConnections: false },
+                            ].map((rolePerm, idx) => (
+                              <tr
+                                key={idx}
+                                className="border-t border-tv-border bg-tv-bg-primary hover:bg-tv-bg-secondary/60"
+                              >
+                                <td className="px-3 py-2 text-tv-text-primary">{rolePerm.role}</td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={rolePerm.view}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={rolePerm.addEdit}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={rolePerm.delete}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                                <td className="px-3 py-2 text-center">
+                                  <input
+                                    type="checkbox"
+                                    checked={rolePerm.manageConnections}
+                                    className="h-4 w-4 rounded border-tv-border bg-tv-bg-secondary text-tv-accent-primary focus:outline-none"
+                                  />
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </section>
+            </div>
           )}
 
           {activeTab === 'compliance' && (
@@ -728,7 +1353,8 @@ export default function SettingsPage() {
                 </div>
                 <textarea
                   rows={3}
-                  defaultValue={TENANT_SETTINGS.tcpaConsentText}
+                  value={settings.tcpaConsentText}
+                  onChange={(e) => setSettings(prev => ({ ...prev, tcpaConsentText: e.target.value }))}
                   className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
                 />
               </div>
@@ -743,13 +1369,16 @@ export default function SettingsPage() {
                 </div>
                 <button
                   type="button"
-                  className={`flex h-5 w-9 items-center rounded-full p-0.5 ${
-                    TENANT_SETTINGS.hipaaRedactionEnabled
+                  onClick={() => setSettings(prev => ({ ...prev, hipaaRedactionEnabled: !prev.hipaaRedactionEnabled }))}
+                  className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
+                    settings.hipaaRedactionEnabled
                       ? 'bg-tv-accent-secondary'
                       : 'bg-tv-border'
                   }`}
                 >
-                  <div className="h-4 w-4 rounded-full bg-tv-bg-primary" />
+                  <div className={`h-4 w-4 rounded-full bg-tv-bg-primary transition-transform ${
+                    settings.hipaaRedactionEnabled ? 'translate-x-4' : 'translate-x-0'
+                  }`} />
                 </button>
               </div>
 
@@ -763,7 +1392,8 @@ export default function SettingsPage() {
                 </div>
                 <textarea
                   rows={3}
-                  defaultValue={TENANT_SETTINGS.uplDisclaimerText}
+                  value={settings.uplDisclaimerText}
+                  onChange={(e) => setSettings(prev => ({ ...prev, uplDisclaimerText: e.target.value }))}
                   className="w-full rounded-md border border-tv-border bg-tv-bg-primary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
                 />
               </div>
@@ -780,7 +1410,7 @@ export default function SettingsPage() {
                     accept="application/pdf"
                     className="text-[11px] text-tv-text-secondary file:mr-3 file:rounded-pill file:border-0 file:bg-tv-bg-secondary file:px-3 file:py-1.5 file:text-[11px] file:font-medium file:text-tv-text-secondary hover:file:bg-tv-bg-primary"
                   />
-                  {TENANT_SETTINGS.engagementLetterUrl && (
+                  {settings.engagementLetterUrl && (
                     <button
                       type="button"
                       className="text-[11px] font-medium text-tv-accent-primary underline-offset-2 hover:underline"
@@ -838,11 +1468,12 @@ export default function SettingsPage() {
                       description: 'US Spanish, warm and conversational.',
                     },
                   ].map((voice) => {
-                    const selected = TENANT_SETTINGS.voicePreference === voice.id
+                    const selected = settings.voicePreference === voice.id
                     return (
                       <button
                         key={voice.id}
                         type="button"
+                        onClick={() => setSettings(prev => ({ ...prev, voicePreference: voice.id }))}
                         className={`flex flex-col items-start rounded-lg border px-3 py-3 text-left ${
                           selected
                             ? 'border-tv-accent-primary bg-tv-accent-primary/10'
@@ -1271,12 +1902,12 @@ export default function SettingsPage() {
                     Current plan
                   </p>
                   <p className="mt-1 text-sm font-semibold text-tv-text-primary">
-                    {TENANT_SETTINGS.planName} •{' '}
-                    {formatCurrency(TENANT_SETTINGS.actualPriceMonthly)}/month
+                    {settings.planName} •{' '}
+                    {formatCurrency(settings.actualPriceMonthly)}/month
                   </p>
                   <p className="mt-1 text-[11px] text-tv-text-secondary">
-                    Billing period {TENANT_SETTINGS.currentPeriodStart} →{' '}
-                    {TENANT_SETTINGS.currentPeriodEnd}
+                    Billing period {settings.currentPeriodStart} →{' '}
+                    {settings.currentPeriodEnd}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -1302,7 +1933,7 @@ export default function SettingsPage() {
                     </p>
                   </div>
                   <span className="rounded-pill bg-tv-bg-secondary px-3 py-[3px] text-[10px] text-tv-text-secondary">
-                    {TENANT_SETTINGS.callsThisMonth} calls · {TENANT_SETTINGS.bookingsThisMonth}{' '}
+                    {settings.callsThisMonth} calls · {settings.bookingsThisMonth}{' '}
                     bookings
                   </span>
                 </div>
@@ -1310,7 +1941,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between text-[11px] text-tv-text-secondary">
                     <span>Calls</span>
                     <span>
-                      {TENANT_SETTINGS.callsThisMonth} / {TENANT_SETTINGS.totalCallsLimit} (
+                      {settings.callsThisMonth} / {settings.totalCallsLimit} (
                       {callsUsagePct}%)
                     </span>
                   </div>
@@ -1390,7 +2021,7 @@ export default function SettingsPage() {
                       description: 'Referral routing to partner firms and networks.',
                     },
                   ].map((module) => {
-                    const enabled = TENANT_SETTINGS.modules[module.key]
+                    const enabled = settings.modules[module.key]
                     const isFuture =
                       module.key === 'draft' || module.key === 'settle' || module.key === 'connect'
                     return (
@@ -1431,6 +2062,121 @@ export default function SettingsPage() {
                     )
                   })}
                 </div>
+              </div>
+            </section>
+          )}
+
+          {activeTab === 'security' && (
+            <section className="space-y-6 rounded-lg border border-tv-border bg-tv-bg-secondary p-6 shadow-soft">
+              <h2 className="text-lg font-semibold text-tv-text-primary">Security</h2>
+              <p className="mt-1 text-xs text-tv-text-secondary">
+                Manage API keys, authentication, and security settings for your firm.
+              </p>
+
+              {/* API Keys */}
+              <div className="space-y-4 rounded-lg border border-tv-border bg-tv-bg-primary p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-semibold text-tv-text-primary">API Keys</h3>
+                    <p className="mt-1 text-[11px] text-tv-text-secondary">
+                      Manage API keys for Tenant App integration and third-party services.
+                    </p>
+                  </div>
+                  <button className="rounded-pill bg-gradient-to-r from-tv-accent-primary to-tv-accent-secondary px-4 py-2 text-xs font-medium text-tv-text-primary shadow-md">
+                    + Generate API Key
+                  </button>
+                </div>
+                <div className="space-y-2 text-xs">
+                  <p className="text-[11px] text-tv-text-secondary">
+                    API keys are used by Tenant App to authenticate with SaaS Admin. Rotate keys regularly for security.
+                  </p>
+                  <div className="rounded-lg border border-tv-border bg-tv-bg-secondary p-3">
+                    <p className="text-[11px] text-tv-text-secondary">No API keys configured yet.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Two-Factor Authentication */}
+              <div className="space-y-4 rounded-lg border border-tv-border bg-tv-bg-primary p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-semibold text-tv-text-primary">Two-Factor Authentication</h3>
+                    <p className="mt-1 text-[11px] text-tv-text-secondary">
+                      Require 2FA for all admin users accessing this tenant.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${
+                      false ? 'bg-tv-accent-secondary' : 'bg-tv-border'
+                    }`}
+                  >
+                    <div className={`h-4 w-4 rounded-full bg-tv-bg-primary transition-transform ${
+                      false ? 'translate-x-4' : 'translate-x-0'
+                    }`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* IP Whitelist */}
+              <div className="space-y-4 rounded-lg border border-tv-border bg-tv-bg-primary p-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-tv-text-primary">IP Whitelist</h3>
+                  <p className="mt-1 text-[11px] text-tv-text-secondary">
+                    Restrict API access to specific IP addresses (optional).
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <input
+                    type="text"
+                    placeholder="192.168.1.1, 10.0.0.0/8"
+                    className="w-full rounded-md border border-tv-border bg-tv-bg-secondary px-3 py-2 text-sm text-tv-text-primary placeholder:text-tv-text-secondary focus:border-tv-accent-primary focus:outline-none"
+                  />
+                  <p className="text-[11px] text-tv-text-secondary">
+                    Enter IP addresses or CIDR ranges, separated by commas.
+                  </p>
+                </div>
+              </div>
+
+              {/* Session Management */}
+              <div className="space-y-4 rounded-lg border border-tv-border bg-tv-bg-primary p-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-tv-text-primary">Session Management</h3>
+                  <p className="mt-1 text-[11px] text-tv-text-secondary">
+                    Configure session timeout and security policies.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div className="space-y-1 text-xs">
+                    <label className="font-medium text-tv-text-primary">Session Timeout (minutes)</label>
+                    <input
+                      type="number"
+                      defaultValue={30}
+                      className="w-full rounded-md border border-tv-border bg-tv-bg-secondary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="space-y-1 text-xs">
+                    <label className="font-medium text-tv-text-primary">Max Concurrent Sessions</label>
+                    <input
+                      type="number"
+                      defaultValue={5}
+                      className="w-full rounded-md border border-tv-border bg-tv-bg-secondary px-3 py-2 text-sm text-tv-text-primary focus:border-tv-accent-primary focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Audit Log */}
+              <div className="space-y-4 rounded-lg border border-tv-border bg-tv-bg-primary p-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-tv-text-primary">Audit Log</h3>
+                  <p className="mt-1 text-[11px] text-tv-text-secondary">
+                    View security events and access logs for this tenant.
+                  </p>
+                </div>
+                <button className="rounded-pill border border-tv-border bg-tv-bg-secondary px-4 py-2 text-xs font-medium text-tv-text-secondary hover:bg-tv-bg-primary">
+                  View Audit Log
+                </button>
               </div>
             </section>
           )}

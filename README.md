@@ -6,6 +6,27 @@
 
 ---
 
+## 🚨 **BREAKING CHANGES ALERT**
+
+**Date:** 2025-01-19  
+**Priority:** ⚠️ **HIGH**
+
+### **Table Name Standardization**
+
+The SaaS Admin database has standardized table names. **All SaaS Admin code has been updated.**
+
+**Tenant App Agent:** See `docs/BREAKING_CHANGES_TENANT_APP.md` for required updates.
+
+**Quick Summary:**
+- `subscription_tenants` → `pricing_subscriptions`
+- `subscription_plans` → `pricing_tiers`
+- `tenant_accounts` → `core_tenants`
+- `notifications` → `system_notifications`
+
+**Status:** ✅ SaaS Admin Updated | ⚠️ Tenant App Action Required
+
+---
+
 ## 📋 Overview
 
 This is the **centralized SaaS administration platform** for TrueVow - where you manage:

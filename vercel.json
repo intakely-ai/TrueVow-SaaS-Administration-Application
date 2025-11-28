@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/v1/support/recordings/reminders",
+      "schedule": "0 9 * * *"
+    }
+  ]
+}

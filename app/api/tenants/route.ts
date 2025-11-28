@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
 
       if (trialPlan) {
         await adminSupabase
-          .from('subscriptions')
+          .from('pricing_subscriptions')
           .insert({
             tenant_id: tenant.tenant_id,
             pricing_tier_id: trialPlan.tier_id,

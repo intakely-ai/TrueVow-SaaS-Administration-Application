@@ -10,23 +10,44 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-// Temporary mock data to give the dashboard a real chart look.
-// Later we can replace this with real analytics data from Supabase.
-const data = [
-  { month: 'Jan', tenants: 2 },
-  { month: 'Feb', tenants: 3 },
-  { month: 'Mar', tenants: 5 },
-  { month: 'Apr', tenants: 7 },
-  { month: 'May', tenants: 9 },
-  { month: 'Jun', tenants: 11 },
-  { month: 'Jul', tenants: 12 },
-]
+interface GrowthDataPoint {
+  month: string
+  count: number
+}
 
-export function TenantGrowthChart() {
+interface TenantGrowthChartProps {
+  data?: GrowthDataPoint[]
+}
+
+export function TenantGrowthChart({ data = [] }: TenantGrowthChartProps) {
+  // Format data for chart: convert YYYY-MM to month abbreviation and calculate cumulative count
+  const formattedData = data.map((point, index) => {
+    const date = new Date(point.month + '-01')
+    const monthAbbr = date.toLocaleDateString('en-US', { month: 'short' })
+    
+    // Calculate cumulative count (total tenants up to this month)
+    const cumulativeCount = data.slice(0, index + 1).reduce((sum, d) => sum + d.count, 0)
+    
+    return {
+      month: monthAbbr,
+      tenants: cumulativeCount,
+      newTenants: point.count,
+    }
+  })
+
+  // If no data, show empty state
+  if (formattedData.length === 0) {
+    return (
+      <div className="flex h-48 items-center justify-center text-sm text-tv-text-secondary">
+        No growth data available
+      </div>
+    )
+  }
+
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+        <LineChart data={formattedData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis
             dataKey="month"
@@ -46,6 +67,11 @@ export function TenantGrowthChart() {
               border: '1px solid hsl(var(--border))',
               borderRadius: 8,
               fontSize: 12,
+            }}
+            formatter={(value: any, name: string) => {
+              if (name === 'tenants') return [`${value} tenants`, 'Total Tenants']
+              if (name === 'newTenants') return [`${value} new`, 'New This Month']
+              return value
             }}
           />
           <Line

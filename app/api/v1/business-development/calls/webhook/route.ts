@@ -1,0 +1,85 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { adminSupabase } from '@/lib/supabaseClient'
+import { createPhoneCallRecording } from '@/lib/recordings/recordingService'
+import { getCurrentUser } from '@/lib/auth'
+
+/**
+ * POST /api/v1/business-development/calls/webhook
+ * Receive Twilio call events for business development calls
+ */
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.formData() // Twilio sends form data
+
+    // Parse Twilio webhook data
+    const callSid = body.get('CallSid') as string
+    const from = body.get('From') as string
+    const to = body.get('To') as string
+    const callStatus = body.get('CallStatus') as string
+    const callDuration = body.get('CallDuration') as string
+    const recordingUrl = body.get('RecordingUrl') as string
+
+    if (!callSid || !from || !to) {
+      return NextResponse.json({ error: 'Missing required Twilio fields' }, { status: 400 })
+    }
+
+    // Only process completed calls
+    if (callStatus !== 'completed') {
+      return NextResponse.json({ success: true, message: 'Call not completed yet' })
+    }
+
+    // Find tenant by phone number
+    const tenantId = await findTenantByPhoneNumber(to)
+
+    if (!tenantId) {
+      console.warn(`No tenant found for phone number ${to}`)
+      return NextResponse.json({ success: true, message: 'No tenant found' })
+    }
+
+    // Get current user (BD rep)
+    const user = await getCurrentUser()
+
+    // Get tenant info
+    const { data: tenant } = await adminSupabase
+      .from('core_tenants')
+      .select('primary_contact_name, primary_contact_email, primary_contact_phone')
+      .eq('tenant_id', tenantId)
+      .single()
+
+    // Create business development call recording
+    await createPhoneCallRecording(tenantId, {
+      call_sid: callSid,
+      from_number: from,
+      to_number: to,
+      duration_seconds: callDuration ? parseInt(callDuration) : 0,
+      recording_url: recordingUrl || undefined,
+      started_at: new Date().toISOString(),
+      ended_at: callStatus === 'completed' ? new Date().toISOString() : undefined,
+      module: 'business_development',
+      truevow_user_id: user?.id,
+      truevow_user_name: user?.full_name || user?.email,
+      truevow_user_email: user?.email,
+      law_firm_contact_name: tenant?.primary_contact_name,
+      law_firm_contact_email: tenant?.primary_contact_email,
+      law_firm_contact_phone: tenant?.primary_contact_phone,
+    })
+
+    return NextResponse.json({ success: true })
+  } catch (error: any) {
+    console.error('Error processing business development call webhook:', error)
+    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+  }
+}
+
+// Helper function
+async function findTenantByPhoneNumber(phoneNumber: string): Promise<string | null> {
+  const { data: tenant } = await adminSupabase
+    .from('tenant_phone_numbers')
+    .select('tenant_id')
+    .eq('phone_number', phoneNumber)
+    .is('deleted_at', null)
+    .single()
+
+  return tenant?.tenant_id || null
+}
+

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 type UsageModule = 'all' | 'intake' | 'draft' | 'settle' | 'connect'
 
@@ -12,57 +12,7 @@ interface UsageEventRow {
   createdAt: string
 }
 
-const USAGE_EVENTS: UsageEventRow[] = [
-  {
-    tenantId: 'oakwood-law',
-    tenantName: 'Oakwood Injury Law',
-    eventType: 'calls_intake_completed',
-    module: 'intake',
-    createdAt: '2025-11-16T09:15:00Z',
-  },
-  {
-    tenantId: 'oakwood-law',
-    tenantName: 'Oakwood Injury Law',
-    eventType: 'intake_lead_qualified',
-    module: 'intake',
-    createdAt: '2025-11-16T09:16:00Z',
-  },
-  {
-    tenantId: 'harbor-legal',
-    tenantName: 'Harbor Legal Group',
-    eventType: 'calls_intake_completed',
-    module: 'intake',
-    createdAt: '2025-11-16T09:17:00Z',
-  },
-  {
-    tenantId: 'sunrise-law',
-    tenantName: 'Sunrise Workers Comp',
-    eventType: 'intake_error_pipeline',
-    module: 'intake',
-    createdAt: '2025-11-16T08:55:00Z',
-  },
-  {
-    tenantId: 'oakwood-law',
-    tenantName: 'Oakwood Injury Law',
-    eventType: 'draft_document_created',
-    module: 'draft',
-    createdAt: '2025-11-15T18:30:00Z',
-  },
-  {
-    tenantId: 'oakwood-law',
-    tenantName: 'Oakwood Injury Law',
-    eventType: 'settle_offer_generated',
-    module: 'settle',
-    createdAt: '2025-11-15T18:45:00Z',
-  },
-  {
-    tenantId: 'cliffside-law',
-    tenantName: 'Cliffside Trial Lawyers',
-    eventType: 'connect_referral_created',
-    module: 'connect',
-    createdAt: '2025-11-15T19:10:00Z',
-  },
-]
+// Removed mock data - now fetched from API
 
 function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleString('en-US', {
@@ -75,19 +25,62 @@ function formatDate(dateString: string): string {
 
 export default function AnalyticsPage() {
   const [activeModule, setActiveModule] = useState<UsageModule>('all')
+  const [events, setEvents] = useState<UsageEventRow[]>([])
+  const [loading, setLoading] = useState(true)
+  const [aggregates, setAggregates] = useState({
+    totalEvents: 0,
+    uniqueTenants: 0,
+    eventsByType: {} as Record<string, number>,
+  })
+
+  // Fetch usage events from API
+  useEffect(() => {
+    async function fetchUsageEvents() {
+      try {
+        setLoading(true)
+        const params = new URLSearchParams()
+        if (activeModule !== 'all') {
+          params.append('module', activeModule)
+        }
+        
+        const response = await fetch(`/api/v1/analytics/usage-events?${params.toString()}`)
+        if (!response.ok) throw new Error('Failed to fetch usage events')
+        
+        const data = await response.json()
+        setEvents(data.events || [])
+        setAggregates(data.aggregates || {
+          totalEvents: 0,
+          uniqueTenants: 0,
+          eventsByType: {},
+        })
+      } catch (error: any) {
+        console.error('Error fetching usage events:', error)
+        // Fallback to empty array on error
+        setEvents([])
+        setAggregates({
+          totalEvents: 0,
+          uniqueTenants: 0,
+          eventsByType: {},
+        })
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchUsageEvents()
+  }, [activeModule])
 
   const filteredEvents = useMemo(
     () =>
       activeModule === 'all'
-        ? USAGE_EVENTS
-        : USAGE_EVENTS.filter((e) => e.module === activeModule),
-    [activeModule],
+        ? events
+        : events.filter((e) => e.module === activeModule),
+    [activeModule, events],
   )
 
-  const totalEvents = filteredEvents.length
-  const uniqueTenants = new Set(filteredEvents.map((m) => m.tenantId)).size
-
-  const eventsByType = filteredEvents.reduce<Record<string, number>>((acc, event) => {
+  const totalEvents = aggregates.totalEvents || filteredEvents.length
+  const uniqueTenants = aggregates.uniqueTenants || new Set(filteredEvents.map((m) => m.tenantId)).size
+  const eventsByType = aggregates.eventsByType || filteredEvents.reduce<Record<string, number>>((acc, event) => {
     acc[event.eventType] = (acc[event.eventType] || 0) + 1
     return acc
   }, {})
@@ -96,6 +89,11 @@ export default function AnalyticsPage() {
     <div className="space-y-8">
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        {loading && (
+          <div className="absolute inset-0 flex items-center justify-center bg-tv-bg-primary/50">
+            <p className="text-sm text-tv-text-secondary">Loading analytics data...</p>
+          </div>
+        )}
         <div>
           <h1 className="text-2xl font-semibold text-tv-text-primary">Analytics</h1>
           <p className="mt-1 text-sm text-tv-text-secondary">
