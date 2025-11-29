@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/recordings/[recording_id]/export
@@ -91,7 +94,7 @@ export async function POST(
       .single()
 
     if (exportError) {
-      console.error('Error creating export log:', exportError)
+      logger.error('Error creating export log:', exportError)
       // Continue anyway - export log is for audit, not critical
     }
 
@@ -113,7 +116,7 @@ export async function POST(
       expires_at: exportRecord?.export_expires_at,
     })
   } catch (error: any) {
-    console.error('Error exporting recording:', error)
+    logger.error('Error exporting recording:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

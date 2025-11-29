@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/calendar/assignments
  * Get attorney calendar assignments
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
     const tenantId = searchParams.get('tenant_id')
 
     if (!tenantId) {
-      return NextResponse.json({ error: 'tenant_id is required' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('tenant_id is required')
     }
 
     const { data: assignments, error } = await adminSupabase
@@ -41,36 +47,35 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching calendar assignments:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching calendar assignments:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ assignments: assignments || [], count: assignments?.length || 0 })
+    return createSuccessResponse({ assignments: assignments || [], count: assignments?.length || 0  })
   } catch (error: any) {
-    console.error('Error fetching calendar assignments:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching calendar assignments:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/calendar/assignments
  * Create a new calendar assignment
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { tenant_id, user_id, calendar_connection_id, is_primary } = body
 
     if (!tenant_id || !user_id || !calendar_connection_id) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, user_id, calendar_connection_id' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, user_id, calendar_connection_id')
     }
 
     const { data: assignment, error } = await adminSupabase
@@ -86,14 +91,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating calendar assignment:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating calendar assignment:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ assignment }, { status: 201 })
+    return createSuccessResponse({ assignment  }, 201)
   } catch (error: any) {
-    console.error('Error creating calendar assignment:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating calendar assignment:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

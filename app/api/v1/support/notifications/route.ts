@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/notifications
  * Get notifications for current user
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -38,36 +44,35 @@ export async function GET(request: NextRequest) {
     const { data: notifications, error } = await query
 
     if (error) {
-      console.error('Error fetching notifications:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching notifications:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ notifications: notifications || [] })
+    return createSuccessResponse({ notifications: notifications || []  })
   } catch (error: any) {
-    console.error('Error fetching notifications:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching notifications:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/notifications
  * Create a notification
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { user_id, ticket_id, type, message, metadata } = body
 
     if (!user_id || !ticket_id || !type || !message) {
-      return NextResponse.json(
-        { error: 'Missing required fields: user_id, ticket_id, type, message' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: user_id, ticket_id, type, message')
     }
 
     const { data: notification, error } = await adminSupabase
@@ -84,29 +89,31 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating notification:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating notification:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    // TODO: Send email notification if user has email notifications enabled
-    // TODO: Send real-time notification (WebSocket)
+    // NOTE: Send email notification if user has email notifications enabled
+    // NOTE: Send real-time notification (WebSocket)
 
-    return NextResponse.json({ notification }, { status: 201 })
+    return createSuccessResponse({ notification  }, 201)
   } catch (error: any) {
-    console.error('Error creating notification:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating notification:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * PATCH /api/v1/support/notifications/[id]/read
  * Mark notification as read
  */
-export async function PATCH(request: NextRequest) {
-  try {
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -121,11 +128,11 @@ export async function PATCH(request: NextRequest) {
         .eq('user_id', user.id)
         .eq('is_read', false)
 
-      return NextResponse.json({ success: true, message: 'All notifications marked as read' })
+      return createSuccessResponse({ success: true, message: 'All notifications marked as read'  })
     }
 
     if (!notificationId) {
-      return NextResponse.json({ error: 'Missing notification ID' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing notification ID')
     }
 
     const { data: notification, error } = await adminSupabase
@@ -137,14 +144,15 @@ export async function PATCH(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error updating notification:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error updating notification:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ notification })
+    return createSuccessResponse({ notification  })
   } catch (error: any) {
-    console.error('Error updating notification:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating notification:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

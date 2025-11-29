@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/sla/initialize
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (trackingError) {
-        console.error('Error creating SLA tracking:', trackingError)
+        logger.error('Error creating SLA tracking:', trackingError)
         return NextResponse.json({ error: 'Failed to initialize SLA tracking' }, { status: 500 })
       }
 
@@ -108,13 +111,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (trackingError) {
-      console.error('Error creating SLA tracking:', trackingError)
+      logger.error('Error creating SLA tracking:', trackingError)
       return NextResponse.json({ error: 'Failed to initialize SLA tracking' }, { status: 500 })
     }
 
     return NextResponse.json({ tracking, policy })
   } catch (error: any) {
-    console.error('Error initializing SLA:', error)
+    logger.error('Error initializing SLA:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

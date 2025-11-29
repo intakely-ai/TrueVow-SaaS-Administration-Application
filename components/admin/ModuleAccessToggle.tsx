@@ -35,7 +35,7 @@ export function ModuleAccessToggle({ tenantId, subscriptionId }: ModuleAccessTog
       
       if (subscriptionId) {
         const { data: subscription } = await adminSupabase
-          .from('subscriptions')
+          .from('pricing_subscriptions')
           .select('*, pricing_tiers(*)')
           .eq('subscription_id', subscriptionId)
           .single()
@@ -114,7 +114,7 @@ export function ModuleAccessToggle({ tenantId, subscriptionId }: ModuleAccessTog
       // In a real implementation, you might want to create a custom plan override
       if (subscriptionId) {
         const { data: subscription } = await adminSupabase
-          .from('subscriptions')
+          .from('pricing_subscriptions')
           .select('plan_id, pricing_tiers(*)')
           .eq('subscription_id', subscriptionId)
           .single()

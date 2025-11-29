@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/leads/[lead_id]/convert-to-tenant
@@ -99,7 +102,7 @@ export async function POST(
       .single()
 
     if (tenantError) {
-      console.error('Error creating tenant:', tenantError)
+      logger.error('Error creating tenant:', tenantError)
       return NextResponse.json({ error: tenantError.message }, { status: 500 })
     }
 
@@ -142,7 +145,7 @@ export async function POST(
       .single()
 
     if (subscriptionError) {
-      console.error('Error creating subscription:', subscriptionError)
+      logger.error('Error creating subscription:', subscriptionError)
       // Rollback tenant creation
       await adminSupabase.from('core_tenants').delete().eq('tenant_id', tenant.tenant_id)
       return NextResponse.json({ error: subscriptionError.message }, { status: 500 })
@@ -170,7 +173,7 @@ export async function POST(
       })
     } catch (error) {
       // Table might not exist yet, that's okay
-      console.warn('tenant_compliance table might not exist:', error)
+      logger.warn('tenant_compliance table might not exist:', error)
     }
 
     // 6. Initialize tenant_integrations (if table exists)
@@ -182,7 +185,7 @@ export async function POST(
       })
     } catch (error) {
       // Table might not exist yet, that's okay
-      console.warn('tenant_integrations table might not exist:', error)
+      logger.warn('tenant_integrations table might not exist:', error)
     }
 
     // 7. Update lead with converted_to_tenant_id and move to 'won' stage
@@ -224,7 +227,7 @@ export async function POST(
       },
     })
   } catch (error: any) {
-    console.error('Error converting lead to tenant:', error)
+    logger.error('Error converting lead to tenant:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

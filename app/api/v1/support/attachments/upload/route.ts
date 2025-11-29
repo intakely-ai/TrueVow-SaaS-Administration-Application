@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/attachments/upload
@@ -51,7 +52,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error storing attachment:', error)
+      logger.error('Error storing attachment:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest) {
       },
     })
   } catch (error: any) {
-    console.error('Error uploading attachment:', error)
+    logger.error('Error uploading attachment:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

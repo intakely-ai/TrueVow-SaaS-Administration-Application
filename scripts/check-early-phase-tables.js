@@ -22,7 +22,7 @@ async function checkEarlyPhaseTables() {
       'billing_payment_methods',
       'config_feature_flags',
       'config_tenant_settings',
-      'usage_events',
+      'billing_usage_events',
       'system_health_checks',
       
       // From migration 004 (improved)

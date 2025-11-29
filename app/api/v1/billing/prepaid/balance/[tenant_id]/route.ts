@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/billing/prepaid/balance/[tenant_id]
@@ -36,13 +37,13 @@ export async function GET(
         .single()
 
       if (createError) {
-        console.error('Error creating prepaid balance:', createError)
+        logger.error('Error creating prepaid balance:', createError)
         return NextResponse.json({ error: createError.message }, { status: 500 })
       }
 
       balance = newBalance
     } else if (balanceError) {
-      console.error('Error fetching prepaid balance:', balanceError)
+      logger.error('Error fetching prepaid balance:', balanceError)
       return NextResponse.json({ error: balanceError.message }, { status: 500 })
     }
 
@@ -55,7 +56,7 @@ export async function GET(
       .order('expires_at', { ascending: true, nullsFirst: true })
 
     if (creditsError) {
-      console.error('Error fetching prepaid credits:', creditsError)
+      logger.error('Error fetching prepaid credits:', creditsError)
       return NextResponse.json({ error: creditsError.message }, { status: 500 })
     }
 
@@ -67,7 +68,7 @@ export async function GET(
       active_credits: credits || []
     })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/billing/prepaid/balance/[tenant_id]:', error)
+    logger.error('Error in GET /api/v1/billing/prepaid/balance/[tenant_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

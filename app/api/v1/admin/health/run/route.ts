@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/admin/health/run
@@ -80,12 +83,12 @@ export async function POST(request: NextRequest) {
           .single()
 
         if (saveError) {
-          console.error('Error saving health check:', saveError)
+          logger.error('Error saving health check:', saveError)
         } else {
           results.push(healthCheck)
         }
       } catch (error: any) {
-        console.error(`Error running health check ${check.name}:`, error)
+        logger.error(`Error running health check ${check.name}:`, { error })
         results.push({
           check_name: check.name,
           check_type: check.type,
@@ -97,7 +100,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ checks: results, success: true })
   } catch (error: any) {
-    console.error('Error running health checks:', error)
+    logger.error('Error running health checks:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

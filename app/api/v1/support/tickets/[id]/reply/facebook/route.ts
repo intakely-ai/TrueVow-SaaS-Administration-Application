@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/tickets/[id]/reply/facebook
@@ -92,7 +95,7 @@ export async function POST(
 
       if (!facebookResponse.ok) {
         const errorText = await facebookResponse.text()
-        console.error('Facebook Graph API error:', errorText)
+        logger.error('Facebook Graph API error:', errorText)
         return NextResponse.json(
           { error: `Facebook API error: ${errorText}` },
           { status: 500 }
@@ -122,7 +125,7 @@ export async function POST(
         .single()
 
       if (messageError) {
-        console.error('Error creating message:', messageError)
+        logger.error('Error creating message:', messageError)
         return NextResponse.json({ error: messageError.message }, { status: 500 })
       }
 
@@ -141,11 +144,11 @@ export async function POST(
         facebook_message_id: facebookData.message_id,
       })
     } catch (error: any) {
-      console.error('Error sending Facebook message:', error)
+      logger.error('Error sending Facebook message:', error)
       return NextResponse.json({ error: error.message || 'Failed to send Facebook message' }, { status: 500 })
     }
   } catch (error: any) {
-    console.error('Error sending Facebook reply:', error)
+    logger.error('Error sending Facebook reply:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

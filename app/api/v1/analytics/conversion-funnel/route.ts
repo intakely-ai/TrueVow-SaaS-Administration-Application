@@ -5,21 +5,24 @@
  * Fetches conversion funnel from Tenant App
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { callTenantAppAPI } from '@/lib/utils/tenantClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const searchParams = request.nextUrl.searchParams
     const tenantId = searchParams.get('tenant_id')
     const startDate = searchParams.get('start_date')
     const endDate = searchParams.get('end_date')
 
     if (!tenantId) {
-      return NextResponse.json(
-        { error: 'tenant_id query parameter is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('tenant_id query parameter is required')
     }
 
     // Build query string
@@ -38,16 +41,14 @@ export async function GET(request: NextRequest) {
     )
 
     if (!result.success) {
-      return NextResponse.json(
-        { error: result.error || 'Failed to fetch conversion funnel' },
-        { status: 500 }
-      )
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     return NextResponse.json(result.data || {})
   } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/analytics/conversion-funnel:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in GET /api/v1/analytics/conversion-funnel:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
-}
+  })
+)
 

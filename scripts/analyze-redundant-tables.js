@@ -122,7 +122,7 @@ async function analyzeRedundantTables() {
 
   // Check core_tenants vs tenants
   const coreTenants = adminSchema.tables.find(t => t.name === 'core_tenants');
-  const tenants = tenantSchema.tables.find(t => t.name === 'tenants');
+  const tenants = tenantSchema.tables.find(t => t.name === 'core_tenants');
 
   if (coreTenants && tenants) {
     console.log(`${colors.yellow}1. core_tenants (SaaS Admin) vs tenants (Tenant App)${colors.reset}`);
@@ -131,7 +131,7 @@ async function analyzeRedundantTables() {
     console.log(`   ${colors.green}✅ DIFFERENT PURPOSES - KEEP BOTH${colors.reset}\n`);
     
     redundantAnalysis.recommendations.push({
-      table: 'tenants',
+      table: 'core_tenants',
       issue: 'Same base name but different purposes',
       action: 'KEEP BOTH - core_tenants for admin, tenants for tenant-specific config',
       priority: 'LOW'
@@ -149,7 +149,7 @@ async function analyzeRedundantTables() {
     console.log(`   ${colors.green}✅ DIFFERENT PURPOSES - KEEP BOTH${colors.reset}\n`);
     
     redundantAnalysis.recommendations.push({
-      table: 'users',
+      table: 'core_users',
       issue: 'Similar purpose but different contexts',
       action: 'KEEP BOTH - core_users for admin, user_profiles for operations',
       priority: 'LOW'
@@ -158,7 +158,7 @@ async function analyzeRedundantTables() {
 
   // Check core_contacts vs contacts
   const coreContacts = adminSchema.tables.find(t => t.name === 'core_contacts');
-  const contacts = tenantSchema.tables.find(t => t.name === 'contacts');
+  const contacts = tenantSchema.tables.find(t => t.name === 'core_contacts');
 
   if (coreContacts && contacts) {
     console.log(`${colors.yellow}3. core_contacts (SaaS Admin) vs contacts (Tenant App)${colors.reset}`);
@@ -167,7 +167,7 @@ async function analyzeRedundantTables() {
     console.log(`   ${colors.green}✅ DIFFERENT PURPOSES - KEEP BOTH${colors.reset}\n`);
     
     redundantAnalysis.recommendations.push({
-      table: 'contacts',
+      table: 'core_contacts',
       issue: 'Same base name but different purposes',
       action: 'KEEP BOTH - core_contacts for admin, contacts for clients',
       priority: 'LOW'

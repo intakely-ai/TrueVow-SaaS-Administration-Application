@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/sales/pipeline/advance
@@ -81,7 +84,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (updateError) {
-        console.error('Error updating cycle tracking:', updateError)
+        logger.error('Error updating cycle tracking:', updateError)
         return NextResponse.json({ error: updateError.message }, { status: 500 })
       }
 
@@ -102,7 +105,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (createError) {
-        console.error('Error creating cycle tracking:', createError)
+        logger.error('Error creating cycle tracking:', createError)
         return NextResponse.json({ error: createError.message }, { status: 500 })
       }
 
@@ -124,7 +127,7 @@ export async function POST(request: NextRequest) {
       message: `Lead advanced to ${targetStage.stage_name}`
     })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/sales/pipeline/advance:', error)
+    logger.error('Error in POST /api/v1/sales/pipeline/advance:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -4,19 +4,25 @@
  * For Next.js, we'll need to use a custom server or edge runtime
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { logger } from '@/lib/api/logger'
+import { z } from 'zod'
 
 // Note: Next.js API routes don't support WebSocket directly
 // We need to use a custom server or edge runtime
 // For now, this route provides WebSocket connection info
 
-export async function GET(request: NextRequest) {
-  return NextResponse.json({
-    message: 'WebSocket server is running',
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+return createSuccessResponse({ message: 'WebSocket server is running',
     endpoint: '/api/websocket',
     transports: ['websocket', 'polling'],
+   })
   })
-}
+)
 
 // For production, you'll need to:
 // 1. Create a custom server (server.js) that initializes Socket.io

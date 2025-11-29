@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/integrations/email
  * Get email integration configuration
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -27,21 +33,19 @@ export async function GET(request: NextRequest) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Error fetching email provider:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching email provider:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     if (!emailProvider) {
-      return NextResponse.json({
-        provider: 'sendgrid',
+      return createSuccessResponse({ provider: 'sendgrid',
         status: 'not_configured',
         fromEmail: 'noreply@truevow.com',
         fromName: 'TrueVow',
-      })
+       })
     }
 
-    return NextResponse.json({
-      provider: emailProvider.provider_type || 'sendgrid',
+    return createSuccessResponse({ provider: emailProvider.provider_type || 'sendgrid',
       apiKey: emailProvider.api_key_encrypted ? '***' : undefined,
       smtpHost: emailProvider.smtp_host,
       smtpPort: emailProvider.smtp_port,
@@ -51,22 +55,24 @@ export async function GET(request: NextRequest) {
       status: emailProvider.is_enabled ? 'configured' : 'not_configured',
       lastTest: emailProvider.last_test_at,
       testResult: emailProvider.last_test_result,
-    })
+     })
   } catch (error: any) {
-    console.error('Error fetching email integration:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching email integration:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/integrations/email
  * Save email integration configuration
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -83,10 +89,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!tenant_id || !provider || !fromEmail) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, provider, fromEmail' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, provider, fromEmail')
     }
 
     // Upsert email provider configuration
@@ -120,36 +123,35 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error saving email provider:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error saving email provider:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ emailProvider, success: true })
+    return createSuccessResponse({ emailProvider, success: true  })
   } catch (error: any) {
-    console.error('Error saving email integration:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error saving email integration:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/integrations/email/test
  * Test email connection
  */
-export async function PUT(request: NextRequest) {
-  try {
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { tenant_id, provider } = body
 
     if (!tenant_id || !provider) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, provider' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, provider')
     }
 
     // Get email provider configuration
@@ -162,7 +164,7 @@ export async function PUT(request: NextRequest) {
       .single()
 
     if (fetchError || !emailProvider) {
-      return NextResponse.json({ error: 'Email provider not configured' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Email provider not configured')
     }
 
     // TODO: Actually test the connection
@@ -184,14 +186,14 @@ export async function PUT(request: NextRequest) {
       })
       .eq('provider_id', emailProvider.provider_id)
 
-    return NextResponse.json({
-      success: testResult === 'success',
+    return createSuccessResponse({ success: testResult === 'success',
       message: testMessage,
       lastTest: new Date().toISOString(),
-    })
+     })
   } catch (error: any) {
-    console.error('Error testing email connection:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error testing email connection:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

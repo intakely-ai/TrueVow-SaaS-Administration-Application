@@ -1,22 +1,27 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
-import { getCurrentUser } from '@/lib/auth'
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createPaginatedResponse, createSuccessResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation'
+import { logger } from '@/lib/api/logger'
+import { z } from 'zod'
+
+// Query parameter schema
+const getTenantsQuerySchema = z.object({
+  status: CommonSchemas.accountStatus.optional(),
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+})
 
 /**
  * GET /api/v1/tenants
  * Get all tenants with full overview data (subscriptions, usage, etc.)
  */
-export async function GET(request: NextRequest) {
-  try {
-    const user = await getCurrentUser()
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-  try {
-    const searchParams = request.nextUrl.searchParams
-    const status = searchParams.get('status')
-    const limit = parseInt(searchParams.get('limit') || '100')
-    const offset = parseInt(searchParams.get('offset') || '0')
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+    const { status, limit, offset } = await validateQuery(request, getTenantsQuerySchema)
+
+    logger.info('Fetching tenants', { status, limit, offset })
 
     // Fetch tenants
     let tenantQuery = adminSupabase
@@ -33,12 +38,12 @@ export async function GET(request: NextRequest) {
     const { data: tenants, error: tenantsError } = await tenantQuery
 
     if (tenantsError) {
-      console.error('Error fetching tenants:', tenantsError)
-      return NextResponse.json({ error: tenantsError.message }, { status: 500 })
+      logger.error('Error fetching tenants', tenantsError)
+      throw ApiErrors.DATABASE_ERROR('Failed to fetch tenants', tenantsError)
     }
 
     if (!tenants || tenants.length === 0) {
-      return NextResponse.json({ tenants: [], count: 0 })
+      return createPaginatedResponse([], 0, limit, offset)
     }
 
     // Fetch subscriptions for all tenants
@@ -98,48 +103,55 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    return NextResponse.json({ tenants: enrichedTenants, count: enrichedTenants.length })
-  } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/tenants:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+    // Get total count for pagination
+    let countQuery = adminSupabase
+      .from('core_tenants')
+      .select('*', { count: 'exact', head: true })
+      .is('deleted_at', null)
+
+    if (status) {
+      countQuery = countQuery.eq('account_status', status)
+    }
+
+    const { count: totalCount } = await countQuery
+
+    return createPaginatedResponse(
+      enrichedTenants,
+      totalCount || enrichedTenants.length,
+      limit,
+      offset
+    )
+  })
+)
+
+// Request body schema for POST
+const createTenantBodySchema = z.object({
+  firm_name: z.string().min(1),
+  firm_legal_name: z.string().optional(),
+  slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
+  primary_contact_name: z.string().optional(),
+  primary_contact_email: CommonSchemas.email,
+  primary_contact_phone: CommonSchemas.phone.optional(),
+  street_address: z.string().optional(),
+  city: z.string().optional(),
+  state_code: z.string().optional(),
+  zip_code: z.string().optional(),
+  country: z.string().default('US'),
+  practice_areas: z.array(z.string()).default([]),
+  account_status: CommonSchemas.accountStatus.default('trial'),
+  region: z.string().default('US · CA'),
+})
 
 /**
  * POST /api/v1/tenants
  * Create a new tenant
  */
-export async function POST(request: NextRequest) {
-  try {
-    const user = await getCurrentUser()
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+    const body = await validateBody(request, createTenantBodySchema)
+    const user = (request as any).user
 
-    const body = await request.json()
-    const {
-      firm_name,
-      firm_legal_name,
-      slug,
-      primary_contact_name,
-      primary_contact_email,
-      primary_contact_phone,
-      street_address,
-      city,
-      state_code,
-      zip_code,
-      country,
-      practice_areas,
-      account_status,
-      region,
-    } = body
-
-    if (!firm_name || !slug || !primary_contact_email) {
-      return NextResponse.json(
-        { error: 'Missing required fields: firm_name, slug, primary_contact_email' },
-        { status: 400 }
-      )
-    }
+    logger.info('Creating tenant', { slug: body.slug, user_id: user.id })
 
     // Check if slug already exists
     const { data: existing } = await adminSupabase
@@ -150,28 +162,28 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (existing) {
-      return NextResponse.json({ error: 'Slug already exists' }, { status: 400 })
+      throw ApiErrors.CONFLICT('Slug already exists')
     }
 
-    // Generate tenant_id from slug or use UUID
-    const tenant_id = slug.toLowerCase().replace(/[^a-z0-9-]/g, '-')
+    // Generate tenant_id from slug
+    const tenant_id = body.slug.toLowerCase().replace(/[^a-z0-9-]/g, '-')
 
-    const tenantData: any = {
+    const tenantData = {
       tenant_id,
-      firm_name,
-      firm_legal_name: firm_legal_name || firm_name,
-      slug,
-      primary_contact_name: primary_contact_name || null,
-      primary_contact_email,
-      primary_contact_phone: primary_contact_phone || null,
-      street_address: street_address || null,
-      city: city || null,
-      state_code: state_code || null,
-      zip_code: zip_code || null,
-      country: country || 'US',
-      practice_areas: practice_areas || [],
-      account_status: account_status || 'trial',
-      region: region || 'US · CA',
+      firm_name: body.firm_name,
+      firm_legal_name: body.firm_legal_name || body.firm_name,
+      slug: body.slug,
+      primary_contact_name: body.primary_contact_name || null,
+      primary_contact_email: body.primary_contact_email,
+      primary_contact_phone: body.primary_contact_phone || null,
+      street_address: body.street_address || null,
+      city: body.city || null,
+      state_code: body.state_code || null,
+      zip_code: body.zip_code || null,
+      country: body.country,
+      practice_areas: body.practice_areas,
+      account_status: body.account_status,
+      region: body.region,
       created_by: user.id,
     }
 
@@ -182,14 +194,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating tenant:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating tenant', error)
+      throw ApiErrors.DATABASE_ERROR('Failed to create tenant', error)
     }
 
-    return NextResponse.json({ tenant }, { status: 201 })
-  } catch (error: any) {
-    console.error('Error creating tenant:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
-  }
-}
+    logger.info('Tenant created successfully', { tenant_id: tenant.tenant_id })
+
+    return createSuccessResponse(tenant, 201)
+  })
+)
 

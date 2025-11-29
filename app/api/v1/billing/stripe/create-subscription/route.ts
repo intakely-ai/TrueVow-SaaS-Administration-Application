@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import Stripe from 'stripe'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-11-20.acacia',
@@ -104,7 +107,7 @@ export async function POST(request: NextRequest) {
       status: subscription.status,
     })
   } catch (error: any) {
-    console.error('Error creating Stripe subscription:', error)
+    logger.error('Error creating Stripe subscription:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

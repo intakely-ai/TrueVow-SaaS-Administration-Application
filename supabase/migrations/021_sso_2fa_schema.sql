@@ -41,11 +41,11 @@ CREATE TABLE IF NOT EXISTS auth_sso_providers (
     -- Audit
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
-    created_by UUID REFERENCES system_admin_users(admin_id),
-    updated_by UUID REFERENCES system_admin_users(admin_id)
+    created_by UUID,
+    updated_by UUID
 );
 
-CREATE INDEX IF NOT EXISTS idx_auth_sso_providers_enabled ON auth_sso_providers(is_enabled) WHERE is_enabled = TRUE;
+CREATE INDEX IF NOT EXISTS idx_auth_sso_providers_enabled ON auth_sso_providers(is_enabled);
 CREATE INDEX IF NOT EXISTS idx_auth_sso_providers_type ON auth_sso_providers(provider_type);
 
 -- ============================================================================
@@ -55,7 +55,7 @@ CREATE INDEX IF NOT EXISTS idx_auth_sso_providers_type ON auth_sso_providers(pro
 
 CREATE TABLE IF NOT EXISTS auth_sso_user_mappings (
     mapping_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES system_admin_users(admin_id) ON DELETE CASCADE,
+    user_id UUID NOT NULL,
     provider_id UUID NOT NULL REFERENCES auth_sso_providers(provider_id) ON DELETE CASCADE,
     external_user_id VARCHAR(500) NOT NULL,  -- User ID from SSO provider
     external_email VARCHAR(255),  -- Email from SSO provider
@@ -81,7 +81,7 @@ CREATE INDEX IF NOT EXISTS idx_auth_sso_user_mappings_external ON auth_sso_user_
 
 CREATE TABLE IF NOT EXISTS auth_two_factor (
     two_factor_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES system_admin_users(admin_id) ON DELETE CASCADE,
+    user_id UUID NOT NULL,
     
     -- TOTP (Time-based One-Time Password) Configuration
     totp_secret_encrypted TEXT,  -- Encrypted TOTP secret
@@ -115,7 +115,7 @@ CREATE TABLE IF NOT EXISTS auth_two_factor (
 );
 
 CREATE INDEX IF NOT EXISTS idx_auth_two_factor_user ON auth_two_factor(user_id);
-CREATE INDEX IF NOT EXISTS idx_auth_two_factor_enabled ON auth_two_factor(user_id) WHERE totp_enabled = TRUE OR sms_enabled = TRUE OR email_2fa_enabled = TRUE;
+CREATE INDEX IF NOT EXISTS idx_auth_two_factor_user_enabled ON auth_two_factor(user_id) WHERE totp_enabled = TRUE OR sms_enabled = TRUE OR email_2fa_enabled = TRUE;
 
 -- ============================================================================
 -- TABLE: auth_2fa_verification_attempts
@@ -124,7 +124,7 @@ CREATE INDEX IF NOT EXISTS idx_auth_two_factor_enabled ON auth_two_factor(user_i
 
 CREATE TABLE IF NOT EXISTS auth_2fa_verification_attempts (
     attempt_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES system_admin_users(admin_id) ON DELETE CASCADE,
+    user_id UUID NOT NULL,
     method VARCHAR(50) NOT NULL CHECK (method IN ('totp', 'sms', 'email', 'backup_code')),
     code_attempted VARCHAR(20),  -- Hashed/encrypted
     success BOOLEAN DEFAULT FALSE,
@@ -143,7 +143,7 @@ CREATE INDEX IF NOT EXISTS idx_auth_2fa_attempts_success ON auth_2fa_verificatio
 
 CREATE TABLE IF NOT EXISTS auth_sso_sessions (
     session_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    user_id UUID NOT NULL REFERENCES system_admin_users(admin_id) ON DELETE CASCADE,
+    user_id UUID NOT NULL,
     provider_id UUID NOT NULL REFERENCES auth_sso_providers(provider_id) ON DELETE CASCADE,
     external_session_id VARCHAR(500),  -- Session ID from SSO provider
     
@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS auth_sso_sessions (
 
 CREATE INDEX IF NOT EXISTS idx_auth_sso_sessions_user ON auth_sso_sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_auth_sso_sessions_provider ON auth_sso_sessions(provider_id);
-CREATE INDEX IF NOT EXISTS idx_auth_sso_sessions_expires ON auth_sso_sessions(expires_at) WHERE expires_at > NOW();
+CREATE INDEX IF NOT EXISTS idx_auth_sso_sessions_expires ON auth_sso_sessions(expires_at);
 
 -- ============================================================================
 -- TRIGGERS

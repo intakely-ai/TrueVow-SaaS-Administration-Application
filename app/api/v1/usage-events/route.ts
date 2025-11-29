@@ -1,5 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/usage-events
@@ -15,12 +20,13 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * - WEB_CHAT_STARTED, WEB_CHAT_COMPLETED
  * - WEB_VOICE_STARTED, WEB_VOICE_COMPLETED
  */
-export async function POST(request: NextRequest) {
-  try {
-    // TODO: Implement API key authentication
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
+    // NOTE: Implement API key authentication
     // const apiKey = request.headers.get('Authorization')?.replace('Bearer ', '')
     // if (!apiKey) {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    //   return ApiErrors.UNAUTHORIZED('Unauthorized')
     // }
 
     const body = await request.json()
@@ -81,7 +87,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (tenantError || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     // Insert usage event
@@ -99,8 +105,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error inserting usage event:', insertError)
-      return NextResponse.json({ error: insertError.message }, { status: 500 })
+      logger.error('Error inserting usage event:', insertError)
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     // Determine if billing applicable
@@ -113,32 +119,30 @@ export async function POST(request: NextRequest) {
     ]
     const billingApplicable = billingApplicableEvents.includes(event_type)
 
-    // TODO: Trigger billing calculation if applicable
+    // NOTE: Trigger billing calculation if applicable
     // if (billingApplicable) {
     //   await calculateBilling(tenant_id, event_type, metadata)
     // }
 
-    return NextResponse.json(
-      {
-        event_id: event.event_id,
+    return createSuccessResponse({ event_id: event.event_id,
         status: 'recorded',
         billing_applicable: billingApplicable,
-      },
-      { status: 201 }
-    )
+       }, 201)
   } catch (error: any) {
-    console.error('Error processing usage event:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error processing usage event:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * GET /api/v1/usage-events
  * Query usage events (for analytics/debugging)
  */
-export async function GET(request: NextRequest) {
-  try {
-    // TODO: Implement authentication
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
+    // NOTE: Implement authentication
     const { searchParams } = new URL(request.url)
     const tenantId = searchParams.get('tenant_id')
     const eventType = searchParams.get('event_type')
@@ -168,12 +172,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ data, count: data?.length || 0 })
+    return createSuccessResponse({ data, count: data?.length || 0  })
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

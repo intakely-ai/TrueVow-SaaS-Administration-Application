@@ -1,13 +1,20 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/[tenant_id]/settings
  * Get tenant settings (all tabs)
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const tenantId = params.tenant_id
@@ -21,7 +28,7 @@ export async function GET(
       .single()
 
     if (tenantError || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     // Fetch tenant settings
@@ -119,8 +126,8 @@ export async function GET(
 
     return NextResponse.json(response)
   } catch (error: any) {
-    console.error('Error fetching tenant settings:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching tenant settings:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -128,9 +135,11 @@ export async function GET(
  * PATCH /api/v1/tenants/[tenant_id]/settings
  * Update tenant settings (all tabs)
  */
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const tenantId = params.tenant_id
@@ -146,7 +155,7 @@ export async function PATCH(
       .single()
 
     if (tenantError || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     if (tab === 'profile') {
@@ -238,10 +247,10 @@ export async function PATCH(
       })
     }
 
-    return NextResponse.json({ success: true })
+    return createSuccessResponse({ success: true  })
   } catch (error: any) {
-    console.error('Error updating tenant settings:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating tenant settings:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/qualification/[lead_id]
@@ -30,13 +31,13 @@ export async function GET(
       .order('qualification_date', { ascending: false })
 
     if (error) {
-      console.error('Error fetching qualifications:', error)
+      logger.error('Error fetching qualifications:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ qualifications: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/qualification/[lead_id]:', error)
+    logger.error('Error in GET /api/v1/sales/qualification/[lead_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -1,24 +1,30 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import crypto from 'crypto'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/sso/config
  * Get SSO configurations for tenant
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view SSO config' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view SSO config')
     }
 
     const { searchParams } = new URL(request.url)
@@ -37,8 +43,8 @@ export async function GET(request: NextRequest) {
     const { data: configs, error } = await query
 
     if (error) {
-      console.error('Error fetching SSO configs:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching SSO configs:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Don't expose secrets in response
@@ -48,28 +54,30 @@ export async function GET(request: NextRequest) {
       saml_private_key_encrypted: config.saml_private_key_encrypted ? '[ENCRYPTED]' : null,
     }))
 
-    return NextResponse.json({ configurations: sanitizedConfigs })
+    return createSuccessResponse({ configurations: sanitizedConfigs  })
   } catch (error: any) {
-    console.error('Error fetching SSO configs:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching SSO configs:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/sso/config
  * Create a new SSO configuration
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to create SSO config' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to create SSO config')
     }
 
     const body = await request.json()
@@ -95,7 +103,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!provider_type || !provider_name) {
-      return NextResponse.json({ error: 'Missing required fields: provider_type, provider_name' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: provider_type, provider_name')
     }
 
     // Encrypt sensitive data
@@ -143,8 +151,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating SSO config:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating SSO config:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Sanitize response
@@ -154,10 +162,11 @@ export async function POST(request: NextRequest) {
       saml_private_key_encrypted: config.saml_private_key_encrypted ? '[ENCRYPTED]' : null,
     }
 
-    return NextResponse.json({ configuration: sanitizedConfig }, { status: 201 })
+    return createSuccessResponse({ configuration: sanitizedConfig  }, 201)
   } catch (error: any) {
-    console.error('Error creating SSO config:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating SSO config:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

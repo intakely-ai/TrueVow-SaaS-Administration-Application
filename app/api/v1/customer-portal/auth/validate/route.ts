@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import crypto from 'crypto'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/customer-portal/auth/validate
@@ -47,7 +50,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (sessionError) {
-      console.error('Error creating session:', sessionError)
+      logger.error('Error creating session:', sessionError)
       return NextResponse.json({ error: 'Failed to create session' }, { status: 500 })
     }
 
@@ -60,7 +63,7 @@ export async function POST(request: NextRequest) {
       customer_email,
     })
   } catch (error: any) {
-    console.error('Error validating token:', error)
+    logger.error('Error validating token:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

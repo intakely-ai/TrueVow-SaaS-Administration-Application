@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { createTask, autoAssignTask, getUserTasks } from '@/lib/tasks/taskManager'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tasks
  * Get tasks for the current user
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -22,27 +28,26 @@ export async function GET(request: NextRequest) {
 
     const tasks = await getUserTasks(user.id, status || undefined, priority || undefined)
 
-    return NextResponse.json({ tasks })
+    return createSuccessResponse({ tasks  })
   } catch (error: any) {
-    console.error('Error getting tasks:', error)
-    return NextResponse.json(
-      { error: 'Failed to get tasks', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting tasks:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/tasks
  * Create a new task
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -68,10 +73,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!taskTitle || !taskType) {
-      return NextResponse.json(
-        { error: 'Missing required fields: taskTitle, taskType' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: taskTitle, taskType')
     }
 
     let task
@@ -114,16 +116,14 @@ export async function POST(request: NextRequest) {
     }
 
     if (!task) {
-      return NextResponse.json({ error: 'Failed to create task' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({ task }, { status: 201 })
+    return createSuccessResponse({ task  }, 201)
   } catch (error: any) {
-    console.error('Error creating task:', error)
-    return NextResponse.json(
-      { error: 'Failed to create task', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error creating task:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

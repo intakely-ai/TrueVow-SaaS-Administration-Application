@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/billing/prepaid/credits
@@ -57,7 +60,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (creditError) {
-      console.error('Error creating prepaid credit:', creditError)
+      logger.error('Error creating prepaid credit:', creditError)
       return NextResponse.json({ error: creditError.message }, { status: 500 })
     }
 
@@ -79,7 +82,7 @@ export async function POST(request: NextRequest) {
         .eq('balance_id', existingBalance.balance_id)
 
       if (updateError) {
-        console.error('Error updating prepaid balance:', updateError)
+        logger.error('Error updating prepaid balance:', updateError)
         // Don't fail the request, just log the error
       }
     } else {
@@ -95,7 +98,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ credit }, { status: 201 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/billing/prepaid/credits:', error)
+    logger.error('Error in POST /api/v1/billing/prepaid/credits:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -134,13 +137,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching prepaid credits:', error)
+      logger.error('Error fetching prepaid credits:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ credits: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/billing/prepaid/credits:', error)
+    logger.error('Error in GET /api/v1/billing/prepaid/credits:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

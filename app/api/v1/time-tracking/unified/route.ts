@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { getUnifiedTimeSummary, getUnifiedTimeSummaryRange } from '@/lib/security/timeTracking/unifiedTime'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/time-tracking/unified
  * Get unified time summary (all sources combined)
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -24,9 +30,9 @@ export async function GET(request: NextRequest) {
     if (date) {
       const summary = await getUnifiedTimeSummary(user.id, new Date(date))
       if (!summary) {
-        return NextResponse.json({ error: 'Summary not found' }, { status: 404 })
+        throw ApiErrors.NOT_FOUND('Summary not found')
       }
-      return NextResponse.json({ summary })
+      return createSuccessResponse({ summary  })
     }
 
     // Date range
@@ -36,21 +42,19 @@ export async function GET(request: NextRequest) {
         new Date(startDate),
         new Date(endDate)
       )
-      return NextResponse.json({ summaries })
+      return createSuccessResponse({ summaries  })
     }
 
     // Default: today
     const summary = await getUnifiedTimeSummary(user.id)
     if (!summary) {
-      return NextResponse.json({ error: 'Summary not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Summary not found')
     }
-    return NextResponse.json({ summary })
+    return createSuccessResponse({ summary  })
   } catch (error: any) {
-    console.error('Error getting unified time summary:', error)
-    return NextResponse.json(
-      { error: 'Failed to get unified time summary', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting unified time summary:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

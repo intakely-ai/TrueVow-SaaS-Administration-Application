@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/webhooks/facebook
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (ticketError) {
-        console.error('Error creating ticket from Facebook:', ticketError)
+        logger.error('Error creating ticket from Facebook:', ticketError)
         return NextResponse.json({ error: ticketError.message }, { status: 500 })
       }
 
@@ -85,7 +86,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (messageError) {
-      console.error('Error creating Facebook message:', messageError)
+      logger.error('Error creating Facebook message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -106,7 +107,7 @@ export async function POST(request: NextRequest) {
       message_id: message.message_id 
     })
   } catch (error: any) {
-    console.error('Error processing Facebook webhook:', error)
+    logger.error('Error processing Facebook webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

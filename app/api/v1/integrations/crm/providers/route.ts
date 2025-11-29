@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/integrations/crm/providers
@@ -23,7 +26,7 @@ export async function GET(request: NextRequest) {
       .order('integration_name', { ascending: true })
 
     if (error) {
-      console.error('Error fetching CRM providers:', error)
+      logger.error('Error fetching CRM providers:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -53,7 +56,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ providers: providersWithMetadata })
   } catch (error: any) {
-    console.error('Error fetching CRM providers:', error)
+    logger.error('Error fetching CRM providers:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -100,13 +103,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating CRM provider:', error)
+      logger.error('Error creating CRM provider:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ provider }, { status: 201 })
   } catch (error: any) {
-    console.error('Error creating CRM provider:', error)
+    logger.error('Error creating CRM provider:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

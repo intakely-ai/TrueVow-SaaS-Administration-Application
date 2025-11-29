@@ -30,9 +30,9 @@ const TABLE_MAPPINGS = {
   'subscription_tenants': 'pricing_subscriptions',
   'billing_payments': 'billing_transactions',
   'usage_metrics': 'billing_usage_events',
-  'contacts': 'core_contacts',
-  'addresses': 'core_addresses',
-  'user_roles': 'core_user_roles',
+  'core_contacts': 'core_contacts',
+  'core_addresses': 'core_addresses',
+  'core_user_roles': 'core_user_roles',
   'audit_logs': 'system_audit_log',
   'system_feature_flags': 'config_feature_flags'
 }

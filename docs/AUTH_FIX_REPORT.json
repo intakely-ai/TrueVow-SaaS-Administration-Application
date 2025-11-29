@@ -1,0 +1,18 @@
+{
+  "timestamp": "2025-11-28T21:48:36.693Z",
+  "totalFiles": 2,
+  "results": {
+    "fixed": [],
+    "skipped": [
+      {
+        "file": "app\\api\\v1\\support\\calls\\test.ts",
+        "reason": "No handlers found"
+      },
+      {
+        "file": "app\\api\\v1\\admin\\audit-log\\test.ts",
+        "reason": "No handlers found"
+      }
+    ],
+    "errors": []
+  }
+}

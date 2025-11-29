@@ -3,6 +3,9 @@ import { getCurrentUser } from '@/lib/auth'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { callLLM, decryptAPIKey, type LLMConfig } from '@/lib/llm/multiProvider'
 import { applyGuardrails, applyOutputFiltering } from '@/lib/security/guardrails/middleware'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // POST /api/v1/support/ai/analyze - Analyze ticket and generate AI response (multi-LLM)
 export async function POST(request: NextRequest) {
@@ -175,7 +178,7 @@ Please provide a helpful response based on the knowledge base articles above.`
     try {
       primaryResponse = await callLLM(primaryConfig, systemPrompt, userPrompt)
     } catch (error: any) {
-      console.error('Primary LLM error:', error)
+      logger.error('Primary LLM error:', error)
       if (!moduleConfig.use_ensemble || moduleConfig.ensemble_strategy !== 'fallback') {
         throw error
       }
@@ -199,7 +202,7 @@ Please provide a helpful response based on the knowledge base articles above.`
         try {
           secondaryResponse = await callLLM(secondaryConfig, systemPrompt, userPrompt)
         } catch (error: any) {
-          console.error('Secondary LLM error:', error)
+          logger.error('Secondary LLM error:', error)
         }
       }
     }
@@ -295,7 +298,7 @@ Please provide a helpful response based on the knowledge base articles above.`
       }
     })
   } catch (error: any) {
-    console.error('Error analyzing ticket with AI:', error)
+    logger.error('Error analyzing ticket with AI:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

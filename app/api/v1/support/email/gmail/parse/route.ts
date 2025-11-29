@@ -3,6 +3,9 @@ import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { GmailClient } from '@/lib/integrations/email/gmail'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/email/gmail/parse
@@ -86,7 +89,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (ticketError) {
-      console.error('Error creating ticket:', ticketError)
+      logger.error('Error creating ticket:', ticketError)
       return NextResponse.json({ error: ticketError.message }, { status: 500 })
     }
 
@@ -112,7 +115,7 @@ export async function POST(request: NextRequest) {
       contact_id: contactId,
     })
   } catch (error: any) {
-    console.error('Error parsing Gmail message:', error)
+    logger.error('Error parsing Gmail message:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

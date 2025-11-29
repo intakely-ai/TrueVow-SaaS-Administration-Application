@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/cron/support/sla-check
@@ -24,7 +25,7 @@ export async function GET(request: NextRequest) {
       .is('deleted_at', null)
 
     if (error) {
-      console.error('Error fetching tickets for SLA check:', error)
+      logger.error('Error fetching tickets for SLA check:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -123,7 +124,7 @@ export async function GET(request: NextRequest) {
       alerts,
     })
   } catch (error: any) {
-    console.error('Error checking SLA:', error)
+    logger.error('Error checking SLA:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

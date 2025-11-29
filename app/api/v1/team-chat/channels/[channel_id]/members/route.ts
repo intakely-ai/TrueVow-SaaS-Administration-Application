@@ -1,8 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // GET /api/v1/team-chat/channels/[channel_id]/members - Get channel members
-export async function GET(
+const querySchema = z.object({
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+});
+
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -24,13 +34,18 @@ export async function GET(
 
     return NextResponse.json({ members: members || [] })
   } catch (error: any) {
-    console.error('Error fetching members:', error)
+    logger.error('Error fetching members:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // POST /api/v1/team-chat/channels/[channel_id]/members - Add member to channel
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -81,13 +96,14 @@ export async function POST(
 
     return NextResponse.json({ member }, { status: 201 })
   } catch (error: any) {
-    console.error('Error adding member:', error)
+    logger.error('Error adding member:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // DELETE /api/v1/team-chat/channels/[channel_id]/members - Remove member
-export async function DELETE(
+export const DELETE = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -112,7 +128,7 @@ export async function DELETE(
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error removing member:', error)
+    logger.error('Error removing member:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

@@ -31,7 +31,7 @@ export async function detectDuplicates(leadId: string): Promise<DuplicateMatch[]
   try {
     // Get lead data
     const { data: lead, error: leadError } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*')
       .eq('lead_id', leadId)
       .single()
@@ -79,7 +79,7 @@ export async function detectDuplicates(leadId: string): Promise<DuplicateMatch[]
  */
 async function findMatchesByEmail(email: string, excludeLeadId: string): Promise<DuplicateMatch[]> {
   const { data: leads, error } = await adminSupabase
-    .from('leads')
+    .from('sales_leads')
     .select('lead_id, email')
     .eq('email', email.toLowerCase())
     .neq('lead_id', excludeLeadId)
@@ -105,7 +105,7 @@ async function findMatchesByPhone(phone: string, excludeLeadId: string): Promise
   const normalizedPhone = phone.replace(/\D/g, '')
 
   const { data: leads, error } = await adminSupabase
-    .from('leads')
+    .from('sales_leads')
     .select('lead_id, phone')
     .neq('lead_id', excludeLeadId)
 
@@ -142,7 +142,7 @@ async function findMatchesByNameAndFirm(
   excludeLeadId: string
 ): Promise<DuplicateMatch[]> {
   const { data: leads, error } = await adminSupabase
-    .from('leads')
+    .from('sales_leads')
     .select('lead_id, contact_name, firm_name')
     .neq('lead_id', excludeLeadId)
 
@@ -383,7 +383,7 @@ export async function mergeDuplicates(
 
     // Get data from duplicate leads to merge
     const { data: duplicateLeads } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*')
       .in('lead_id', duplicateLeadIds)
 
@@ -396,7 +396,7 @@ export async function mergeDuplicates(
 
     // Update master lead with merged data
     await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .update(mergedData)
       .eq('lead_id', masterLeadId)
 

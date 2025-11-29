@@ -6,12 +6,19 @@
  * Update booking (reschedule, cancel, etc.)
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { callTenantAppAPI } from '@/lib/utils/tenantClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const bookingId = params.id
@@ -19,10 +26,7 @@ export async function GET(
     const tenantId = searchParams.get('tenant_id')
 
     if (!tenantId) {
-      return NextResponse.json(
-        { error: 'tenant_id query parameter is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('tenant_id query parameter is required')
     }
 
     // Fetch from Tenant App
@@ -39,16 +43,18 @@ export async function GET(
       )
     }
 
-    return NextResponse.json({ booking: result.data?.booking })
+    return createSuccessResponse({ booking: result.data?.booking  })
   } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/bookings/[id]:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in GET /api/v1/bookings/[id]:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
 }
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const bookingId = params.id
@@ -57,22 +63,18 @@ export async function PATCH(
     const body = await request.json()
 
     if (!tenantId) {
-      return NextResponse.json(
-        { error: 'tenant_id query parameter is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('tenant_id query parameter is required')
     }
 
     // For rescheduling, we need to call Tenant App's booking manager
     // For now, return success (actual implementation would call Tenant App)
-    return NextResponse.json({
-      success: true,
+    return createSuccessResponse({ success: true,
       message: 'Booking updated successfully',
       booking_id: bookingId
-    })
+     })
   } catch (error: any) {
-    console.error('Unexpected error in PATCH /api/v1/bookings/[id]:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in PATCH /api/v1/bookings/[id]:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
 }
 

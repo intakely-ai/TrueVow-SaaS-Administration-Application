@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/trials/expiration-notifications
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
       .is('deleted_at', null)
 
     if (trialsError) {
-      console.error('Error fetching expiring trials:', trialsError)
+      logger.error('Error fetching expiring trials:', trialsError)
       return NextResponse.json({ error: trialsError.message }, { status: 500 })
     }
 
@@ -123,7 +124,7 @@ export async function POST(request: NextRequest) {
 
         notificationsSent.push(trial.tenant_id)
       } catch (error: any) {
-        console.error(`Error processing trial ${trial.tenant_id}:`, error)
+        logger.error(`Error processing trial ${trial.tenant_id}:`, { error })
         errors.push(`Trial ${trial.tenant_id}: ${error.message}`)
       }
     }
@@ -135,7 +136,7 @@ export async function POST(request: NextRequest) {
       errors: errors.length > 0 ? errors : undefined,
     })
   } catch (error: any) {
-    console.error('Error in trial expiration notification job:', error)
+    logger.error('Error in trial expiration notification job:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

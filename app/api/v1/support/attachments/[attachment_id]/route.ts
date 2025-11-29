@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/support/attachments/[attachment_id]
@@ -49,7 +50,7 @@ export async function GET(
       },
     })
   } catch (error: any) {
-    console.error('Error downloading attachment:', error)
+    logger.error('Error downloading attachment:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -77,13 +78,13 @@ export async function DELETE(
       .eq('attachment_id', params.attachment_id)
 
     if (error) {
-      console.error('Error deleting attachment:', error)
+      logger.error('Error deleting attachment:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error deleting attachment:', error)
+    logger.error('Error deleting attachment:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

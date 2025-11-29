@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/tenants/[tenant_id]/calendar/connections
@@ -24,7 +27,7 @@ export async function GET(
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching calendar connections:', error)
+      logger.error('Error fetching calendar connections:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -36,7 +39,7 @@ export async function GET(
 
     return NextResponse.json({ connections: sanitizedConnections || [] })
   } catch (error: any) {
-    console.error('Error fetching calendar connections:', error)
+    logger.error('Error fetching calendar connections:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -82,7 +85,7 @@ export async function POST(
       .single()
 
     if (error) {
-      console.error('Error creating calendar connection:', error)
+      logger.error('Error creating calendar connection:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -99,7 +102,7 @@ export async function POST(
 
     return NextResponse.json({ connection }, { status: 201 })
   } catch (error: any) {
-    console.error('Error creating calendar connection:', error)
+    logger.error('Error creating calendar connection:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

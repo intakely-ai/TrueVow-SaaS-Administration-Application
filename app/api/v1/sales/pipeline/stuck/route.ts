@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/pipeline/stuck
@@ -35,7 +36,7 @@ export async function GET(request: NextRequest) {
       `)
 
     if (cyclesError) {
-      console.error('Error fetching cycle tracking:', cyclesError)
+      logger.error('Error fetching cycle tracking:', cyclesError)
       return NextResponse.json({ error: cyclesError.message }, { status: 500 })
     }
 
@@ -81,7 +82,7 @@ export async function GET(request: NextRequest) {
       count: stuckLeads.length
     })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/pipeline/stuck:', error)
+    logger.error('Error in GET /api/v1/sales/pipeline/stuck:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

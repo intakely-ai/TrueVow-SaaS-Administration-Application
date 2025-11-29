@@ -38,7 +38,7 @@ export async function calculateLeadScore(leadId: string): Promise<LeadScoreResul
   try {
     // Get lead data
     const { data: lead, error: leadError } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*')
       .eq('lead_id', leadId)
       .single()
@@ -175,7 +175,7 @@ async function calculateEngagementScore(leadId: string): Promise<number> {
       .not('opened_at', 'is', null)
 
     const { count: demoRequests } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*', { count: 'exact', head: true })
       .eq('lead_id', leadId)
       .not('demo_requested_at', 'is', null)
@@ -366,7 +366,7 @@ export async function getLeadScore(leadId: string): Promise<LeadScoreResult | nu
 export async function recalculateAllLeadScores(limit: number = 100): Promise<number> {
   try {
     const { data: leads, error } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('lead_id')
       .limit(limit)
 

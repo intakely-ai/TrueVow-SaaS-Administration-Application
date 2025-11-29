@@ -1,22 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { updateOutcomeProgress } from '@/lib/security/timeTracking/outcomeTracking'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/time-tracking/outcomes/[outcome_id]
  * Get a specific outcome
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { outcome_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { outcome_id: string } }
 ) {
   try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data, error } = await adminSupabase
@@ -27,16 +34,13 @@ export async function GET(
       .single()
 
     if (error || !data) {
-      return NextResponse.json({ error: 'Outcome not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Outcome not found')
     }
 
-    return NextResponse.json({ outcome: data })
+    return createSuccessResponse({ outcome: data  })
   } catch (error: any) {
-    console.error('Error getting outcome:', error)
-    return NextResponse.json(
-      { error: 'Failed to get outcome', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting outcome:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -44,16 +48,18 @@ export async function GET(
  * PATCH /api/v1/time-tracking/outcomes/[outcome_id]
  * Update outcome progress or details
  */
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { outcome_id: string } }
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { outcome_id: string } }
 ) {
   try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -63,9 +69,9 @@ export async function PATCH(
     if (currentValue !== undefined) {
       const outcome = await updateOutcomeProgress(params.outcome_id, currentValue)
       if (!outcome) {
-        return NextResponse.json({ error: 'Failed to update outcome progress' }, { status: 500 })
+        throw ApiErrors.INTERNAL_ERROR()
       }
-      return NextResponse.json({ outcome })
+      return createSuccessResponse({ outcome  })
     }
 
     // Update other fields
@@ -85,16 +91,13 @@ export async function PATCH(
       .single()
 
     if (error || !data) {
-      return NextResponse.json({ error: 'Failed to update outcome' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({ outcome: data })
+    return createSuccessResponse({ outcome: data  })
   } catch (error: any) {
-    console.error('Error updating outcome:', error)
-    return NextResponse.json(
-      { error: 'Failed to update outcome', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error updating outcome:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

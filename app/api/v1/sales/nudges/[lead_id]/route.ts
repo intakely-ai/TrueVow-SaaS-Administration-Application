@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/nudges/[lead_id]
@@ -23,13 +24,13 @@ export async function GET(
       .order('sent_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching nudges:', error)
+      logger.error('Error fetching nudges:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ nudges: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/nudges/[lead_id]:', error)
+    logger.error('Error in GET /api/v1/sales/nudges/[lead_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

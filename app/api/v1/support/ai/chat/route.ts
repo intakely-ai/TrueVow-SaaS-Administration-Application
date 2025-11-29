@@ -4,6 +4,9 @@ import { adminSupabase } from '@/lib/supabaseClient'
 import { detectEmotion, shouldEscalate } from '@/lib/ai/empathy/emotionDetector'
 import { generateEmpatheticResponse, generateCapabilityListResponse, generateEscalationMessage } from '@/lib/ai/empathy/responseGenerator'
 import { applyGuardrails, applyOutputFiltering } from '@/lib/security/guardrails/middleware'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/ai/chat
@@ -233,7 +236,7 @@ export async function POST(request: NextRequest) {
       response_type: responseType,
     })
   } catch (error: any) {
-    console.error('Error in AI chat:', error)
+    logger.error('Error in AI chat:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -1,0 +1,167 @@
+{
+  "verifiedAt": "2025-11-28T17:11:35.363Z",
+  "results": [
+    {
+      "name": "Phase 3 Marketing Automation",
+      "completionDocs": [
+        {
+          "file": "docs/PHASE3A_CORE_AUTOMATION_COMPLETE.md",
+          "exists": true
+        },
+        {
+          "file": "docs/PHASE3B_CHANNEL_AUTOMATION_COMPLETE.md",
+          "exists": true
+        },
+        {
+          "file": "docs/PHASE3C_GTM_OUTREACH_COMPLETE.md",
+          "exists": true
+        }
+      ],
+      "codeFiles": [
+        {
+          "file": "lib/marketing/automation/leadScoring.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/automation/autoAssignment.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/automation/welcomeSequences.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/channels/emailAutomation.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/channels/smsAutomation.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/channels/whatsappAutomation.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/gtm/strategyExecution.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/marketing/outreach/sequenceAutomation.ts",
+          "exists": true
+        }
+      ],
+      "apiFiles": [
+        {
+          "file": "app/api/v1/marketing/lead-processing/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/marketing/campaigns/[campaign_id]/execute/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/marketing/gtm/strategies/[strategy_id]/execute/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/marketing/outreach/sequences/[sequence_id]/start/route.ts",
+          "exists": true
+        }
+      ],
+      "testFiles": [],
+      "status": "complete"
+    },
+    {
+      "name": "LLM Guardrails Phase 2",
+      "completionDocs": [
+        {
+          "file": "docs/LLM_GUARDRAILS_PHASE2_COMPLETE.md",
+          "exists": true
+        }
+      ],
+      "codeFiles": [
+        {
+          "file": "lib/security/guardrails/rateLimiting.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/security/monitoring/threatDetection.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/security/monitoring/alerting.ts",
+          "exists": true
+        }
+      ],
+      "apiFiles": [
+        {
+          "file": "app/api/v1/security/threats/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/security/rate-limit-violations/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/security/stats/route.ts",
+          "exists": true
+        }
+      ],
+      "testFiles": [],
+      "status": "complete"
+    },
+    {
+      "name": "LLM Guardrails Phase 3",
+      "completionDocs": [
+        {
+          "file": "docs/LLM_GUARDRAILS_PHASE3_COMPLETE.md",
+          "exists": true
+        }
+      ],
+      "codeFiles": [
+        {
+          "file": "lib/security/testing/auditReporter.ts",
+          "exists": true
+        },
+        {
+          "file": "lib/security/testing/complianceChecker.ts",
+          "exists": true
+        }
+      ],
+      "apiFiles": [
+        {
+          "file": "app/api/v1/security/audit/report/route.ts",
+          "exists": true
+        },
+        {
+          "file": "app/api/v1/security/compliance/check/route.ts",
+          "exists": true
+        }
+      ],
+      "testFiles": [
+        {
+          "file": "tests/security/penetration/promptInjection.test.ts",
+          "exists": true
+        },
+        {
+          "file": "tests/security/penetration/dataLeakage.test.ts",
+          "exists": true
+        },
+        {
+          "file": "tests/security/penetration/rateLimiting.test.ts",
+          "exists": true
+        },
+        {
+          "file": "tests/security/penetration/contextIsolation.test.ts",
+          "exists": true
+        },
+        {
+          "file": "tests/security/compliance/owaspLLMTop10.test.ts",
+          "exists": true
+        }
+      ],
+      "status": "complete"
+    }
+  ]
+}

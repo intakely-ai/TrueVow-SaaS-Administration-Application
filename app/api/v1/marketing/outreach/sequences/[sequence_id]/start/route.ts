@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { startOutreachSequence } from '@/lib/marketing/outreach/sequenceAutomation'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/marketing/outreach/sequences/[sequence_id]/start
  * Start an outreach sequence for a lead
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { sequence_id: string } }
 ) {
@@ -44,7 +53,7 @@ export async function POST(
       executionId
     })
   } catch (error: any) {
-    console.error('Error starting outreach sequence:', error)
+    logger.error('Error starting outreach sequence:', error)
     return NextResponse.json(
       { error: 'Failed to start sequence', details: error.message },
       { status: 500 }

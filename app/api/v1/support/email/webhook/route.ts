@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { parseEmail, extractTicketNumber, extractName, extractTenantId } from '@/lib/email/parser'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/email/webhook
@@ -83,7 +84,7 @@ export async function POST(request: NextRequest) {
 
     if (!tenantId) {
       // Create unassigned ticket if tenant not found
-      console.warn(`No tenant found for email from ${from} to ${to}`)
+      logger.warn(`No tenant found for email from ${from} to ${to}`)
     }
 
     // Check if this is a reply to existing ticket
@@ -196,7 +197,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (ticketError) {
-        console.error('Error creating ticket from email:', ticketError)
+        logger.error('Error creating ticket from email:', ticketError)
         return NextResponse.json({ error: ticketError.message }, { status: 500 })
       }
 
@@ -217,10 +218,10 @@ export async function POST(request: NextRequest) {
         })
 
         if (!slaResponse.ok) {
-          console.error('Failed to initialize SLA tracking:', await slaResponse.text())
+          logger.error('Failed to initialize SLA tracking:', await slaResponse.text())
         }
       } catch (slaError) {
-        console.error('Error initializing SLA:', slaError)
+        logger.error('Error initializing SLA:', slaError)
         // Don't fail email processing if SLA init fails
       }
     }
@@ -249,7 +250,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (messageError) {
-      console.error('Error creating message:', messageError)
+      logger.error('Error creating message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -301,7 +302,7 @@ export async function POST(request: NextRequest) {
       message_id: message.message_id 
     })
   } catch (error: any) {
-    console.error('Error processing email webhook:', error)
+    logger.error('Error processing email webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

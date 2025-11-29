@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { processActiveGTMStrategies } from '@/lib/marketing/gtm/strategyExecution'
 import { processPendingOutreachSteps } from '@/lib/marketing/outreach/sequenceAutomation'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/marketing/process-gtm-outreach
@@ -23,14 +24,14 @@ export async function POST(request: NextRequest) {
     try {
       results.gtmStrategies = await processActiveGTMStrategies()
     } catch (error) {
-      console.error('[Cron] Error processing GTM strategies:', error)
+      logger.error('[Cron] Error processing GTM strategies:', error)
     }
 
     // Process pending outreach steps
     try {
       results.outreachSteps = await processPendingOutreachSteps()
     } catch (error) {
-      console.error('[Cron] Error processing outreach steps:', error)
+      logger.error('[Cron] Error processing outreach steps:', error)
     }
 
     return NextResponse.json({
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
       processed: results
     })
   } catch (error: any) {
-    console.error('Error in GTM/outreach cron job:', error)
+    logger.error('Error in GTM/outreach cron job:', error)
     return NextResponse.json(
       { error: 'Failed to process GTM/outreach', details: error.message },
       { status: 500 }

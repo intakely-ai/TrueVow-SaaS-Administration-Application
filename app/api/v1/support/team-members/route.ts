@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/team-members
  * Get list of team members who can be assigned to tickets
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Get all users who can handle support (support role or admin)
@@ -22,8 +28,8 @@ export async function GET(request: NextRequest) {
       .order('first_name', { ascending: true })
 
     if (error) {
-      console.error('Error fetching team members:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching team members:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     const formatted = (teamMembers || []).map((member: any) => ({
@@ -33,10 +39,11 @@ export async function GET(request: NextRequest) {
       role: member.role,
     }))
 
-    return NextResponse.json({ teamMembers: formatted })
+    return createSuccessResponse({ teamMembers: formatted  })
   } catch (error: any) {
-    console.error('Error fetching team members:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching team members:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

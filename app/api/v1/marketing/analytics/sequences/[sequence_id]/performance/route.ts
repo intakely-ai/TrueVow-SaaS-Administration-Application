@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { getSequencePerformance } from '@/lib/marketing/analytics/sequencePerformance'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * GET /api/v1/marketing/analytics/sequences/[sequence_id]/performance
  * Get sequence performance metrics
  */
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { sequence_id: string } }
 ) {
@@ -27,7 +30,7 @@ export async function GET(
 
     return NextResponse.json({ performance })
   } catch (error: any) {
-    console.error('Error getting sequence performance:', error)
+    logger.error('Error getting sequence performance:', error)
     return NextResponse.json(
       { error: 'Failed to get performance', details: error.message },
       { status: 500 }

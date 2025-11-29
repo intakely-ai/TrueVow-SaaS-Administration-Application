@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * PUT /api/v1/sales/onboarding/tasks/[task_id]
@@ -51,7 +54,7 @@ export async function PUT(
       if (error.code === 'PGRST116') {
         return NextResponse.json({ error: 'Task not found' }, { status: 404 })
       }
-      console.error('Error updating onboarding task:', error)
+      logger.error('Error updating onboarding task:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -95,7 +98,7 @@ export async function PUT(
 
     return NextResponse.json({ task: data })
   } catch (error: any) {
-    console.error('Error in PUT /api/v1/sales/onboarding/tasks/[task_id]:', error)
+    logger.error('Error in PUT /api/v1/sales/onboarding/tasks/[task_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

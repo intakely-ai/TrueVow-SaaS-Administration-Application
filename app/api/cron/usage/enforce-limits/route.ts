@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/usage/enforce-limits
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest) {
       .is('deleted_at', null)
 
     if (tenantsError) {
-      console.error('Error fetching tenants:', tenantsError)
+      logger.error('Error fetching tenants:', tenantsError)
       return NextResponse.json({ error: tenantsError.message }, { status: 500 })
     }
 
@@ -178,7 +179,7 @@ export async function POST(request: NextRequest) {
           }
         }
       } catch (error: any) {
-        console.error(`Error checking limits for tenant ${tenant.tenant_id}:`, error)
+        logger.error(`Error checking limits for tenant ${tenant.tenant_id}:`, { error })
         errors.push(`Tenant ${tenant.tenant_id}: ${error.message}`)
       }
     }
@@ -193,7 +194,7 @@ export async function POST(request: NextRequest) {
       errors: errors.length > 0 ? errors : undefined,
     })
   } catch (error: any) {
-    console.error('Error in usage limit enforcement job:', error)
+    logger.error('Error in usage limit enforcement job:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

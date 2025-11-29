@@ -1,7 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/calls
@@ -10,17 +15,18 @@ import { hasPermission, Permissions } from '@/lib/rbac'
  * Role-based access:
  * - All roles with VIEW_INBOX permission can view call history
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to view inbox
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_INBOX)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view call history' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view call history')
     }
 
     const { searchParams } = new URL(request.url)
@@ -60,8 +66,8 @@ export async function GET(request: NextRequest) {
     const { data: messages, error } = await query
 
     if (error) {
-      console.error('Error fetching calls:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching calls:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Transform to call format
@@ -92,13 +98,13 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    return NextResponse.json({ 
-      calls: calls || [], 
+    return createSuccessResponse({ calls: calls || [], 
       count: calls.length 
-    })
+     })
   } catch (error: any) {
-    console.error('Error fetching calls:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching calls:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

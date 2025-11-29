@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/sales/pipeline/stages
@@ -28,13 +31,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching pipeline stages:', error)
+      logger.error('Error fetching pipeline stages:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ stages: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/pipeline/stages:', error)
+    logger.error('Error in GET /api/v1/sales/pipeline/stages:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -83,13 +86,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating pipeline stage:', error)
+      logger.error('Error creating pipeline stage:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ stage: data }, { status: 201 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/sales/pipeline/stages:', error)
+    logger.error('Error in POST /api/v1/sales/pipeline/stages:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

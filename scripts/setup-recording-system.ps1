@@ -115,3 +115,4 @@ Write-Host "3. Configure Zoom webhook (see docs/RECORDING_SYSTEM_SETUP_GUIDE.md)
 Write-Host "4. Set up cron job for reminders (see docs/RECORDING_SYSTEM_SETUP_GUIDE.md)" -ForegroundColor White
 Write-Host ""
 
+

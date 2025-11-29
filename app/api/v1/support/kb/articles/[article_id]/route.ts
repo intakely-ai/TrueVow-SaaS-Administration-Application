@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // GET /api/v1/support/kb/articles/[article_id] - Get single article
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { article_id: string } }
 ) {
@@ -25,13 +30,14 @@ export async function GET(
 
     return NextResponse.json({ article })
   } catch (error: any) {
-    console.error('Error fetching KB article:', error)
+    logger.error('Error fetching KB article:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // PATCH /api/v1/support/kb/articles/[article_id] - Update article
-export async function PATCH(
+export const PATCH = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { article_id: string } }
 ) {
@@ -65,13 +71,14 @@ export async function PATCH(
 
     return NextResponse.json({ article })
   } catch (error: any) {
-    console.error('Error updating KB article:', error)
+    logger.error('Error updating KB article:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // DELETE /api/v1/support/kb/articles/[article_id] - Soft delete article
-export async function DELETE(
+export const DELETE = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { article_id: string } }
 ) {
@@ -85,7 +92,7 @@ export async function DELETE(
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error deleting KB article:', error)
+    logger.error('Error deleting KB article:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/templates
  * Get email templates and canned responses
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_INBOX)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view templates' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view templates')
     }
 
     const { searchParams } = new URL(request.url)
@@ -57,39 +63,41 @@ export async function GET(request: NextRequest) {
     const { data: templates, error } = await query
 
     if (error) {
-      console.error('Error fetching templates:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching templates:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ templates: templates || [] })
+    return createSuccessResponse({ templates: templates || []  })
   } catch (error: any) {
-    console.error('Error fetching templates:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching templates:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/templates
  * Create a new email template
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasReplyPermission = await hasPermission(user.id, Permissions.REPLY_TO_TICKETS)
     if (!hasReplyPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to create templates' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to create templates')
     }
 
     const body = await request.json()
     const { template_name, template_subject, template_body, template_type, category, tags, is_shared, team_id } = body
 
     if (!template_name || !template_body) {
-      return NextResponse.json({ error: 'Missing required fields: template_name, template_body' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: template_name, template_body')
     }
 
     // Extract variables from template body
@@ -127,14 +135,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating template:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating template:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ template }, { status: 201 })
+    return createSuccessResponse({ template  }, 201)
   } catch (error: any) {
-    console.error('Error creating template:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating template:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

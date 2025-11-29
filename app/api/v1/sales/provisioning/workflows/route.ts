@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/sales/provisioning/workflows
@@ -32,13 +35,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching provisioning workflows:', error)
+      logger.error('Error fetching provisioning workflows:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ workflows: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/provisioning/workflows:', error)
+    logger.error('Error in GET /api/v1/sales/provisioning/workflows:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -82,13 +85,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating provisioning workflow:', error)
+      logger.error('Error creating provisioning workflow:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ workflow: data }, { status: 201 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/sales/provisioning/workflows:', error)
+    logger.error('Error in POST /api/v1/sales/provisioning/workflows:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

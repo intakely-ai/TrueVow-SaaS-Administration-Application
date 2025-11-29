@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { provisionPhoneNumberForTenant } from '@/lib/integrations/twilio/provisioning'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/twilio/provision
@@ -16,7 +20,12 @@ import { provisionPhoneNumberForTenant } from '@/lib/integrations/twilio/provisi
  *   friendly_name?: string
  * }
  */
-export async function POST(request: NextRequest) {
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) {
   try {
     const body = await request.json()
     const { tenant_id, state, area_code, webhook_base_url, friendly_name } = body
@@ -60,7 +69,7 @@ export async function POST(request: NextRequest) {
       tenant_id: tenant_id,
     })
   } catch (error: any) {
-    console.error('Error provisioning phone number:', error)
+    logger.error('Error provisioning phone number:', error)
     return NextResponse.json(
       { error: error.message || 'Internal server error' },
       { status: 500 }

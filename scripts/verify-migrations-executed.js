@@ -28,7 +28,7 @@ const MIGRATION_TABLES = {
     // Function, not a table - check separately
   ],
   '013_crm_timesheet_tables': [
-    'timesheet_entries'
+    'system_timesheet_entries'
   ],
   '014_crm_sync_logs': [
     'integration_crm_sync_logs'
@@ -53,7 +53,7 @@ const MIGRATION_TABLES = {
     'support_channel_files'
   ],
   '016_create_leads_table': [
-    'leads'
+    'sales_leads'
   ],
   '017_create_tenant_notifications_table': [
     'tenant_notifications'

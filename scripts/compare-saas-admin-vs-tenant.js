@@ -134,7 +134,7 @@ async function compareDatabases(tenantSlugOrUrl) {
   console.log(`\n${colors.cyan}Comparing field names in key tables...${colors.reset}\n`);
 
   // Find users/contacts/addresses tables
-  const keyTables = ['users', 'contacts', 'addresses', 'cases', 'matters'];
+  const keyTables = ['core_users', 'core_contacts', 'core_addresses', 'cases', 'matters'];
   
   keyTables.forEach(keyTable => {
     const adminTable = adminSchema.tables.find(t => 

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/crm/connect
@@ -57,7 +60,7 @@ export async function POST(request: NextRequest) {
       })
 
     if (upsertError) {
-      console.error('Error storing connection:', upsertError)
+      logger.error('Error storing connection:', upsertError)
       return NextResponse.json(
         { error: 'Failed to store connection' },
         { status: 500 }
@@ -66,7 +69,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, message: 'Connected successfully' })
   } catch (error: any) {
-    console.error('Error connecting CRM:', error)
+    logger.error('Error connecting CRM:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

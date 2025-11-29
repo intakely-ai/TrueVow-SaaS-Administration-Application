@@ -5,12 +5,18 @@
  * Fetches attribution data from Tenant App databases
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { callTenantAppAPI } from '@/lib/utils/tenantClient'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const searchParams = request.nextUrl.searchParams
     const tenantId = searchParams.get('tenant_id') // Required: filter by tenant
     const startDate = searchParams.get('start_date')
@@ -21,10 +27,7 @@ export async function GET(request: NextRequest) {
     const offset = parseInt(searchParams.get('offset') || '0')
 
     if (!tenantId) {
-      return NextResponse.json(
-        { error: 'tenant_id query parameter is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('tenant_id query parameter is required')
     }
 
     // Build query string
@@ -47,10 +50,7 @@ export async function GET(request: NextRequest) {
     )
 
     if (!result.success) {
-      return NextResponse.json(
-        { error: result.error || 'Failed to fetch attribution data' },
-        { status: 500 }
-      )
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     return NextResponse.json({
@@ -63,8 +63,9 @@ export async function GET(request: NextRequest) {
       date_range: result.data?.date_range || {}
     })
   } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/attribution:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in GET /api/v1/attribution:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
-}
+  })
+)
 

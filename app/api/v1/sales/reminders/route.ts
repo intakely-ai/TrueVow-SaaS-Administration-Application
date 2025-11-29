@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/sales/reminders
  * Get all reminders
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -23,7 +29,7 @@ export async function GET(request: NextRequest) {
       .from('sales_reminders')
       .select(`
         *,
-        leads:lead_id (
+        sales_leads:lead_id (
           lead_id,
           firm_name,
           contact_name,
@@ -48,26 +54,28 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching reminders:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching reminders:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ reminders: data || [] })
+    return createSuccessResponse({ reminders: data || []  })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/reminders:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in GET /api/v1/sales/reminders:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/sales/reminders
  * Create new reminder
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -80,10 +88,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!lead_id || !reminder_type || !reminder_message || !due_date) {
-      return NextResponse.json(
-        { error: 'Missing required fields: lead_id, reminder_type, reminder_message, due_date' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: lead_id, reminder_type, reminder_message, due_date')
     }
 
     const { data, error } = await adminSupabase
@@ -100,14 +105,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating reminder:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating reminder:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ reminder: data }, { status: 201 })
+    return createSuccessResponse({ reminder: data  }, 201)
   } catch (error: any) {
-    console.error('Error in POST /api/v1/sales/reminders:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in POST /api/v1/sales/reminders:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

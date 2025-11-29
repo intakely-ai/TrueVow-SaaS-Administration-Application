@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { autoAssignLead, reassignLead } from '@/lib/marketing/automation/autoAssignment'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/leads/[lead_id]/assign
  * Auto-assign or reassign a lead
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { lead_id: string } }
 ) {
@@ -51,7 +60,7 @@ export async function POST(
       assignment: result
     })
   } catch (error: any) {
-    console.error('Error assigning lead:', error)
+    logger.error('Error assigning lead:', error)
     return NextResponse.json(
       { error: 'Failed to assign lead', details: error.message },
       { status: 500 }

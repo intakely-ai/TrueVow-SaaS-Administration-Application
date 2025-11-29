@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/billing/outcomes/invoices
@@ -38,7 +41,7 @@ export async function POST(request: NextRequest) {
       .lte('booking_date', billing_period_end)
 
     if (outcomesError) {
-      console.error('Error fetching outcomes:', outcomesError)
+      logger.error('Error fetching outcomes:', outcomesError)
       return NextResponse.json({ error: outcomesError.message }, { status: 500 })
     }
 
@@ -97,13 +100,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (invoiceError) {
-      console.error('Error creating outcome invoice:', invoiceError)
+      logger.error('Error creating outcome invoice:', invoiceError)
       return NextResponse.json({ error: invoiceError.message }, { status: 500 })
     }
 
     return NextResponse.json({ invoice }, { status: 201 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/billing/outcomes/invoices:', error)
+    logger.error('Error in POST /api/v1/billing/outcomes/invoices:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -138,13 +141,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching outcome invoices:', error)
+      logger.error('Error fetching outcome invoices:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ invoices: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/billing/outcomes/invoices:', error)
+    logger.error('Error in GET /api/v1/billing/outcomes/invoices:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

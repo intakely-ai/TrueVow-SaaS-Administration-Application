@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/admin/tenant-instances
  * Get all tenant app instances with provisioning status
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -42,8 +48,8 @@ export async function GET(request: NextRequest) {
     const { data: tenants, error } = await query
 
     if (error) {
-      console.error('Error fetching tenant instances:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching tenant instances:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Get health status from system_health_checks for each tenant
@@ -66,9 +72,10 @@ export async function GET(request: NextRequest) {
       })
     )
 
-    return NextResponse.json({ instances })
+    return createSuccessResponse({ instances  })
   } catch (error: any) {
-    console.error('Error fetching tenant instances:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching tenant instances:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)

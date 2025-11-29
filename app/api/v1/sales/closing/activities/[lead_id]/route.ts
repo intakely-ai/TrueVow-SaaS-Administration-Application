@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/closing/activities/[lead_id]
@@ -23,13 +24,13 @@ export async function GET(
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching closing activities:', error)
+      logger.error('Error fetching closing activities:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ activities: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/closing/activities/[lead_id]:', error)
+    logger.error('Error in GET /api/v1/sales/closing/activities/[lead_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

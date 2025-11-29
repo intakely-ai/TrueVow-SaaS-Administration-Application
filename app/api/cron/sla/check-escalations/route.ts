@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/cron/sla/check-escalations
@@ -18,7 +19,7 @@ export async function GET(request: NextRequest) {
     const { data: escalations, error } = await adminSupabase.rpc('check_and_escalate_tickets')
 
     if (error) {
-      console.error('Error checking escalations:', error)
+      logger.error('Error checking escalations:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest) {
           })
         }
       } catch (err: any) {
-        console.error(`Error escalating ticket ${escalation.ticket_id}:`, err)
+        logger.error(`Error escalating ticket ${escalation.ticket_id}:`, { err })
         escalationResults.push({
           ticket_id: escalation.ticket_id,
           status: 'error',
@@ -72,7 +73,7 @@ export async function GET(request: NextRequest) {
       results: escalationResults,
     })
   } catch (error: any) {
-    console.error('Error in SLA check cron:', error)
+    logger.error('Error in SLA check cron:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

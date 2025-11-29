@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 // POST /api/v1/support/kb/articles/[article_id]/embedding - Generate and store embedding
-export async function POST(
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { article_id: string } }
 ) {
@@ -61,7 +64,7 @@ export async function POST(
 
     return NextResponse.json({ success: true, embedding_length: embedding.length })
   } catch (error: any) {
-    console.error('Error generating embedding:', error)
+    logger.error('Error generating embedding:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

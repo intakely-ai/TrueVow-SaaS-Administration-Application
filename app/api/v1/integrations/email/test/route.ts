@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/email/test
@@ -61,7 +64,7 @@ export async function POST(request: NextRequest) {
       lastTest: new Date().toISOString(),
     })
   } catch (error: any) {
-    console.error('Error testing email connection:', error)
+    logger.error('Error testing email connection:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

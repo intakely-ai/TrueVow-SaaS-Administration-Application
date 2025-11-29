@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { detectDuplicates, mergeDuplicates } from '@/lib/marketing/automation/duplicateDetection'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/leads/[lead_id]/duplicates
  * Detect duplicates for a lead
  */
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { lead_id: string } }
 ) {
@@ -26,7 +31,7 @@ export async function GET(
       count: duplicates.length
     })
   } catch (error: any) {
-    console.error('Error detecting duplicates:', error)
+    logger.error('Error detecting duplicates:', error)
     return NextResponse.json(
       { error: 'Failed to detect duplicates', details: error.message },
       { status: 500 }
@@ -38,7 +43,12 @@ export async function GET(
  * POST /api/v1/leads/[lead_id]/duplicates/merge
  * Merge duplicate leads
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { lead_id: string } }
 ) {
@@ -79,7 +89,7 @@ export async function POST(
       message: 'Duplicates merged successfully'
     })
   } catch (error: any) {
-    console.error('Error merging duplicates:', error)
+    logger.error('Error merging duplicates:', error)
     return NextResponse.json(
       { error: 'Failed to merge duplicates', details: error.message },
       { status: 500 }

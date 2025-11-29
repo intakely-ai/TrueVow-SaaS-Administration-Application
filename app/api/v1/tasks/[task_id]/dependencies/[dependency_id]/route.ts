@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * DELETE /api/v1/tasks/[task_id]/dependencies/[dependency_id]
@@ -24,13 +25,13 @@ export async function DELETE(
       .eq('dependency_id', dependencyId)
 
     if (error) {
-      console.error('Error deleting dependency:', error)
+      logger.error('Error deleting dependency:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error in DELETE dependency:', error)
+    logger.error('Error in DELETE dependency:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

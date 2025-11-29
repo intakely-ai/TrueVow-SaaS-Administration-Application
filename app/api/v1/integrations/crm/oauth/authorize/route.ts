@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/integrations/crm/oauth/authorize
@@ -68,7 +71,7 @@ export async function GET(request: NextRequest) {
     // Redirect to CRM provider's OAuth page
     return NextResponse.redirect(authUrl.toString())
   } catch (error: any) {
-    console.error('Error initiating OAuth flow:', error)
+    logger.error('Error initiating OAuth flow:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import crypto from 'crypto'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/customer-portal/tickets/[id]
@@ -64,7 +67,7 @@ export async function GET(
       .order('created_at', { ascending: true })
 
     if (messagesError) {
-      console.error('Error fetching messages:', messagesError)
+      logger.error('Error fetching messages:', messagesError)
       return NextResponse.json({ error: messagesError.message }, { status: 500 })
     }
 
@@ -73,7 +76,7 @@ export async function GET(
       messages: messages || [],
     })
   } catch (error: any) {
-    console.error('Error fetching ticket:', error)
+    logger.error('Error fetching ticket:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -145,7 +148,7 @@ export async function POST(
       .single()
 
     if (messageError) {
-      console.error('Error adding message:', messageError)
+      logger.error('Error adding message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -168,7 +171,7 @@ export async function POST(
 
     return NextResponse.json({ message: newMessage }, { status: 201 })
   } catch (error: any) {
-    console.error('Error replying to ticket:', error)
+    logger.error('Error replying to ticket:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

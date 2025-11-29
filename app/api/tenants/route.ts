@@ -1,13 +1,19 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { logger } from '@/lib/api/logger'
+import { z } from 'zod'
 
 // GET /api/tenants - List all tenants
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -29,21 +35,23 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ data, count: data?.length || 0 })
+    return createSuccessResponse({ data, count: data?.length || 0  })
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 // POST /api/tenants - Create a new tenant
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -60,10 +68,7 @@ export async function POST(request: NextRequest) {
 
     // Validate required fields
     if (!firm_name || !slug || !primary_contact_email) {
-      return NextResponse.json(
-        { error: 'Missing required fields: firm_name, slug, primary_contact_email' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: firm_name, slug, primary_contact_email')
     }
 
     // Create tenant
@@ -88,7 +93,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (tenantError) {
-      return NextResponse.json({ error: tenantError.message }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     // Create trial subscription if status is trial
@@ -114,9 +119,10 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({ data: tenant }, { status: 201 })
+    return createSuccessResponse({ data: tenant  }, 201)
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

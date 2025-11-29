@@ -1,19 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/appointments/[id]
  * Get a single appointment
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data: appointment, error } = await adminSupabase
@@ -38,13 +45,13 @@ export async function GET(
       .single()
 
     if (error || !appointment) {
-      return NextResponse.json({ error: 'Appointment not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Appointment not found')
     }
 
-    return NextResponse.json({ appointment })
+    return createSuccessResponse({ appointment  })
   } catch (error: any) {
-    console.error('Error fetching appointment:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching appointment:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -52,14 +59,16 @@ export async function GET(
  * PUT /api/v1/appointments/[id]
  * Update an appointment
  */
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -116,16 +125,16 @@ export async function PUT(
       .single()
 
     if (error) {
-      console.error('Error updating appointment:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error updating appointment:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // TODO: Sync to external calendar if connection exists
 
-    return NextResponse.json({ appointment })
+    return createSuccessResponse({ appointment  })
   } catch (error: any) {
-    console.error('Error updating appointment:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating appointment:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -133,14 +142,16 @@ export async function PUT(
  * DELETE /api/v1/appointments/[id]
  * Delete (soft delete) an appointment
  */
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const DELETE = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { error } = await adminSupabase
@@ -153,16 +164,16 @@ export async function DELETE(
       .eq('appointment_id', params.id)
 
     if (error) {
-      console.error('Error deleting appointment:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error deleting appointment:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // TODO: Delete from external calendar if synced
 
-    return NextResponse.json({ success: true })
+    return createSuccessResponse({ success: true  })
   } catch (error: any) {
-    console.error('Error deleting appointment:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error deleting appointment:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

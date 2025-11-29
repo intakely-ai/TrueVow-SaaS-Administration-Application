@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/calendar/connections
  * Get calendar connections for a tenant
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
     const tenantId = searchParams.get('tenant_id')
 
     if (!tenantId) {
-      return NextResponse.json({ error: 'tenant_id is required' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('tenant_id is required')
     }
 
     const { data: connections, error } = await adminSupabase
@@ -28,36 +34,35 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching calendar connections:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching calendar connections:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ connections: connections || [], count: connections?.length || 0 })
+    return createSuccessResponse({ connections: connections || [], count: connections?.length || 0  })
   } catch (error: any) {
-    console.error('Error fetching calendar connections:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching calendar connections:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/calendar/connections
  * Create a new calendar connection
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { tenant_id, provider, calendar_id, calendar_name, sync_enabled, credentials } = body
 
     if (!tenant_id || !provider || !calendar_id) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, provider, calendar_id' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, provider, calendar_id')
     }
 
     const { data: connection, error } = await adminSupabase
@@ -75,14 +80,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating calendar connection:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating calendar connection:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ connection }, { status: 201 })
+    return createSuccessResponse({ connection  }, 201)
   } catch (error: any) {
-    console.error('Error creating calendar connection:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating calendar connection:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

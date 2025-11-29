@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { GoogleFileSearchClient } from '@/lib/integrations/google/fileSearch'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/kb/file-search/upload
@@ -56,7 +57,7 @@ export async function POST(request: NextRequest) {
       message: 'File uploaded successfully. Processing in background.',
     })
   } catch (error: any) {
-    console.error('Error uploading file:', error)
+    logger.error('Error uploading file:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

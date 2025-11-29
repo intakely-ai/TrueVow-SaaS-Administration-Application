@@ -5,12 +5,21 @@ import { executeSMSCampaign } from '@/lib/marketing/channels/smsAutomation'
 import { executeWhatsAppCampaign } from '@/lib/marketing/channels/whatsappAutomation'
 import { executeMultiChannelCampaign } from '@/lib/marketing/channels/multiChannelOrchestrator'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/marketing/campaigns/[campaign_id]/execute
  * Execute a marketing campaign
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { campaign_id: string } }
 ) {
@@ -122,7 +131,7 @@ export async function POST(
       result
     })
   } catch (error: any) {
-    console.error('Error executing campaign:', error)
+    logger.error('Error executing campaign:', error)
     return NextResponse.json(
       { error: 'Failed to execute campaign', details: error.message },
       { status: 500 }

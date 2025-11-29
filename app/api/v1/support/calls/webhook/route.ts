@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { createPhoneCallRecording } from '@/lib/recordings/recordingService'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/calls/webhook
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
     const tenantId = await findTenantByPhoneNumber(to)
 
     if (!tenantId) {
-      console.warn(`No tenant found for phone number ${to}`)
+      logger.warn(`No tenant found for phone number ${to}`)
       // Still log the call, but without tenant association
     }
 
@@ -49,7 +50,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (ticketError) {
-      console.error('Error creating ticket from call:', ticketError)
+      logger.error('Error creating ticket from call:', ticketError)
       return NextResponse.json({ error: ticketError.message }, { status: 500 })
     }
 
@@ -98,7 +99,7 @@ export async function POST(request: NextRequest) {
         })
       } catch (recordingError: any) {
         // Don't fail the webhook if recording fails
-        console.error('Error creating recording:', recordingError)
+        logger.error('Error creating recording:', recordingError)
       }
     }
 
@@ -109,7 +110,7 @@ export async function POST(request: NextRequest) {
       ticket_id: ticket.ticket_id 
     })
   } catch (error: any) {
-    console.error('Error processing call webhook:', error)
+    logger.error('Error processing call webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * PATCH /api/v1/support/sla/policies/[id]
@@ -40,13 +43,13 @@ export async function PATCH(
       if (error.code === 'PGRST116') {
         return NextResponse.json({ error: 'Policy not found' }, { status: 404 })
       }
-      console.error('Error updating SLA policy:', error)
+      logger.error('Error updating SLA policy:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ policy })
   } catch (error: any) {
-    console.error('Error updating SLA policy:', error)
+    logger.error('Error updating SLA policy:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -79,13 +82,13 @@ export async function DELETE(
       .eq('policy_id', policyId)
 
     if (error) {
-      console.error('Error deleting SLA policy:', error)
+      logger.error('Error deleting SLA policy:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error deleting SLA policy:', error)
+    logger.error('Error deleting SLA policy:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

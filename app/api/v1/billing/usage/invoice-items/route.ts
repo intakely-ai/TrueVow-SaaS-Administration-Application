@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/billing/usage/invoice-items
@@ -54,7 +57,7 @@ export async function POST(request: NextRequest) {
       .eq('is_active', true)
 
     if (rulesError) {
-      console.error('Error fetching pricing rules:', rulesError)
+      logger.error('Error fetching pricing rules:', rulesError)
       return NextResponse.json({ error: rulesError.message }, { status: 500 })
     }
 
@@ -67,7 +70,7 @@ export async function POST(request: NextRequest) {
       .lte('metric_date', usage_period_end)
 
     if (usageError) {
-      console.error('Error fetching usage metrics:', usageError)
+      logger.error('Error fetching usage metrics:', usageError)
       return NextResponse.json({ error: usageError.message }, { status: 500 })
     }
 
@@ -126,7 +129,7 @@ export async function POST(request: NextRequest) {
         .select()
 
       if (insertError) {
-        console.error('Error inserting invoice items:', insertError)
+        logger.error('Error inserting invoice items:', insertError)
         return NextResponse.json({ error: insertError.message }, { status: 500 })
       }
 
@@ -139,7 +142,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ items: [], total_items: 0, total_amount: 0 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/billing/usage/invoice-items:', error)
+    logger.error('Error in POST /api/v1/billing/usage/invoice-items:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -186,7 +189,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching usage invoice items:', error)
+      logger.error('Error fetching usage invoice items:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -204,7 +207,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ items: filteredData || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/billing/usage/invoice-items:', error)
+    logger.error('Error in GET /api/v1/billing/usage/invoice-items:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

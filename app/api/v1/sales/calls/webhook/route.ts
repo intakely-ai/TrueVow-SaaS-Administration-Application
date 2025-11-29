@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { createPhoneCallRecording } from '@/lib/recordings/recordingService'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/sales/calls/webhook
@@ -32,7 +33,7 @@ export async function POST(request: NextRequest) {
     const tenantId = await findTenantByPhoneNumber(to)
 
     if (!tenantId) {
-      console.warn(`No tenant found for phone number ${to}`)
+      logger.warn(`No tenant found for phone number ${to}`)
       return NextResponse.json({ success: true, message: 'No tenant found' })
     }
 
@@ -76,7 +77,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error processing sales call webhook:', error)
+    logger.error('Error processing sales call webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

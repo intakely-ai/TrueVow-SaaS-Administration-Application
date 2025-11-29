@@ -1,0 +1,16 @@
+{
+  "timestamp": "2025-11-28T22:00:10.148Z",
+  "totalFiles": 289,
+  "issues": {
+    "missingAuth": [],
+    "missingValidation": [],
+    "sqlInjectionRisks": [],
+    "xssRisks": [],
+    "missingErrorHandling": []
+  },
+  "summary": {
+    "total": 0,
+    "high": 0,
+    "medium": 0
+  }
+}

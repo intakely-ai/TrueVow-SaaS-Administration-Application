@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/admin/users
  * Get all system admin users
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // TODO: Check if user has permission to view admin users
@@ -23,8 +29,8 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching admin users:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching admin users:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Don't return sensitive data
@@ -33,22 +39,24 @@ export async function GET(request: NextRequest) {
       return rest
     })
 
-    return NextResponse.json({ users: sanitizedUsers || [] })
+    return createSuccessResponse({ users: sanitizedUsers || []  })
   } catch (error: any) {
-    console.error('Error fetching admin users:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching admin users:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/admin/users
  * Create a new system admin user
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to create admin users
@@ -62,10 +70,7 @@ export async function POST(request: NextRequest) {
     const { email, first_name, last_name, title, role, is_active, mfa_enabled } = body
 
     if (!email || !first_name || !last_name || !role) {
-      return NextResponse.json(
-        { error: 'email, first_name, last_name, and role are required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('email, first_name, last_name, and role are required')
     }
 
     // Check if email already exists
@@ -77,7 +82,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (existing) {
-      return NextResponse.json({ error: 'Email already exists' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Email already exists')
     }
 
     const { data: newUser, error } = await adminSupabase
@@ -96,8 +101,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating admin user:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating admin user:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Log audit event
@@ -114,10 +119,11 @@ export async function POST(request: NextRequest) {
     // Don't return sensitive data
     const { mfa_secret, ...sanitized } = newUser
 
-    return NextResponse.json({ user: sanitized }, { status: 201 })
+    return createSuccessResponse({ user: sanitized  }, 201)
   } catch (error: any) {
-    console.error('Error creating admin user:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating admin user:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

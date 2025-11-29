@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/recordings
  * Get interaction recordings for a tenant or all recordings
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_INBOX)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden')
     }
 
     const { searchParams } = new URL(request.url)
@@ -61,8 +67,8 @@ export async function GET(request: NextRequest) {
     const { data: recordings, error } = await query
 
     if (error) {
-      console.error('Error fetching recordings:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching recordings:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Get total count
@@ -85,28 +91,29 @@ export async function GET(request: NextRequest) {
 
     const { count } = await countQuery
 
-    return NextResponse.json({
-      recordings: recordings || [],
+    return createSuccessResponse({ recordings: recordings || [],
       count: count || 0,
       limit,
       offset,
-    })
+     })
   } catch (error: any) {
-    console.error('Error fetching recordings:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching recordings:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/recordings
  * Create a new interaction recording
  * Called automatically when a call/chat/interaction occurs
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -120,10 +127,9 @@ export async function POST(request: NextRequest) {
 
     if (!config?.recording_enabled) {
       // Recording disabled - don't create recording
-      return NextResponse.json({
-        success: false,
+      return createSuccessResponse({ success: false,
         message: 'Recording is disabled for this tenant',
-      })
+       })
     }
 
     // Prepare recording data
@@ -168,17 +174,17 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating recording:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating recording:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({
-      success: true,
+    return createSuccessResponse({ success: true,
       recording,
-    })
+     })
   } catch (error: any) {
-    console.error('Error creating recording:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating recording:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

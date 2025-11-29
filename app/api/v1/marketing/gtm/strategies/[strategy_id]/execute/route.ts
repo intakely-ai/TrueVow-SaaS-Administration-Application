@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { executeGTMStrategy } from '@/lib/marketing/gtm/strategyExecution'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * POST /api/v1/marketing/gtm/strategies/[strategy_id]/execute
  * Execute a GTM strategy
  */
-export async function POST(
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { strategy_id: string } }
 ) {
@@ -37,7 +40,7 @@ export async function POST(
       result
     })
   } catch (error: any) {
-    console.error('Error executing GTM strategy:', error)
+    logger.error('Error executing GTM strategy:', error)
     return NextResponse.json(
       { error: 'Failed to execute strategy', details: error.message },
       { status: 500 }

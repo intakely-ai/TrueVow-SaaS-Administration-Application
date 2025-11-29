@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/automation-rules
  * Get all automation rules
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission - only admins can manage automation rules
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view automation rules' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view automation rules')
     }
 
     // For now, return hardcoded rules (in production, these would be stored in DB)
@@ -62,35 +68,37 @@ export async function GET(request: NextRequest) {
       },
     ]
 
-    return NextResponse.json({ rules })
+    return createSuccessResponse({ rules  })
   } catch (error: any) {
-    console.error('Error fetching automation rules:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching automation rules:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/automation-rules
  * Create a new automation rule
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to create automation rules' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to create automation rules')
     }
 
     const body = await request.json()
     const { name, description, rule_type, enabled, conditions, actions } = body
 
     if (!name || !rule_type) {
-      return NextResponse.json({ error: 'Missing required fields: name, rule_type' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: name, rule_type')
     }
 
     // TODO: Store in database table `support_automation_rules`
@@ -107,10 +115,11 @@ export async function POST(request: NextRequest) {
       created_by: user.id,
     }
 
-    return NextResponse.json({ rule: newRule }, { status: 201 })
+    return createSuccessResponse({ rule: newRule  }, 201)
   } catch (error: any) {
-    console.error('Error creating automation rule:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating automation rule:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

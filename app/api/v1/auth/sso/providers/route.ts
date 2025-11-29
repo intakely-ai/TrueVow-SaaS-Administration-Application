@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/auth/sso/providers
@@ -10,13 +13,13 @@ import { hasPermission, Permissions } from '@/lib/rbac'
 export async function GET(request: NextRequest) {
   try {
     const { data: providers, error } = await adminSupabase
-      .from('auth_sso_providers')
+      .from('system_auth_sso_providers')
       .select('provider_id, provider_name, provider_type, is_enabled, auto_provision_users')
       .eq('is_enabled', true)
       .is('deleted_at', null)
 
     if (error) {
-      console.error('Error fetching SSO providers:', error)
+      logger.error('Error fetching SSO providers:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -30,7 +33,7 @@ export async function GET(request: NextRequest) {
       })),
     })
   } catch (error: any) {
-    console.error('Error fetching SSO providers:', error)
+    logger.error('Error fetching SSO providers:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -77,7 +80,7 @@ export async function POST(request: NextRequest) {
 
     // TODO: Encrypt secrets before storing
     const { data: provider, error } = await adminSupabase
-      .from('auth_sso_providers')
+      .from('system_auth_sso_providers')
       .insert({
         provider_name,
         provider_type,
@@ -101,13 +104,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating SSO provider:', error)
+      logger.error('Error creating SSO provider:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ provider }, { status: 201 })
   } catch (error: any) {
-    console.error('Error creating SSO provider:', error)
+    logger.error('Error creating SSO provider:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

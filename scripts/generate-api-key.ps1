@@ -21,3 +21,4 @@ Write-Host "Use this key in your cron job configuration:" -ForegroundColor Cyan
 Write-Host "Header: X-API-Key: $apiKey" -ForegroundColor White
 Write-Host ""
 
+

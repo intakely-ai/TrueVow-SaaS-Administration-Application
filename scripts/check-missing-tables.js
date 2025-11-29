@@ -23,12 +23,12 @@ async function checkMissingTables() {
       'system_marketing_integrations',
       
       // Sales/Leads
-      'partners',
+      'sales_partners',
       'affiliates',
-      'territories',
+      'sales_territories',
       
       // Customer Success
-      'customer_success_metrics',
+      'tenant_customer_success_metrics',
       
       // Billing
       'billing_discounts',
@@ -44,14 +44,14 @@ async function checkMissingTables() {
       'support_workflow_rules',
       
       // System/Admin
-      'organization_teams',
+      'system_organization_teams',
       'system_admin_roles',
       'system_admin_permissions',
       
       // Other
-      'communications_log',
-      'tasks',
-      'custom_fields',
+      'system_communications_log',
+      'system_tasks',
+      'config_custom_fields',
     ]
     
     const result = await client.query(`

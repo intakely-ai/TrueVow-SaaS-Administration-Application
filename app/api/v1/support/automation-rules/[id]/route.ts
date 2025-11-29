@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * PATCH /api/v1/support/automation-rules/[id]
@@ -36,7 +39,7 @@ export async function PATCH(
       updated_by: user.id,
     })
   } catch (error: any) {
-    console.error('Error updating automation rule:', error)
+    logger.error('Error updating automation rule:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -67,7 +70,7 @@ export async function DELETE(
     // For now, return success
     return NextResponse.json({ success: true, rule_id: ruleId })
   } catch (error: any) {
-    console.error('Error deleting automation rule:', error)
+    logger.error('Error deleting automation rule:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

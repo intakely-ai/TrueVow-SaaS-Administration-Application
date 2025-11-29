@@ -216,7 +216,7 @@ export default function SystemHealthPage() {
                           <span className="font-medium text-tv-text-primary">{check.check_name}</span>
                         </div>
                         <div className="mt-2 flex gap-4 text-xs text-tv-text-secondary">
-                          {check.response_time_ms !== null && (
+                          {check.response_time_ms != null && typeof check.response_time_ms === 'number' && (
                             <span>Response: {check.response_time_ms}ms</span>
                           )}
                           {check.error_count > 0 && (

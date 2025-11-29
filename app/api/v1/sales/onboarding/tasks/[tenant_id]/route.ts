@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/sales/onboarding/tasks/[tenant_id]
@@ -32,13 +35,13 @@ export async function GET(
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching onboarding tasks:', error)
+      logger.error('Error fetching onboarding tasks:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ tasks: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/onboarding/tasks/[tenant_id]:', error)
+    logger.error('Error in GET /api/v1/sales/onboarding/tasks/[tenant_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

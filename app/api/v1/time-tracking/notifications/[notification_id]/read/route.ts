@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { markNotificationAsRead } from '@/lib/security/timeTracking/outcomeNotifications'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * POST /api/v1/time-tracking/notifications/[notification_id]/read
  * Mark notification as read
  */
-export async function POST(
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { notification_id: string } }
 ) {
@@ -22,7 +25,7 @@ export async function POST(
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error marking notification as read:', error)
+    logger.error('Error marking notification as read:', error)
     return NextResponse.json(
       { error: 'Failed to mark notification as read', details: error.message },
       { status: 500 }

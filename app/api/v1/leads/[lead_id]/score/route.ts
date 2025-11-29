@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { calculateLeadScore, getLeadScore } from '@/lib/marketing/automation/leadScoring'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * GET /api/v1/leads/[lead_id]/score
  * Get lead score
  */
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { lead_id: string } }
 ) {
@@ -27,7 +30,7 @@ export async function GET(
 
     return NextResponse.json({ score })
   } catch (error: any) {
-    console.error('Error getting lead score:', error)
+    logger.error('Error getting lead score:', error)
     return NextResponse.json(
       { error: 'Failed to get lead score', details: error.message },
       { status: 500 }
@@ -39,7 +42,8 @@ export async function GET(
  * POST /api/v1/leads/[lead_id]/score
  * Calculate/recalculate lead score
  */
-export async function POST(
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { lead_id: string } }
 ) {
@@ -70,7 +74,7 @@ export async function POST(
       score
     })
   } catch (error: any) {
-    console.error('Error calculating lead score:', error)
+    logger.error('Error calculating lead score:', error)
     return NextResponse.json(
       { error: 'Failed to calculate lead score', details: error.message },
       { status: 500 }

@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tasks/escalated
  * Get all escalated tasks
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Get escalated tasks with escalation details
@@ -32,7 +38,7 @@ export async function GET(request: NextRequest) {
       .order('escalated_at', { ascending: false })
 
     if (error) {
-      return NextResponse.json({ error: 'Failed to get escalated tasks' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     // Map to include task details
@@ -47,13 +53,11 @@ export async function GET(request: NextRequest) {
       status: escalation.status
     })) || []
 
-    return NextResponse.json({ tasks })
+    return createSuccessResponse({ tasks  })
   } catch (error: any) {
-    console.error('Error getting escalated tasks:', error)
-    return NextResponse.json(
-      { error: 'Failed to get escalated tasks', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting escalated tasks:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/webhooks/sms
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
     const tenantId = await findTenantByPhoneNumber(to)
 
     if (!tenantId) {
-      console.warn(`No tenant found for phone number ${to}`)
+      logger.warn(`No tenant found for phone number ${to}`)
       // Still create ticket, but without tenant association
     }
 
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (ticketError) {
-        console.error('Error creating ticket from SMS:', ticketError)
+        logger.error('Error creating ticket from SMS:', ticketError)
         return NextResponse.json({ error: ticketError.message }, { status: 500 })
       }
 
@@ -92,7 +93,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (messageError) {
-      console.error('Error creating SMS message:', messageError)
+      logger.error('Error creating SMS message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -113,7 +114,7 @@ export async function POST(request: NextRequest) {
       message_id: message.message_id 
     })
   } catch (error: any) {
-    console.error('Error processing SMS webhook:', error)
+    logger.error('Error processing SMS webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

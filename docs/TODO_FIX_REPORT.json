@@ -1,0 +1,1800 @@
+{
+  "fixed": [],
+  "skipped": [
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\calls\\page.tsx",
+      "line": 68,
+      "content": "// TODO: Implement export functionality",
+      "todo": "TODO: Implement export functionality"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\drafts\\page.tsx",
+      "line": 69,
+      "content": "// TODO: Implement export functionality",
+      "todo": "TODO: Implement export functionality"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\leads\\page.tsx",
+      "line": 67,
+      "content": "// TODO: Implement export functionality",
+      "todo": "TODO: Implement export functionality"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\reports\\page.tsx",
+      "line": 45,
+      "content": "// TODO: Replace with actual API call",
+      "todo": "TODO: Replace with actual API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\reports\\page.tsx",
+      "line": 92,
+      "content": "// TODO: Implement API call to create report",
+      "todo": "TODO: Implement API call to create report"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\reports\\page.tsx",
+      "line": 127,
+      "content": "// TODO: Implement export API call",
+      "todo": "TODO: Implement export API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\analytics\\reports\\page.tsx",
+      "line": 147,
+      "content": "// TODO: Implement run report API call",
+      "todo": "TODO: Implement run report API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 21,
+      "content": "notes: string",
+      "todo": "notes: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 68,
+      "content": "notes: '',",
+      "todo": "notes: '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 185,
+      "content": "notes: formData.notes || null,",
+      "todo": "notes: formData.notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 220,
+      "content": "notes: '',",
+      "todo": "notes: '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 456,
+      "content": "notes: appointment.notes,",
+      "todo": "notes: appointment.notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 494,
+      "content": "{appointment.notes && (",
+      "todo": "notes && ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 495,
+      "content": "<p className=\"mt-2 text-[11px] text-tv-text-secondary\">{appointment.notes}</p>",
+      "todo": "notes}</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 526,
+      "content": "notes: appointment.notes,",
+      "todo": "notes: appointment.notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 684,
+      "content": "<label className=\"font-medium text-tv-text-primary\">Notes</label>",
+      "todo": "Notes</label>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 686,
+      "content": "value={formData.notes}",
+      "todo": "notes}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 687,
+      "content": "onChange={(e) => setFormData({ ...formData, notes: e.target.value })}",
+      "todo": "notes: e.target.value })}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 688,
+      "content": "placeholder=\"Additional notes...\"",
+      "todo": "notes...\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\appointments\\page.tsx",
+      "line": 712,
+      "content": "notes: '',",
+      "todo": "notes: '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\billing\\prepaid\\[tenant_id]\\page.tsx",
+      "line": 25,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\companies\\page.tsx",
+      "line": 704,
+      "content": "{/* Compliance & safety note */}",
+      "todo": "note */}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\companies\\page.tsx",
+      "line": 706,
+      "content": "<p className=\"font-medium text-tv-text-primary\">Compliance note</p>",
+      "todo": "note</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 33,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 71,
+      "content": "family_notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 79,
+      "content": "financial_notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 96,
+      "content": "communication_notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 234,
+      "content": "notes: c.client_notes,",
+      "todo": "notes: c.client_notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 268,
+      "content": "family_notes: c.family_notes,",
+      "todo": "notes: c.family_notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 275,
+      "content": "financial_notes: c.financial_notes,",
+      "todo": "notes: c.financial_notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 290,
+      "content": "communication_notes: c.communication_notes,",
+      "todo": "notes: c.communication_notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 903,
+      "content": "{/* Compliance note */}",
+      "todo": "note */}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 905,
+      "content": "<p className=\"font-medium text-tv-text-primary\">Compliance note</p>",
+      "todo": "note</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1318,
+      "content": "<label className=\"font-medium text-tv-text-primary\">Notes</label>",
+      "todo": "Notes</label>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1321,
+      "content": "value={newContact.client_details.notes || ''}",
+      "todo": "notes || ''}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1325,
+      "content": "client_details: { ...prev.client_details, notes: e.target.value },",
+      "todo": "notes: e.target.value },"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1329,
+      "content": "placeholder=\"Enter client notes\"",
+      "todo": "notes\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1762,
+      "content": "<label className=\"font-medium text-tv-text-primary\">Family Notes</label>",
+      "todo": "Notes</label>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1765,
+      "content": "value={newContact.family_spouse.family_notes || ''}",
+      "todo": "notes || ''}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1769,
+      "content": "family_spouse: { ...prev.family_spouse, family_notes: e.target.value },",
+      "todo": "notes: e.target.value },"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1773,
+      "content": "placeholder=\"Enter family notes\"",
+      "todo": "notes\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1857,
+      "content": "<label className=\"font-medium text-tv-text-primary\">Financial Notes</label>",
+      "todo": "Notes</label>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1860,
+      "content": "value={newContact.financial_info.financial_notes || ''}",
+      "todo": "notes || ''}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1864,
+      "content": "financial_info: { ...prev.financial_info, financial_notes: e.target.value },",
+      "todo": "notes: e.target.value },"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 1868,
+      "content": "placeholder=\"Enter financial notes\"",
+      "todo": "notes\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 2045,
+      "content": "<label className=\"font-medium text-tv-text-primary\">Communication Notes</label>",
+      "todo": "Notes</label>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 2048,
+      "content": "value={newContact.communication.communication_notes || ''}",
+      "todo": "notes || ''}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 2052,
+      "content": "communication: { ...prev.communication, communication_notes: e.target.value },",
+      "todo": "notes: e.target.value },"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\contacts\\page.tsx",
+      "line": 2056,
+      "content": "placeholder=\"Enter communication preferences and notes\"",
+      "todo": "notes\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\activity-feed\\page.tsx",
+      "line": 106,
+      "content": "case 'note_added':",
+      "todo": "note_added':"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\activity-feed\\page.tsx",
+      "line": 127,
+      "content": "case 'note_added':",
+      "todo": "note_added':"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\activity-feed\\page.tsx",
+      "line": 174,
+      "content": "<SelectItem value=\"note_added\">Note Added</SelectItem>",
+      "todo": "note_added\">Note Added</SelectItem>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 26,
+      "content": "messageType: 'reply' | 'note' | 'call' | 'sms' | 'chat' | 'facebook'",
+      "todo": "note' | 'call' | 'sms' | 'chat' | 'facebook'"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 57,
+      "content": "const [isInternalNote, setIsInternalNote] = useState(false)",
+      "todo": "Note, setIsInternalNote] = useState(false)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 72,
+      "content": "// TODO: Get token from session",
+      "todo": "TODO: Get token from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 247,
+      "content": "is_internal: isInternalNote,",
+      "todo": "Note,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 267,
+      "content": "messageType: isInternalNote ? 'note' : 'reply',",
+      "todo": "Note ? 'note' : 'reply',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 269,
+      "content": "isInternal: isInternalNote,",
+      "todo": "Note,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 276,
+      "content": "setIsInternalNote(false)",
+      "todo": "Note(false)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 416,
+      "content": "if (template.template_subject && !isInternalNote) {",
+      "todo": "Note) {"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 611,
+      "content": "checked={isInternalNote}",
+      "todo": "Note}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 612,
+      "content": "onChange={(e) => setIsInternalNote(e.target.checked)}",
+      "todo": "Note(e.target.checked)}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 643,
+      "content": "placeholder={isInternalNote ? 'Add an internal note...' : 'Type your reply... (Press r to focus, Ctrl+T for templates)'}",
+      "todo": "Note ? 'Add an internal note...' : 'Type your reply... (Press r to focus, Ctrl+T for templates)'}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\inbox\\[id]\\page.tsx",
+      "line": 680,
+      "content": "agent_name: 'Support Agent', // TODO: Get from user context",
+      "todo": "TODO: Get from user context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\customer-support\\team-performance\\page.tsx",
+      "line": 43,
+      "content": "internalNotesAdded: number",
+      "todo": "NotesAdded: number"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 10,
+      "content": "status: 'todo' | 'in_progress' | 'completed' | 'cancelled'",
+      "todo": "todo' | 'in_progress' | 'completed' | 'cancelled'"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 41,
+      "content": "status: 'todo',",
+      "todo": "todo',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 76,
+      "content": "const todoTasks = MOCK_TASKS.filter((t) => t.status === 'todo').length",
+      "todo": "todoTasks = MOCK_TASKS.filter((t) => t.status === 'todo').length"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 106,
+      "content": "<p className=\"mt-1 text-2xl font-semibold text-tv-text-primary\">{todoTasks}</p>",
+      "todo": "todoTasks}</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 126,
+      "content": "{['all', 'todo', 'in_progress', 'completed', 'cancelled'].map((status) => (",
+      "todo": "todo', 'in_progress', 'completed', 'cancelled'].map((status) => ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\interactions\\tasks\\page.tsx",
+      "line": 221,
+      "content": "{task.status === 'in_progress' ? 'In Progress' : task.status === 'todo' ? 'To Do' : task.status.charAt(0).toUpperCase() + task.status.slice(1)}",
+      "todo": "todo' ? 'To Do' : task.status.charAt(0).toUpperCase() + task.status.slice(1)}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\page.tsx",
+      "line": 121,
+      "content": "change: '+8%', // TODO: Calculate from previous month",
+      "todo": "TODO: Calculate from previous month"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\closing\\[lead_id]\\page.tsx",
+      "line": 15,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\closing\\[lead_id]\\page.tsx",
+      "line": 123,
+      "content": "{activity.notes && (",
+      "todo": "notes && ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\closing\\[lead_id]\\page.tsx",
+      "line": 124,
+      "content": "<p className=\"text-xs text-tv-text-secondary mt-1\">{activity.notes}</p>",
+      "todo": "notes}</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 27,
+      "content": "customer_notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 49,
+      "content": "customer_notes: '',",
+      "todo": "notes: '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 73,
+      "content": "customer_notes: data.founding_member.customer_notes || '',",
+      "todo": "notes: data.founding_member.customer_notes || '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 98,
+      "content": "customer_notes: formData.customer_notes,",
+      "todo": "notes: formData.customer_notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 347,
+      "content": "{/* Customer Notes */}",
+      "todo": "Notes */}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 349,
+      "content": "<h2 className=\"text-lg font-semibold text-tv-text-primary mb-4\">Customer Notes</h2>",
+      "todo": "Notes</h2>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 354,
+      "content": "value={formData.customer_notes}",
+      "todo": "notes}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 355,
+      "content": "onChange={(e) => setFormData({ ...formData, customer_notes: e.target.value })}",
+      "todo": "notes: e.target.value })}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\founding-members\\[id]\\page.tsx",
+      "line": 356,
+      "content": "placeholder=\"Add notes about this customer (special requirements, preferences, important dates, etc.)\"",
+      "todo": "notes about this customer (special requirements, preferences, important dates, etc.)\""
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\onboarding\\page.tsx",
+      "line": 7,
+      "content": "// Note: This endpoint may need to be created",
+      "todo": "Note: This endpoint may need to be created"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\page.tsx",
+      "line": 19,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\page.tsx",
+      "line": 34,
+      "content": "notes: 'Interested in Intake module, 15 attorneys',",
+      "todo": "notes: 'Interested in Intake module, 15 attorneys',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\page.tsx",
+      "line": 47,
+      "content": "notes: 'Cold outreach, scheduled demo',",
+      "todo": "notes: 'Cold outreach, scheduled demo',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\page.tsx",
+      "line": 154,
+      "content": "{lead.notes && (",
+      "todo": "notes && ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\page.tsx",
+      "line": 156,
+      "content": "<span className=\"font-medium\">Notes:</span> {lead.notes}",
+      "todo": "Notes:</span> {lead.notes}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\sales\\provisioning\\page.tsx",
+      "line": 7,
+      "content": "// Note: This endpoint may need to be created",
+      "todo": "Note: This endpoint may need to be created"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\billing-plan\\page.tsx",
+      "line": 275,
+      "content": "{/* TODO: Fetch actual user count */}",
+      "todo": "TODO: Fetch actual user count */}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\compliance\\page.tsx",
+      "line": 25,
+      "content": "// TODO: Replace with actual API call",
+      "todo": "TODO: Replace with actual API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\integrations\\page.tsx",
+      "line": 38,
+      "content": "// TODO: Replace with actual API call",
+      "todo": "TODO: Replace with actual API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\integrations\\page.tsx",
+      "line": 76,
+      "content": "// TODO: Implement OAuth flow or API key connection",
+      "todo": "TODO: Implement OAuth flow or API key connection"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\integrations\\page.tsx",
+      "line": 87,
+      "content": "// TODO: Implement disconnect API call",
+      "todo": "TODO: Implement disconnect API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\page.tsx",
+      "line": 105,
+      "content": "twilioSid: 'ACxxxxxxxxxxxxxxxxxxxxxxxxxxxx',",
+      "todo": "xxxxxxxxxxxxxxxxxxxxxxxxxxxx',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\page.tsx",
+      "line": 289,
+      "content": "syncPrivateNotes: boolean",
+      "todo": "Notes: boolean"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\page.tsx",
+      "line": 422,
+      "content": "syncPrivateNotes: false,",
+      "todo": "Notes: false,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\page.tsx",
+      "line": 464,
+      "content": "// TODO: Get tenant_id from context/auth (for now, use a placeholder)",
+      "todo": "TODO: Get tenant_id from context/auth (for now, use a placeholder)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\page.tsx",
+      "line": 1175,
+      "content": "{ key: 'syncPrivateNotes', label: 'Private Notes', checked: MOCK_SYNC_SETTINGS.syncPrivateNotes },",
+      "todo": "Notes', label: 'Private Notes', checked: MOCK_SYNC_SETTINGS.syncPrivateNotes },"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\profile\\page.tsx",
+      "line": 36,
+      "content": "// TODO: Replace with actual API call",
+      "todo": "TODO: Replace with actual API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\profile\\page.tsx",
+      "line": 63,
+      "content": "// TODO: Implement API call to update profile",
+      "todo": "TODO: Implement API call to update profile"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\security\\page.tsx",
+      "line": 25,
+      "content": "// TODO: Replace with actual API call",
+      "todo": "TODO: Replace with actual API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\security\\page.tsx",
+      "line": 78,
+      "content": "// TODO: Implement API call to update setting",
+      "todo": "TODO: Implement API call to update setting"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\security\\page.tsx",
+      "line": 93,
+      "content": "// TODO: Implement API call to save all settings",
+      "todo": "TODO: Implement API call to save all settings"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\settings\\voice-ai\\page.tsx",
+      "line": 254,
+      "content": "<span className=\"font-medium\">Compliance Note:</span> TrueVow's architecture uses deterministic Finite State Machines (FSM) for all legal intake decisions. LLMs are not used in the decision path to ensure Bar compliance and provable privacy.",
+      "todo": "Note:</span> TrueVow's architecture uses deterministic Finite State Machines (FSM) for all legal intake decisions. LLMs are not used in the decision path to ensure Bar compliance and provable privacy."
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\team-chat\\page.tsx",
+      "line": 141,
+      "content": "{/* Create Channel Modal - TODO: Implement */}",
+      "todo": "TODO: Implement */}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\team-chat\\[channel_id]\\page.tsx",
+      "line": 298,
+      "content": "currentUserId=\"00000000-0000-0000-0000-000000000000\" // TODO: Get from session",
+      "todo": "TODO: Get from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\page.tsx",
+      "line": 261,
+      "content": "// TODO: Open create tenant modal",
+      "todo": "TODO: Open create tenant modal"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\[id]\\page.tsx",
+      "line": 613,
+      "content": "<span className=\"font-medium\">Note:</span> Module overrides allow you to enable modules for specific tenants even if they're not included in their current plan. This is useful for custom deals or beta testing.",
+      "todo": "Note:</span> Module overrides allow you to enable modules for specific tenants even if they're not included in their current plan. This is useful for custom deals or beta testing."
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\[id]\\page.tsx",
+      "line": 910,
+      "content": "<span className=\"font-medium\">Note:</span> Custom limits override plan defaults. Set to unlimited by removing the override.",
+      "todo": "Note:</span> Custom limits override plan defaults. Set to unlimited by removing the override."
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\timesheet\\page.tsx",
+      "line": 22,
+      "content": "notes: string | null",
+      "todo": "notes: string | null"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\timesheet\\page.tsx",
+      "line": 57,
+      "content": "tenant_id: 'current-tenant-id', // TODO: Get from auth context",
+      "todo": "TODO: Get from auth context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\timesheet\\page.tsx",
+      "line": 258,
+      "content": "{entry.notes && (",
+      "todo": "notes && ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\timesheet\\page.tsx",
+      "line": 259,
+      "content": "<div className=\"mt-1 text-xs text-tv-text-secondary\">{entry.notes}</div>",
+      "todo": "notes}</div>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\crm\\page.tsx",
+      "line": 77,
+      "content": "const tenant_id = 'current-tenant-id' // TODO: Get from auth context",
+      "todo": "TODO: Get from auth context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\crm\\page.tsx",
+      "line": 100,
+      "content": "const tenant_id = 'current-tenant-id' // TODO: Get from auth context",
+      "todo": "TODO: Get from auth context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\crm\\page.tsx",
+      "line": 118,
+      "content": "const tenant_id = 'current-tenant-id' // TODO: Get from auth context",
+      "todo": "TODO: Get from auth context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\crm\\page.tsx",
+      "line": 154,
+      "content": "const tenant_id = 'current-tenant-id' // TODO: Get from auth context",
+      "todo": "TODO: Get from auth context"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\email\\page.tsx",
+      "line": 21,
+      "content": "// TODO: Get tenant_id from context/auth",
+      "todo": "TODO: Get tenant_id from context/auth"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\helpscout\\page.tsx",
+      "line": 17,
+      "content": "// TODO: Get tenant_id from context/auth",
+      "todo": "TODO: Get tenant_id from context/auth"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tools\\helpscout\\page.tsx",
+      "line": 257,
+      "content": "Go to HelpScout → Settings → Apps → Create App. Note the App ID.",
+      "todo": "Note the App ID."
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts",
+      "line": 77,
+      "content": "// Generate invoice number (format: INV-YYYYMMDD-XXXX)",
+      "todo": "XXXX)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\provision\\route.ts",
+      "line": 99,
+      "content": "// TODO: In production, trigger actual database provisioning:",
+      "todo": "TODO: In production, trigger actual database provisioning:"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts",
+      "line": 38,
+      "content": "// Note: In production, you'd use the tenant's actual database connection",
+      "todo": "Note: In production, you'd use the tenant's actual database connection"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\users\\route.ts",
+      "line": 22,
+      "content": "// TODO: Check if user has permission to view admin users",
+      "todo": "TODO: Check if user has permission to view admin users"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\users\\route.ts",
+      "line": 66,
+      "content": "// TODO: Check if user has permission to create admin users",
+      "todo": "TODO: Check if user has permission to create admin users"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\analytics\\drafts\\route.ts",
+      "line": 68,
+      "content": "// TODO: Add template tracking when available",
+      "todo": "TODO: Add template tracking when available"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\route.ts",
+      "line": 91,
+      "content": "notes: apt.notes || '',",
+      "todo": "notes: apt.notes || '',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\route.ts",
+      "line": 136,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\route.ts",
+      "line": 161,
+      "content": "notes: notes || null,",
+      "todo": "notes: notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\route.ts",
+      "line": 178,
+      "content": "// NOTE: Sync to external calendar if connection exists",
+      "todo": "NOTE: Sync to external calendar if connection exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\[id]\\route.ts",
+      "line": 91,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\[id]\\route.ts",
+      "line": 116,
+      "content": "if (notes !== undefined) updateData.notes = notes",
+      "todo": "notes !== undefined) updateData.notes = notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\[id]\\route.ts",
+      "line": 132,
+      "content": "// TODO: Sync to external calendar if connection exists",
+      "todo": "TODO: Sync to external calendar if connection exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\appointments\\[id]\\route.ts",
+      "line": 171,
+      "content": "// TODO: Delete from external calendar if synced",
+      "todo": "TODO: Delete from external calendar if synced"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\providers\\route.ts",
+      "line": 81,
+      "content": "// TODO: Encrypt secrets before storing",
+      "todo": "TODO: Encrypt secrets before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\providers\\route.ts",
+      "line": 88,
+      "content": "client_secret_encrypted: client_secret || null, // TODO: Encrypt",
+      "todo": "TODO: Encrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\credits\\route.ts",
+      "line": 26,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\credits\\route.ts",
+      "line": 56,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\certificates\\route.ts",
+      "line": 23,
+      "content": "// NOTE: Implement API key authentication",
+      "todo": "NOTE: Implement API key authentication"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+      "line": 100,
+      "content": "client_notes: body.client_details?.notes || null,",
+      "todo": "notes: body.client_details?.notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+      "line": 130,
+      "content": "family_notes: body.family_spouse?.family_notes || null,",
+      "todo": "notes: body.family_spouse?.family_notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+      "line": 136,
+      "content": "financial_notes: body.financial_info?.financial_notes || null,",
+      "todo": "notes: body.financial_info?.financial_notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+      "line": 149,
+      "content": "communication_notes: body.communication?.communication_notes || null,",
+      "todo": "notes: body.communication?.communication_notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-portal\\tickets\\[id]\\route.ts",
+      "line": 66,
+      "content": ".eq('is_internal', false)  // Customers can't see internal notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-portal\\tickets\\[id]\\route.ts",
+      "line": 143,
+      "content": "sender_name: session.customer_email,  // TODO: Get from customer profile",
+      "todo": "TODO: Get from customer profile"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\connect\\route.ts",
+      "line": 29,
+      "content": "// TODO: Encrypt API key before storing",
+      "todo": "TODO: Encrypt API key before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\callback\\route.ts",
+      "line": 94,
+      "content": "// TODO: Encrypt tokens before storing",
+      "todo": "TODO: Encrypt tokens before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+      "line": 118,
+      "content": "api_key_encrypted: api_key, // TODO: Encrypt before storing",
+      "todo": "TODO: Encrypt before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+      "line": 119,
+      "content": "api_secret_encrypted: api_secret, // TODO: Encrypt before storing",
+      "todo": "TODO: Encrypt before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+      "line": 140,
+      "content": "api_key_encrypted: api_key, // TODO: Encrypt before storing",
+      "todo": "TODO: Encrypt before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+      "line": 141,
+      "content": "api_secret_encrypted: api_secret, // TODO: Encrypt before storing",
+      "todo": "TODO: Encrypt before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "line": 137,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "line": 158,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "line": 179,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "line": 201,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "line": 223,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 54,
+      "content": "notes: `Practice Area: ${practice_area || 'N/A'}\\nLead Score: ${lead_score || 'N/A'}\\nLead Grade: ${lead_grade || 'N/A'}`,",
+      "todo": "notes: `Practice Area: ${practice_area || 'N/A'}\\nLead Score: ${lead_score || 'N/A'}\\nLead Grade: ${lead_grade || 'N/A'}`,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 168,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 199,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 228,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 250,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "line": 272,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\domains\\[id]\\ip-addresses\\route.ts",
+      "line": 76,
+      "content": "// TODO: Verify IP addresses with SendGrid",
+      "todo": "TODO: Verify IP addresses with SendGrid"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\domains\\[id]\\verify\\route.ts",
+      "line": 34,
+      "content": "// TODO: Verify domain with SendGrid API",
+      "todo": "TODO: Verify domain with SendGrid API"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\domains\\[id]\\verify\\route.ts",
+      "line": 39,
+      "content": "const isVerified = true // TODO: Actual SendGrid API call",
+      "todo": "TODO: Actual SendGrid API call"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts",
+      "line": 107,
+      "content": "config.api_key_encrypted = apiKey // TODO: Encrypt this before storing",
+      "todo": "TODO: Encrypt this before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts",
+      "line": 112,
+      "content": "config.smtp_password_encrypted = smtpPassword // TODO: Encrypt this before storing",
+      "todo": "TODO: Encrypt this before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts",
+      "line": 170,
+      "content": "// TODO: Actually test the connection",
+      "todo": "TODO: Actually test the connection"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\test\\route.ts",
+      "line": 42,
+      "content": "// TODO: Actually test the connection",
+      "todo": "TODO: Actually test the connection"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\helpscout\\route.ts",
+      "line": 93,
+      "content": "api_key_encrypted: api_key, // TODO: Encrypt this before storing",
+      "todo": "TODO: Encrypt this before storing"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\helpscout\\route.ts",
+      "line": 147,
+      "content": "// TODO: Implement actual HelpScout API sync",
+      "todo": "TODO: Implement actual HelpScout API sync"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\helpscout\\sync\\route.ts",
+      "line": 39,
+      "content": "// TODO: Implement actual HelpScout API sync",
+      "todo": "TODO: Implement actual HelpScout API sync"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+      "line": 124,
+      "content": "notes: z.string().optional(),",
+      "todo": "notes: z.string().optional(),"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+      "line": 146,
+      "content": "notes: body.notes || null,",
+      "todo": "notes: body.notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+      "line": 176,
+      "content": "notes: z.string().optional(),",
+      "todo": "notes: z.string().optional(),"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[id]\\route.ts",
+      "line": 53,
+      "content": "if (body.notes !== undefined) {",
+      "todo": "notes !== undefined) {"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[id]\\route.ts",
+      "line": 54,
+      "content": "updateData.notes = body.notes",
+      "todo": "notes = body.notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\route.ts",
+      "line": 81,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\route.ts",
+      "line": 107,
+      "content": "if (notes !== undefined) updateData.notes = notes",
+      "todo": "notes !== undefined) updateData.notes = notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\marketing\\lead-processing\\route.ts",
+      "line": 62,
+      "content": "// TODO: Execute automated workflow steps",
+      "todo": "TODO: Execute automated workflow steps"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\email\\route.ts",
+      "line": 31,
+      "content": "// TODO: Load from database or file system",
+      "todo": "TODO: Load from database or file system"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\closing\\activities\\route.ts",
+      "line": 25,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\closing\\activities\\route.ts",
+      "line": 42,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\founding-members\\[id]\\route.ts",
+      "line": 35,
+      "content": "customer_notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\founding-members\\[id]\\route.ts",
+      "line": 53,
+      "content": "if (customer_notes !== undefined) updateData.customer_notes = customer_notes",
+      "todo": "notes !== undefined) updateData.customer_notes = customer_notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\llm\\conversations\\start\\route.ts",
+      "line": 70,
+      "content": "// TODO: Send initial message via LLM API",
+      "todo": "TODO: Send initial message via LLM API"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\onboarding\\tasks\\[task_id]\\route.ts",
+      "line": 26,
+      "content": "completion_notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\onboarding\\tasks\\[task_id]\\route.ts",
+      "line": 37,
+      "content": "if (completion_notes !== undefined) updateData.completion_notes = completion_notes",
+      "todo": "notes !== undefined) updateData.completion_notes = completion_notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\provisioning\\start\\route.ts",
+      "line": 85,
+      "content": "// TODO: Trigger actual provisioning process (async)",
+      "todo": "TODO: Trigger actual provisioning process (async)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\security\\audit\\report\\route.ts",
+      "line": 21,
+      "content": "// TODO: Add proper role check",
+      "todo": "TODO: Add proper role check"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\security\\compliance\\check\\route.ts",
+      "line": 19,
+      "content": "// TODO: Add proper role check",
+      "todo": "TODO: Add proper role check"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\security\\remediation\\actions\\route.ts",
+      "line": 22,
+      "content": "// TODO: Add proper role check",
+      "todo": "TODO: Add proper role check"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\security\\threats\\[event_id]\\route.ts",
+      "line": 22,
+      "content": "// TODO: Add proper role check",
+      "todo": "TODO: Add proper role check"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\agent-performance\\route.ts",
+      "line": 101,
+      "content": "internalNotesAdded: metric.internal_notes_added,",
+      "todo": "NotesAdded: metric.internal_notes_added,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\ai\\analyze\\route.ts",
+      "line": 217,
+      "content": "// Use primary, but note if secondary agrees",
+      "todo": "note if secondary agrees"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\automation-rules\\route.ts",
+      "line": 104,
+      "content": "// TODO: Store in database table `support_automation_rules`",
+      "todo": "TODO: Store in database table `support_automation_rules`"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\automation-rules\\[id]\\route.ts",
+      "line": 33,
+      "content": "// TODO: Update in database",
+      "todo": "TODO: Update in database"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\automation-rules\\[id]\\route.ts",
+      "line": 69,
+      "content": "// TODO: Delete from database",
+      "todo": "TODO: Delete from database"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\calls\\webhook\\route.ts",
+      "line": 106,
+      "content": "// TODO: Send notification to assigned team member",
+      "todo": "TODO: Send notification to assigned team member"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\notifications\\route.ts",
+      "line": 96,
+      "content": "// NOTE: Send email notification if user has email notifications enabled",
+      "todo": "NOTE: Send email notification if user has email notifications enabled"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\notifications\\route.ts",
+      "line": 97,
+      "content": "// NOTE: Send real-time notification (WebSocket)",
+      "todo": "NOTE: Send real-time notification (WebSocket)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\portal\\tickets\\route.ts",
+      "line": 27,
+      "content": "// Get tickets for this email (customer-facing, no internal notes)",
+      "todo": "notes)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\portal\\tickets\\[id]\\messages\\route.ts",
+      "line": 43,
+      "content": "// Get messages (only customer-visible, no internal notes)",
+      "todo": "notes)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\reminders\\route.ts",
+      "line": 97,
+      "content": "// Send reminders (TODO: Integrate with email service)",
+      "todo": "TODO: Integrate with email service)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\reminders\\route.ts",
+      "line": 116,
+      "content": "// TODO: Send email via email service",
+      "todo": "TODO: Send email via email service"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\reminders\\route.ts",
+      "line": 131,
+      "content": "email_delivered: true, // TODO: Update based on actual email send result",
+      "todo": "TODO: Update based on actual email send result"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\[recording_id]\\export\\route.ts",
+      "line": 55,
+      "content": "// TODO: Generate export file (upload to S3/storage, create download link)",
+      "todo": "TODO: Generate export file (upload to S3/storage, create download link)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\[recording_id]\\export\\route.ts",
+      "line": 82,
+      "content": "export_file_url: null, // TODO: Generate actual download URL",
+      "todo": "TODO: Generate actual download URL"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\recordings\\[recording_id]\\export\\route.ts",
+      "line": 115,
+      "content": "download_url: exportRecord?.export_file_url, // TODO: Generate actual URL",
+      "todo": "TODO: Generate actual URL"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\assign\\route.ts",
+      "line": 70,
+      "content": "// TODO: Send notification to assigned user",
+      "todo": "TODO: Send notification to assigned user"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\messages\\route.ts",
+      "line": 89,
+      "content": "message_type: message_type || (is_internal ? 'note' : 'reply'),",
+      "todo": "note' : 'reply'),"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\reply\\chat\\route.ts",
+      "line": 127,
+      "content": "// TODO: Implement proper chat session tracking",
+      "todo": "TODO: Implement proper chat session tracking"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\reply\\route.ts",
+      "line": 59,
+      "content": "message_type: is_internal ? 'note' : 'reply',",
+      "todo": "note' : 'reply',"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\chat\\route.ts",
+      "line": 36,
+      "content": ".eq('session_id', session_id) // TODO: Add session_id column if needed",
+      "todo": "TODO: Add session_id column if needed"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\chat\\route.ts",
+      "line": 62,
+      "content": "session_id: session_id, // TODO: Add session_id column if needed",
+      "todo": "TODO: Add session_id column if needed"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\chat\\route.ts",
+      "line": 103,
+      "content": "// TODO: Send notification to assigned team member",
+      "todo": "TODO: Send notification to assigned team member"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\facebook\\route.ts",
+      "line": 36,
+      "content": ".eq('facebook_sender_id', sender_id) // TODO: Add facebook_sender_id column if needed",
+      "todo": "TODO: Add facebook_sender_id column if needed"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\facebook\\route.ts",
+      "line": 61,
+      "content": "facebook_sender_id: sender_id, // TODO: Add column if needed",
+      "todo": "TODO: Add column if needed"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\facebook\\route.ts",
+      "line": 102,
+      "content": "// TODO: Send notification to assigned team member",
+      "todo": "TODO: Send notification to assigned team member"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\form\\route.ts",
+      "line": 74,
+      "content": "// TODO: Send notification to assigned team member",
+      "todo": "TODO: Send notification to assigned team member"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\form\\route.ts",
+      "line": 75,
+      "content": "// TODO: If demo_request, trigger onboarding workflow",
+      "todo": "TODO: If demo_request, trigger onboarding workflow"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\webhooks\\sms\\route.ts",
+      "line": 109,
+      "content": "// TODO: Send notification to assigned team member",
+      "todo": "TODO: Send notification to assigned team member"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts",
+      "line": 50,
+      "content": "// NOTE: Add tags column to core_contacts if not exists",
+      "todo": "NOTE: Add tags column to core_contacts if not exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts",
+      "line": 58,
+      "content": "// NOTE: Add tags column to leads table if not exists",
+      "todo": "NOTE: Add tags column to leads table if not exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts",
+      "line": 61,
+      "content": "// NOTE: Add tags column to core_tenants if not exists",
+      "todo": "NOTE: Add tags column to core_tenants if not exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\team-chat\\channels\\route.ts",
+      "line": 71,
+      "content": "// NOTE: Get current user from session",
+      "todo": "NOTE: Get current user from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\route.ts",
+      "line": 89,
+      "content": "// TODO: Get current user from session",
+      "todo": "TODO: Get current user from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\[message_id]\\pin\\route.ts",
+      "line": 22,
+      "content": "// TODO: Get current user from session",
+      "todo": "TODO: Get current user from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\[message_id]\\reactions\\route.ts",
+      "line": 29,
+      "content": "// TODO: Get current user from session",
+      "todo": "TODO: Get current user from session"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\fsm-script\\route.ts",
+      "line": 18,
+      "content": "// TODO: Implement API key authentication",
+      "todo": "TODO: Implement API key authentication"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\fsm-script\\route.ts",
+      "line": 34,
+      "content": "// TODO: Create tenant_fsm_config table if it doesn't exist",
+      "todo": "TODO: Create tenant_fsm_config table if it doesn't exist"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+      "line": 116,
+      "content": "callsThisMonth: 0, // TODO: Calculate from usage_metrics",
+      "todo": "TODO: Calculate from usage_metrics"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+      "line": 117,
+      "content": "bookingsThisMonth: 0, // TODO: Calculate from usage_metrics",
+      "todo": "TODO: Calculate from usage_metrics"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\usage\\route.ts",
+      "line": 32,
+      "content": "// Note: usage_metrics uses metric_type and metric_value structure",
+      "todo": "Note: usage_metrics uses metric_type and metric_value structure"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\time-tracking\\calendar\\route.ts",
+      "line": 73,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\time-tracking\\calendar\\route.ts",
+      "line": 92,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\time-tracking\\self-reported\\route.ts",
+      "line": 75,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\time-tracking\\self-reported\\route.ts",
+      "line": 94,
+      "content": "notes",
+      "todo": "notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\entries\\route.ts",
+      "line": 94,
+      "content": "notes,",
+      "todo": "notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\entries\\route.ts",
+      "line": 118,
+      "content": "notes: notes || null,",
+      "todo": "notes: notes || null,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts",
+      "line": 27,
+      "content": "// NOTE: Implement API key authentication",
+      "todo": "NOTE: Implement API key authentication"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+      "line": 26,
+      "content": "// NOTE: Implement API key authentication",
+      "todo": "NOTE: Implement API key authentication"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+      "line": 122,
+      "content": "// NOTE: Trigger billing calculation if applicable",
+      "todo": "NOTE: Trigger billing calculation if applicable"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+      "line": 145,
+      "content": "// NOTE: Implement authentication",
+      "todo": "NOTE: Implement authentication"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\websocket\\route.ts",
+      "line": 14,
+      "content": "// Note: Next.js API routes don't support WebSocket directly",
+      "todo": "Note: Next.js API routes don't support WebSocket directly"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\api\\logger.ts",
+      "line": 52,
+      "content": "// TODO: Integrate with monitoring service",
+      "todo": "TODO: Integrate with monitoring service"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\email\\sender.ts",
+      "line": 161,
+      "content": "// Don't send internal notes to customers",
+      "todo": "notes to customers"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\crm\\service.ts",
+      "line": 18,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\crm\\service.ts",
+      "line": 92,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\crm\\service.ts",
+      "line": 123,
+      "content": "api_key: integration.api_key_encrypted, // TODO: Decrypt",
+      "todo": "TODO: Decrypt"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\google\\fileSearch.ts",
+      "line": 65,
+      "content": "* Note: This is a simplified implementation. Actual API may require multi-part upload",
+      "todo": "Note: This is a simplified implementation. Actual API may require multi-part upload"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\google\\fileSearch.ts",
+      "line": 111,
+      "content": "// Note: Actual implementation may differ based on API structure",
+      "todo": "Note: Actual implementation may differ based on API structure"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\twilio\\client.ts",
+      "line": 37,
+      "content": "// TODO: Store Twilio credentials in integration_credentials table per tenant",
+      "todo": "TODO: Store Twilio credentials in integration_credentials table per tenant"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+      "line": 178,
+      "content": "// TODO: Integrate with email service (SendGrid, Mailgun, etc.)",
+      "todo": "TODO: Integrate with email service (SendGrid, Mailgun, etc.)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+      "line": 187,
+      "content": "// TODO: Integrate with SMS service (Twilio, etc.)",
+      "todo": "TODO: Integrate with SMS service (Twilio, etc.)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+      "line": 195,
+      "content": "// TODO: Integrate with chat service",
+      "todo": "TODO: Integrate with chat service"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+      "line": 203,
+      "content": "// TODO: Integrate with phone service",
+      "todo": "TODO: Integrate with phone service"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\emailAutomation.ts",
+      "line": 114,
+      "content": "// TODO: Integrate with email service (SendGrid, Mailgun, AWS SES, etc.)",
+      "todo": "TODO: Integrate with email service (SendGrid, Mailgun, AWS SES, etc.)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\emailAutomation.ts",
+      "line": 189,
+      "content": "// TODO: Create detailed email log record if table exists",
+      "todo": "TODO: Create detailed email log record if table exists"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\multiChannelOrchestrator.ts",
+      "line": 311,
+      "content": "// TODO: Implement condition checking logic",
+      "todo": "TODO: Implement condition checking logic"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\multiChannelOrchestrator.ts",
+      "line": 320,
+      "content": "// TODO: Implement action execution logic",
+      "todo": "TODO: Implement action execution logic"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\smsAutomation.ts",
+      "line": 109,
+      "content": "// TODO: Integrate with SMS service (Twilio, AWS SNS, etc.)",
+      "todo": "TODO: Integrate with SMS service (Twilio, AWS SNS, etc.)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\channels\\whatsappAutomation.ts",
+      "line": 103,
+      "content": "// TODO: Integrate with WhatsApp Business API (Twilio, Meta, etc.)",
+      "todo": "TODO: Integrate with WhatsApp Business API (Twilio, Meta, etc.)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "line": 185,
+      "content": "// TODO: Create email campaign record and send",
+      "todo": "TODO: Create email campaign record and send"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "line": 193,
+      "content": "// TODO: Create SMS campaign and send",
+      "todo": "TODO: Create SMS campaign and send"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "line": 201,
+      "content": "// TODO: Create WhatsApp campaign and send",
+      "todo": "TODO: Create WhatsApp campaign and send"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "line": 209,
+      "content": "// TODO: Integrate with LinkedIn API",
+      "todo": "TODO: Integrate with LinkedIn API"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "line": 217,
+      "content": "// TODO: Integrate with phone system",
+      "todo": "TODO: Integrate with phone system"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\notifications\\delivery\\teamChatDelivery.ts",
+      "line": 82,
+      "content": "createIfNotExists: boolean = true",
+      "todo": "NotExists: boolean = true"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\notifications\\delivery\\teamChatDelivery.ts",
+      "line": 100,
+      "content": "if (!createIfNotExists) {",
+      "todo": "NotExists) {"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\sessionManagement\\smartSession.ts",
+      "line": 236,
+      "content": "// TODO: Implement email delivery",
+      "todo": "TODO: Implement email delivery"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\sessionManagement\\smartSession.ts",
+      "line": 239,
+      "content": "// TODO: Implement SMS delivery",
+      "todo": "TODO: Implement SMS delivery"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\calendarTracking.ts",
+      "line": 30,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\calendarTracking.ts",
+      "line": 52,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\calendarTracking.ts",
+      "line": 71,
+      "content": "notes: entry.notes",
+      "todo": "notes: entry.notes"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\calendarTracking.ts",
+      "line": 166,
+      "content": "notes: data.notes,",
+      "todo": "notes: data.notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\outcomeNotifications.ts",
+      "line": 174,
+      "content": "// TODO: Actually send via email, SMS, team chat based on rule settings",
+      "todo": "TODO: Actually send via email, SMS, team chat based on rule settings"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\selfReported.ts",
+      "line": 28,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\selfReported.ts",
+      "line": 50,
+      "content": "notes?: string",
+      "todo": "notes?: string"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\selfReported.ts",
+      "line": 69,
+      "content": "notes: entry.notes,",
+      "todo": "notes: entry.notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\selfReported.ts",
+      "line": 209,
+      "content": "notes: data.notes,",
+      "todo": "notes: data.notes,"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\monitoringAgent.ts",
+      "line": 139,
+      "content": "// Note: Progress check would need to be done in application logic",
+      "todo": "Note: Progress check would need to be done in application logic"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\monitoringAgent.ts",
+      "line": 154,
+      "content": "// Note: Actual time comparison would need to be done in application logic",
+      "todo": "Note: Actual time comparison would need to be done in application logic"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\integrations\\CRMIntegrationEditor.tsx",
+      "line": 183,
+      "content": "<p className=\"font-medium mb-1\">Note:</p>",
+      "todo": "Note:</p>"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 10,
+      "content": "messageType: 'reply' | 'note' | 'call' | 'sms' | 'chat' | 'facebook' | 'form'",
+      "todo": "note' | 'call' | 'sms' | 'chat' | 'facebook' | 'form'"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 25,
+      "content": "const [isInternalNote, setIsInternalNote] = useState(false)",
+      "todo": "Note, setIsInternalNote] = useState(false)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 29,
+      "content": "onReply(replyText, isInternalNote)",
+      "todo": "Note)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 31,
+      "content": "setIsInternalNote(false)",
+      "todo": "Note(false)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 44,
+      "content": "// TODO: Fetch new messages for this conversation",
+      "todo": "TODO: Fetch new messages for this conversation"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 86,
+      "content": "{message.messageType !== 'reply' && message.messageType !== 'note' && (",
+      "todo": "note' && ("
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 134,
+      "content": "checked={isInternalNote}",
+      "todo": "Note}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 135,
+      "content": "onChange={(e) => setIsInternalNote(e.target.checked)}",
+      "todo": "Note(e.target.checked)}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 138,
+      "content": "Internal note (customer won't see this)",
+      "todo": "note (customer won't see this)"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\ConversationThread.tsx",
+      "line": 146,
+      "content": "placeholder={isInternalNote ? 'Add an internal note...' : 'Type your reply...'}",
+      "todo": "Note ? 'Add an internal note...' : 'Type your reply...'}"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\MentionAutocomplete.tsx",
+      "line": 43,
+      "content": "const cursorPos = value.length // TODO: Get actual cursor position",
+      "todo": "TODO: Get actual cursor position"
+    },
+    {
+      "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\support\\NotificationCenter.tsx",
+      "line": 92,
+      "content": "{/* Notification Dropdown (TODO: Implement dropdown) */}",
+      "todo": "TODO: Implement dropdown) */}"
+    }
+  ],
+  "total": 299
+}

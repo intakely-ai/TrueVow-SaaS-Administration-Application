@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/onboarding/progress/[tenant_id]
@@ -31,7 +32,7 @@ export async function GET(
       .single()
 
     if (progressError && progressError.code !== 'PGRST116') {
-      console.error('Error fetching onboarding progress:', progressError)
+      logger.error('Error fetching onboarding progress:', progressError)
       return NextResponse.json({ error: progressError.message }, { status: 500 })
     }
 
@@ -43,7 +44,7 @@ export async function GET(
       .order('step_number', { ascending: true })
 
     if (tasksError) {
-      console.error('Error fetching onboarding tasks:', tasksError)
+      logger.error('Error fetching onboarding tasks:', tasksError)
       return NextResponse.json({ error: tasksError.message }, { status: 500 })
     }
 
@@ -62,7 +63,7 @@ export async function GET(
       progress_percentage: progressPercentage
     })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/onboarding/progress/[tenant_id]:', error)
+    logger.error('Error in GET /api/v1/sales/onboarding/progress/[tenant_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

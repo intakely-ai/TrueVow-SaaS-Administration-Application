@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { formatCurrency } from '@/lib/utils/formatters'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/billing/generate-invoices
@@ -40,7 +41,7 @@ export async function POST(request: NextRequest) {
       .is('deleted_at', null)
 
     if (subError) {
-      console.error('Error fetching subscriptions:', subError)
+      logger.error('Error fetching subscriptions:', subError)
       return NextResponse.json({ error: subError.message }, { status: 500 })
     }
 
@@ -100,7 +101,7 @@ export async function POST(request: NextRequest) {
           .single()
 
         if (invoiceError) {
-          console.error(`Error creating invoice for subscription ${subscription.subscription_id}:`, invoiceError)
+          logger.error(`Error creating invoice for subscription ${subscription.subscription_id}:`, { invoiceError })
           errors.push(`Subscription ${subscription.subscription_id}: ${invoiceError.message}`)
           continue
         }
@@ -150,7 +151,7 @@ export async function POST(request: NextRequest) {
 
         invoicesGenerated.push(invoice.invoice_id)
       } catch (error: any) {
-        console.error(`Error processing subscription ${subscription.subscription_id}:`, error)
+        logger.error(`Error processing subscription ${subscription.subscription_id}:`, { error })
         errors.push(`Subscription ${subscription.subscription_id}: ${error.message}`)
       }
     }
@@ -162,7 +163,7 @@ export async function POST(request: NextRequest) {
       errors: errors.length > 0 ? errors : undefined,
     })
   } catch (error: any) {
-    console.error('Error in billing invoice generation job:', error)
+    logger.error('Error in billing invoice generation job:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

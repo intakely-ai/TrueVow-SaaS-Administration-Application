@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/billing/prepaid/apply
@@ -62,7 +65,7 @@ export async function POST(request: NextRequest) {
       .order('purchased_at', { ascending: true })
 
     if (creditsError) {
-      console.error('Error fetching credits:', creditsError)
+      logger.error('Error fetching credits:', creditsError)
       return NextResponse.json({ error: creditsError.message }, { status: 500 })
     }
 
@@ -126,7 +129,7 @@ export async function POST(request: NextRequest) {
       invoice_status: newStatus
     })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/billing/prepaid/apply:', error)
+    logger.error('Error in POST /api/v1/billing/prepaid/apply:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

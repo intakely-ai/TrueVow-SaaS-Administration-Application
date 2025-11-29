@@ -1,30 +1,36 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/integrations/crm
  * List CRM integrations for a tenant
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
     const tenantId = searchParams.get('tenant_id')
 
     if (!tenantId) {
-      return NextResponse.json({ error: 'Missing required parameter: tenant_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required parameter: tenant_id')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view integrations' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view integrations')
     }
 
     const { data: integrations, error } = await adminSupabase
@@ -43,39 +49,41 @@ export async function GET(request: NextRequest) {
       .is('deleted_at', null)
 
     if (error) {
-      console.error('Error fetching CRM integrations:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching CRM integrations:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ integrations: integrations || [] })
+    return createSuccessResponse({ integrations: integrations || []  })
   } catch (error: any) {
-    console.error('Error fetching CRM integrations:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching CRM integrations:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/integrations/crm
  * Create/configure CRM integration for a tenant
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to manage integrations' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to manage integrations')
     }
 
     const body = await request.json()
     const { tenant_id, provider_type, api_key, api_secret, configuration } = body
 
     if (!tenant_id || !provider_type) {
-      return NextResponse.json({ error: 'Missing required fields: tenant_id, provider_type' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, provider_type')
     }
 
     // Get integration catalog entry
@@ -145,8 +153,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ integration }, { status: existing ? 200 : 201 })
   } catch (error: any) {
-    console.error('Error managing CRM integration:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error managing CRM integration:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

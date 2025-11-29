@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { sendEmail } from '@/lib/email/sender'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/portal/tickets/[id]/reply
  * Add a reply to a ticket from customer portal (public endpoint)
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
@@ -50,7 +59,7 @@ export async function POST(
       .single()
 
     if (messageError) {
-      console.error('Error creating message:', messageError)
+      logger.error('Error creating message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -97,14 +106,14 @@ export async function POST(
           })
         }
       } catch (emailError) {
-        console.error('Error sending notification email:', emailError)
+        logger.error('Error sending notification email:', emailError)
         // Don't fail the request if email fails
       }
     }
 
     return NextResponse.json({ message: newMessage }, { status: 201 })
   } catch (error: any) {
-    console.error('Error creating portal reply:', error)
+    logger.error('Error creating portal reply:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

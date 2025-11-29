@@ -1,6 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { callTenantAppAPI } from '@/lib/utils/tenantClient'
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createPaginatedResponse, createSuccessResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { logger } from '@/lib/api/logger'
+import { z } from 'zod'
+
+// Query parameter schema
+const getLeadsQuerySchema = z.object({
+  tenant_id: z.string().optional(),
+  stage: z.string().optional(),
+  source: z.string().optional(),
+  owner: z.string().optional(),
+  search: z.string().optional(),
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+})
 
 /**
  * GET /api/v1/leads
@@ -8,16 +24,14 @@ import { callTenantAppAPI } from '@/lib/utils/tenantClient'
  * 
  * Fetches leads from Tenant App databases (per-tenant data)
  */
-export async function GET(request: NextRequest) {
-  try {
-    const searchParams = request.nextUrl.searchParams
-    const tenantId = searchParams.get('tenant_id') // Optional: filter by tenant
-    const stage = searchParams.get('stage')
-    const source = searchParams.get('source')
-    const owner = searchParams.get('owner')
-    const search = searchParams.get('search')
-    const limit = parseInt(searchParams.get('limit') || '100')
-    const offset = parseInt(searchParams.get('offset') || '0')
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+    const { tenant_id, stage, source, owner, search, limit, offset } = await validateQuery(
+      request,
+      getLeadsQuerySchema
+    )
+
+    logger.info('Fetching leads', { tenant_id, stage, source, limit, offset })
 
     // If tenant_id provided, fetch from that tenant's app
     if (tenantId) {
@@ -28,15 +42,16 @@ export async function GET(request: NextRequest) {
       )
 
       if (!result.success) {
-        return NextResponse.json({ error: result.error || 'Failed to fetch leads' }, { status: 500 })
+        logger.error('Failed to fetch leads from tenant app', { tenant_id, error: result.error })
+        throw ApiErrors.INTERNAL_ERROR(result.error || 'Failed to fetch leads')
       }
 
-      return NextResponse.json({
-        leads: result.data?.leads || [],
-        total: result.data?.total || 0,
-        limit: result.data?.limit || limit,
-        offset: result.data?.offset || offset
-      })
+      return createPaginatedResponse(
+        result.data?.leads || [],
+        result.data?.total || 0,
+        result.data?.limit || limit,
+        result.data?.offset || offset
+      )
     }
 
     // If no tenant_id, fetch from all tenants (aggregate)
@@ -48,8 +63,8 @@ export async function GET(request: NextRequest) {
       .is('deleted_at', null)
 
     if (tenantsError) {
-      console.error('Error fetching tenants:', tenantsError)
-      return NextResponse.json({ error: tenantsError.message }, { status: 500 })
+      logger.error('Error fetching tenants', tenantsError)
+      throw ApiErrors.DATABASE_ERROR('Failed to fetch tenants', tenantsError)
     }
 
     // Fetch leads from each tenant app
@@ -87,38 +102,45 @@ export async function GET(request: NextRequest) {
       return dateB - dateA
     })
 
-    return NextResponse.json({
-      leads: filteredLeads.slice(offset, offset + limit),
-      total: filteredLeads.length,
+    return createPaginatedResponse(
+      filteredLeads.slice(offset, offset + limit),
+      filteredLeads.length,
       limit,
       offset
-    })
-  } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/leads:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+    )
+  })
+)
+
+// Request body schema for POST
+const createLeadBodySchema = z.object({
+  firm: z.string().min(1),
+  contactName: z.string().min(1),
+  email: CommonSchemas.email.optional(),
+  phone: CommonSchemas.phone.optional(),
+  source: z.string().default('website'),
+  stage: z.string().default('new'),
+  value: z.string().optional(),
+  owner: z.string().optional(),
+  notes: z.string().optional(),
+})
 
 /**
  * POST /api/v1/leads
  * Create a new lead
  */
-export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json()
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+    const body = await validateBody(request, createLeadBodySchema)
 
-    // Validate required fields
-    if (!body.firm || !body.contactName) {
-      return NextResponse.json({ error: 'Firm name and contact name are required' }, { status: 400 })
-    }
+    logger.info('Creating lead', { firm: body.firm, contactName: body.contactName })
 
     const leadData = {
       firm_name: body.firm,
       contact_name: body.contactName,
       email: body.email || null,
       phone: body.phone || null,
-      source: body.source || 'website',
-      pipeline_stage: body.stage || 'new',
+      source: body.source,
+      pipeline_stage: body.stage,
       estimated_arr: body.value ? parseFloat(body.value.replace(/[^0-9.]/g, '')) : null,
       owner_id: body.owner || null,
       notes: body.notes || null,
@@ -131,25 +153,44 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating lead:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating lead', error)
+      throw ApiErrors.DATABASE_ERROR('Failed to create lead', error)
     }
 
-    return NextResponse.json({ lead: data }, { status: 201 })
-  } catch (error: any) {
-    console.error('Unexpected error in POST /api/v1/leads:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+    logger.info('Lead created successfully', { lead_id: data.lead_id })
+
+    return createSuccessResponse({ lead: data }, 201)
+  })
+)
+
+// Request body schema for PATCH
+const updateLeadBodySchema = z.object({
+  firm_name: z.string().optional(),
+  contact_name: z.string().optional(),
+  email: CommonSchemas.email.optional(),
+  phone: CommonSchemas.phone.optional(),
+  source: z.string().optional(),
+  pipeline_stage: z.string().optional(),
+  estimated_arr: z.number().optional(),
+  owner_id: z.string().optional(),
+  notes: z.string().optional(),
+})
+
+// Path parameters schema
+const leadParamsSchema = z.object({
+  id: z.string().uuid(),
+})
 
 /**
  * PATCH /api/v1/leads/[id]
  * Update a lead (especially stage)
  */
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
-  try {
-    const body = await request.json()
-    const leadId = params.id
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context: { params: { id: string } }) => {
+    const { id: leadId } = validateParams(context.params, leadParamsSchema)
+    const body = await validateBody(request, updateLeadBodySchema)
+
+    logger.info('Updating lead', { lead_id: leadId })
 
     const { data, error } = await adminSupabase
       .from('sales_leads')
@@ -162,14 +203,17 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
       .single()
 
     if (error) {
-      console.error('Error updating lead:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error updating lead', error)
+      throw ApiErrors.DATABASE_ERROR('Failed to update lead', error)
     }
 
-    return NextResponse.json({ lead: data })
-  } catch (error: any) {
-    console.error('Unexpected error in PATCH /api/v1/leads:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
-  }
-}
+    if (!data) {
+      throw ApiErrors.NOT_FOUND('Lead')
+    }
+
+    logger.info('Lead updated successfully', { lead_id: leadId })
+
+    return createSuccessResponse({ lead: data })
+  })
+)
 

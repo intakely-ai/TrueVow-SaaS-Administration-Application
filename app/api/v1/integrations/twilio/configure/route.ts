@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { configurePhoneNumberWebhook } from '@/lib/integrations/twilio/client'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/twilio/configure
@@ -15,7 +19,12 @@ import { configurePhoneNumberWebhook } from '@/lib/integrations/twilio/client'
  *   voice_method?: string (default: 'POST')
  * }
  */
-export async function POST(request: NextRequest) {
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) {
   try {
     const body = await request.json()
     const { tenant_id, phone_number, webhook_url, voice_method = 'POST' } = body
@@ -102,7 +111,7 @@ export async function POST(request: NextRequest) {
         voice_method
       )
     } catch (twilioError: any) {
-      console.error('Error configuring Twilio webhook:', twilioError)
+      logger.error('Error configuring Twilio webhook:', twilioError)
       return NextResponse.json(
         {
           error: 'Failed to configure webhook in Twilio',
@@ -124,7 +133,7 @@ export async function POST(request: NextRequest) {
       .eq('phone_number', phoneRecord.phone_number)
 
     if (updateError) {
-      console.error('Error updating webhook URL in database:', updateError)
+      logger.error('Error updating webhook URL in database:', updateError)
       // Don't fail the request - Twilio is configured, DB update is secondary
     }
 
@@ -137,7 +146,7 @@ export async function POST(request: NextRequest) {
       configured_at: new Date().toISOString(),
     })
   } catch (error: any) {
-    console.error('Error configuring webhook:', error)
+    logger.error('Error configuring webhook:', error)
     return NextResponse.json(
       { error: error.message || 'Internal server error' },
       { status: 500 }
@@ -154,7 +163,13 @@ export async function POST(request: NextRequest) {
  *   tenant_id: string (required)
  *   phone_number?: string (optional, uses primary if not provided)
  */
-export async function GET(request: NextRequest) {
+const querySchema = z.object({
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+});
+
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const tenant_id = searchParams.get('tenant_id')
@@ -197,7 +212,7 @@ export async function GET(request: NextRequest) {
           voice_method: twilioData.voiceMethod || null,
         }
       } catch (twilioError) {
-        console.error('Error fetching Twilio config:', twilioError)
+        logger.error('Error fetching Twilio config:', twilioError)
         // Continue without Twilio data
       }
     }
@@ -211,7 +226,7 @@ export async function GET(request: NextRequest) {
       twilio_config: twilioConfig,
     })
   } catch (error: any) {
-    console.error('Error fetching webhook configuration:', error)
+    logger.error('Error fetching webhook configuration:', error)
     return NextResponse.json(
       { error: error.message || 'Internal server error' },
       { status: 500 }

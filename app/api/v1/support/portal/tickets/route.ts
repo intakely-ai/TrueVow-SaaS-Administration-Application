@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/support/portal/tickets
  * Get tickets for a customer (public endpoint, email-based authentication)
  */
-export async function GET(request: NextRequest) {
+const querySchema = z.object({
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+});
+
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const email = searchParams.get('email')
@@ -23,7 +33,7 @@ export async function GET(request: NextRequest) {
       .order('updated_at', { ascending: false })
 
     if (error) {
-      console.error('Error fetching portal tickets:', error)
+      logger.error('Error fetching portal tickets:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
@@ -45,7 +55,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ tickets: ticketsWithCounts })
   } catch (error: any) {
-    console.error('Error fetching portal tickets:', error)
+    logger.error('Error fetching portal tickets:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/llm/conversations/[conversation_id]
@@ -42,7 +43,7 @@ export async function GET(
       if (conversationError.code === 'PGRST116') {
         return NextResponse.json({ error: 'Conversation not found' }, { status: 404 })
       }
-      console.error('Error fetching conversation:', conversationError)
+      logger.error('Error fetching conversation:', conversationError)
       return NextResponse.json({ error: conversationError.message }, { status: 500 })
     }
 
@@ -54,7 +55,7 @@ export async function GET(
       .order('sent_at', { ascending: true })
 
     if (messagesError) {
-      console.error('Error fetching messages:', messagesError)
+      logger.error('Error fetching messages:', messagesError)
       return NextResponse.json({ error: messagesError.message }, { status: 500 })
     }
 
@@ -63,7 +64,7 @@ export async function GET(
       messages: messages || []
     })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/llm/conversations/[conversation_id]:', error)
+    logger.error('Error in GET /api/v1/sales/llm/conversations/[conversation_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

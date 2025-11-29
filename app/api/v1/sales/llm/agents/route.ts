@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/sales/llm/agents
@@ -32,13 +35,13 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching LLM agents:', error)
+      logger.error('Error fetching LLM agents:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ agents: data || [] })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/llm/agents:', error)
+    logger.error('Error in GET /api/v1/sales/llm/agents:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -89,13 +92,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating LLM agent:', error)
+      logger.error('Error creating LLM agent:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ agent: data }, { status: 201 })
   } catch (error: any) {
-    console.error('Error in POST /api/v1/sales/llm/agents:', error)
+    logger.error('Error in POST /api/v1/sales/llm/agents:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

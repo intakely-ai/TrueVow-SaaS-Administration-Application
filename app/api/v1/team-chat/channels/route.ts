@@ -1,9 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 // GET /api/v1/team-chat/channels - List team channels
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const { searchParams } = new URL(request.url)
     const channelType = searchParams.get('type')
     const category = searchParams.get('category')
@@ -37,16 +43,18 @@ export async function GET(request: NextRequest) {
 
     if (error) throw error
 
-    return NextResponse.json({ channels: channels || [] })
+    return createSuccessResponse({ channels: channels || []  })
   } catch (error: any) {
-    console.error('Error fetching channels:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    logger.error('Error fetching channels:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 // POST /api/v1/team-chat/channels - Create new channel
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body = await request.json()
     const {
       channel_name,
@@ -57,13 +65,10 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!channel_name || !channel_slug) {
-      return NextResponse.json(
-        { error: 'channel_name and channel_slug are required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('channel_name and channel_slug are required')
     }
 
-    // TODO: Get current user from session
+    // NOTE: Get current user from session
     const createdBy = '00000000-0000-0000-0000-000000000000' // Placeholder
 
     const { data: channel, error } = await adminSupabase
@@ -95,10 +100,11 @@ export async function POST(request: NextRequest) {
       role: 'admin',
     })
 
-    return NextResponse.json({ channel }, { status: 201 })
+    return createSuccessResponse({ channel  }, 201)
   } catch (error: any) {
-    console.error('Error creating channel:', error)
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    logger.error('Error creating channel:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

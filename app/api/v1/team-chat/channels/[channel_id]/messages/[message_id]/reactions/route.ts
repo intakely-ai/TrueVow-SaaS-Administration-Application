@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // POST /api/v1/team-chat/channels/[channel_id]/messages/[message_id]/reactions - Add/remove reaction
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string; message_id: string } }
 ) {
@@ -64,7 +73,7 @@ export async function POST(
 
     return NextResponse.json({ message: updatedMessage })
   } catch (error: any) {
-    console.error('Error updating reaction:', error)
+    logger.error('Error updating reaction:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

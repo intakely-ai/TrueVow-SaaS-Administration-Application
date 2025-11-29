@@ -67,15 +67,52 @@ export default function AppointmentsPage() {
     meetingUrl: '',
     notes: '',
   })
-
-  const tenantId = 'current-tenant-id' // TODO: Get from auth context
+  const [tenantId, setTenantId] = useState<string | null>(null)
 
   useEffect(() => {
-    fetchAppointments()
-    fetchStaff()
-  }, [selectedDate, selectedStaff, selectedEventTypes])
+    // Fetch tenant ID from query params or API
+    const urlParams = new URLSearchParams(window.location.search)
+    const tenantParam = urlParams.get('tenant_id')
+    
+    if (tenantParam) {
+      setTenantId(tenantParam)
+    } else {
+      // Try to get from localStorage (if set by tenant selector)
+      const storedTenantId = localStorage.getItem('selectedTenantId')
+      if (storedTenantId) {
+        setTenantId(storedTenantId)
+      } else {
+        // Fetch default tenant from API
+        fetchDefaultTenant()
+      }
+    }
+  }, [])
+
+  async function fetchDefaultTenant() {
+    try {
+      const response = await fetch('/api/v1/tenants?limit=1&status=active')
+      if (response.ok) {
+        const data = await response.json()
+        if (data.data && data.data.length > 0) {
+          setTenantId(data.data[0].tenant_id)
+          localStorage.setItem('selectedTenantId', data.data[0].tenant_id)
+        }
+      }
+    } catch (error) {
+      console.error('Error fetching default tenant:', error)
+    }
+  }
+
+  useEffect(() => {
+    if (tenantId) {
+      fetchAppointments()
+      fetchStaff()
+    }
+  }, [tenantId, selectedDate, selectedStaff, selectedEventTypes])
 
   async function fetchAppointments() {
+    if (!tenantId) return
+    
     try {
       setLoading(true)
       const startDate = new Date(selectedDate)
@@ -110,6 +147,8 @@ export default function AppointmentsPage() {
   }
 
   async function fetchStaff() {
+    if (!tenantId) return
+    
     try {
       const response = await fetch(`/api/v1/calendar/staff?tenant_id=${tenantId}`)
       if (!response.ok) throw new Error('Failed to fetch staff')
@@ -122,6 +161,11 @@ export default function AppointmentsPage() {
   }
 
   async function handleSaveAppointment() {
+    if (!tenantId) {
+      alert('Error: Tenant ID not available. Please refresh the page.')
+      return
+    }
+    
     try {
       const startDateTime = `${formData.date}T${formData.startTime}:00`
       const endDateTime = `${formData.date}T${formData.endTime}:00`

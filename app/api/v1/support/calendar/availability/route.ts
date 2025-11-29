@@ -3,6 +3,9 @@ import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { GoogleCalendarClient } from '@/lib/integrations/calendar/googleCalendar'
 import { OutlookCalendarClient } from '@/lib/integrations/calendar/outlookCalendar'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/support/calendar/availability
@@ -56,7 +59,7 @@ export async function GET(request: NextRequest) {
       end_date: endDate,
     })
   } catch (error: any) {
-    console.error('Error fetching calendar availability:', error)
+    logger.error('Error fetching calendar availability:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

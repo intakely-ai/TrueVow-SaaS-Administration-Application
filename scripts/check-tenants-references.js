@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Check Foreign Key References to 'tenants' Table
+ * Check Foreign Key References to 'core_tenants' Table
  * 
- * Identifies all tables that reference the 'tenants' table
+ * Identifies all tables that reference the 'core_tenants' table
  * to determine if it can be safely removed or needs migration
  */
 
@@ -32,7 +32,7 @@ function parseSupabaseUrl(url) {
 }
 
 async function checkTenantsReferences() {
-  console.log(`\n${colors.cyan}🔍 Checking References to 'tenants' Table...${colors.reset}\n`);
+  console.log(`\n${colors.cyan}🔍 Checking References to 'core_tenants' Table...${colors.reset}\n`);
 
   // Use SaaS Admin database (jahhqcypxjkxwrfzpyxd)
   let dbUrl = process.env.ADMIN_DATABASE_URL;
@@ -61,7 +61,7 @@ async function checkTenantsReferences() {
   await client.connect();
 
   try {
-    // Find all foreign keys referencing 'tenants'
+    // Find all foreign keys referencing 'core_tenants'
     const fkResult = await client.query(`
       SELECT
         tc.table_name AS referencing_table,
@@ -75,11 +75,11 @@ async function checkTenantsReferences() {
       JOIN information_schema.constraint_column_usage AS ccu
         ON ccu.constraint_name = tc.constraint_name
       WHERE tc.constraint_type = 'FOREIGN KEY'
-        AND ccu.table_name = 'tenants'
+        AND ccu.table_name = 'core_tenants'
       ORDER BY tc.table_name, kcu.column_name
     `);
 
-    console.log(`${colors.yellow}Tables Referencing 'tenants':${colors.reset}\n`);
+    console.log(`${colors.yellow}Tables Referencing 'core_tenants':${colors.reset}\n`);
     
     if (fkResult.rows.length === 0) {
       console.log(`${colors.green}✓${colors.reset} No foreign key references found\n`);
@@ -91,7 +91,7 @@ async function checkTenantsReferences() {
     }
 
     // Check if tenants table has data
-    const countResult = await client.query(`SELECT COUNT(*) as count FROM tenants`);
+    const countResult = await client.query(`SELECT COUNT(*) as count FROM core_tenants`);
     const tenantsCount = parseInt(countResult.rows[0].count);
 
     // Check if core_tenants table has data
@@ -106,7 +106,7 @@ async function checkTenantsReferences() {
     if (tenantsCount > 0 && coreTenantsCount > 0) {
       const overlapResult = await client.query(`
         SELECT COUNT(*) as overlap_count
-        FROM tenants t
+        FROM core_tenants t
         INNER JOIN core_tenants ct ON t.tenant_id = ct.tenant_id
       `);
       const overlapCount = parseInt(overlapResult.rows[0].overlap_count);
@@ -123,8 +123,8 @@ async function checkTenantsReferences() {
       console.log(`${colors.yellow}⚠${colors.reset} Cannot remove: Has ${fkResult.rows.length} foreign key references\n`);
       console.log(`  Action Required:`);
       console.log(`  1. Update foreign keys to reference 'core_tenants' instead`);
-      console.log(`  2. Migrate any unique data from 'tenants' to 'core_tenants'`);
-      console.log(`  3. Drop 'tenants' table\n`);
+      console.log(`  2. Migrate any unique data from 'core_tenants' to 'core_tenants'`);
+      console.log(`  3. Drop 'core_tenants' table\n`);
     } else {
       console.log(`${colors.yellow}⚠${colors.reset} Has data but no references\n`);
       console.log(`  Action: Migrate data to 'core_tenants' then drop table\n`);

@@ -1,17 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/cs-territories
  * Get customer success territory assignments
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -59,32 +65,34 @@ export async function GET(request: NextRequest) {
     const { data: assignments, error } = await query
 
     if (error) {
-      console.error('Error fetching CS territories:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching CS territories:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ assignments: assignments || [] })
+    return createSuccessResponse({ assignments: assignments || []  })
   } catch (error: any) {
-    console.error('Error fetching CS territories:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching CS territories:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/cs-territories
  * Create a CS territory assignment
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to manage territories' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to manage territories')
     }
 
     const body = await request.json()
@@ -100,7 +108,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!tenant_id || !cs_manager_id) {
-      return NextResponse.json({ error: 'Missing required fields: tenant_id, cs_manager_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, cs_manager_id')
     }
 
     const { data: assignment, error } = await adminSupabase
@@ -120,14 +128,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating CS territory:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating CS territory:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ assignment }, { status: 201 })
+    return createSuccessResponse({ assignment  }, 201)
   } catch (error: any) {
-    console.error('Error creating CS territory:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating CS territory:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

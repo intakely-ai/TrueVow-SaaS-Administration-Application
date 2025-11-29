@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/sla
  * Get SLA status for tickets
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -26,7 +32,7 @@ export async function GET(request: NextRequest) {
         .single()
 
       if (error || !ticket) {
-        return NextResponse.json({ error: 'Ticket not found' }, { status: 404 })
+        throw ApiErrors.NOT_FOUND('Ticket not found')
       }
 
       // Calculate SLA targets based on priority
@@ -71,7 +77,7 @@ export async function GET(request: NextRequest) {
         minutes_since_creation: minutesSinceCreation,
       }
 
-      return NextResponse.json({ sla: slaStatus })
+      return createSuccessResponse({ sla: slaStatus  })
     } else {
       // Get all tickets with SLA status
       const { data: tickets, error } = await adminSupabase
@@ -81,7 +87,7 @@ export async function GET(request: NextRequest) {
         .is('deleted_at', null)
 
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 })
+        throw ApiErrors.DATABASE_ERROR('Database error', error)
       }
 
       // Calculate SLA for each ticket
@@ -121,20 +127,22 @@ export async function GET(request: NextRequest) {
         })
       )
 
-      return NextResponse.json({ sla_statuses: slaStatuses })
+      return createSuccessResponse({ sla_statuses: slaStatuses  })
     }
   } catch (error: any) {
-    console.error('Error fetching SLA status:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching SLA status:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/sla/check
  * Check SLA and send alerts for at-risk/breached tickets
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     // Get all open/in-progress tickets
     const { data: tickets, error } = await adminSupabase
       .from('support_tickets')
@@ -143,7 +151,7 @@ export async function POST(request: NextRequest) {
       .is('deleted_at', null)
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     const alerts: any[] = []
@@ -187,14 +195,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    return NextResponse.json({
-      success: true,
+    return createSuccessResponse({ success: true,
       alerts_sent: alerts.length,
       alerts,
-    })
+     })
   } catch (error: any) {
-    console.error('Error checking SLA:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error checking SLA:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

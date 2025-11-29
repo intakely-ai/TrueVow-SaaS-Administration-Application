@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * PATCH /api/v1/integrations/crm/[id]
@@ -40,13 +43,13 @@ export async function PATCH(
       if (error.code === 'PGRST116') {
         return NextResponse.json({ error: 'Integration not found' }, { status: 404 })
       }
-      console.error('Error updating CRM integration:', error)
+      logger.error('Error updating CRM integration:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ integration })
   } catch (error: any) {
-    console.error('Error updating CRM integration:', error)
+    logger.error('Error updating CRM integration:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -83,13 +86,13 @@ export async function DELETE(
       .eq('connection_id', connectionId)
 
     if (error) {
-      console.error('Error deleting CRM integration:', error)
+      logger.error('Error deleting CRM integration:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error deleting CRM integration:', error)
+    logger.error('Error deleting CRM integration:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

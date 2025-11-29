@@ -1,19 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/[tenant_id]/usage
  * Get current month usage metrics for a tenant
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Get current month start
@@ -31,8 +38,8 @@ export async function GET(
       .is('deleted_at', null)
 
     if (error) {
-      console.error('Error fetching usage metrics:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching usage metrics:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Sum up metrics by type for the month
@@ -51,10 +58,10 @@ export async function GET(
       api_requests: usageByType['api_requests'] || 0,
     }
 
-    return NextResponse.json({ usage })
+    return createSuccessResponse({ usage  })
   } catch (error: any) {
-    console.error('Error fetching usage:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching usage:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

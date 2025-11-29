@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { approveSelfReportedTime } from '@/lib/security/timeTracking/selfReported'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * POST /api/v1/time-tracking/self-reported/[entry_id]/approve
  * Approve a self-reported time entry
  */
-export async function POST(
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { entry_id: string } }
 ) {
@@ -37,7 +40,7 @@ export async function POST(
 
     return NextResponse.json({ entry })
   } catch (error: any) {
-    console.error('Error approving self-reported time:', error)
+    logger.error('Error approving self-reported time:', error)
     return NextResponse.json(
       { error: 'Failed to approve entry', details: error.message },
       { status: 500 }

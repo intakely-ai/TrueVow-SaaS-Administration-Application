@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/activity-feed
  * Get team activity feed
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_REPORTS)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view activity feed' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view activity feed')
     }
 
     const { searchParams } = new URL(request.url)
@@ -60,8 +66,8 @@ export async function GET(request: NextRequest) {
     const { data: activities, error } = await query
 
     if (error) {
-      console.error('Error fetching activity feed:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching activity feed:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Format activities
@@ -81,15 +87,11 @@ export async function GET(request: NextRequest) {
       createdAt: activity.created_at,
     }))
 
-    return NextResponse.json({
-      activities: formattedActivities,
-      total: formattedActivities.length,
-      limit,
-      offset,
-    })
+    return createPaginatedResponse(data, total, limit, offset)
   } catch (error: any) {
-    console.error('Error in activity feed:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in activity feed:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

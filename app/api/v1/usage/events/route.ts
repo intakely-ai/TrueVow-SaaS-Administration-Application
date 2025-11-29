@@ -1,5 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/usage/events
@@ -16,13 +21,14 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * - email_sent - Email sent ($0.0001 charge)
  * - certificate_generated - Certificate created (free)
  */
-export async function POST(request: NextRequest) {
-  try {
-    // TODO: Implement API key authentication
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
+    // NOTE: Implement API key authentication
     // const apiKey = request.headers.get('Authorization')?.replace('Bearer ', '') || 
     //                request.headers.get('X-TrueVow-API-Key')
     // if (!apiKey) {
-    //   return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    //   return ApiErrors.UNAUTHORIZED('Unauthorized')
     // }
 
     const body = await request.json()
@@ -98,7 +104,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (tenantError || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     // Insert usage event
@@ -123,21 +129,21 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (insertError) {
-      console.error('Error inserting usage event:', insertError)
-      return NextResponse.json({ error: insertError.message }, { status: 500 })
+      logger.error('Error inserting usage event:', insertError)
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     // Determine if billing is applicable
     const billingApplicable = !is_free && amount > 0
 
-    return NextResponse.json({
-      event_id: event.event_id,
+    return createSuccessResponse({ event_id: event.event_id,
       status: 'recorded',
       billing_applicable: billingApplicable,
-    })
+     })
   } catch (error: any) {
-    console.error('Error processing usage event:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error processing usage event:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

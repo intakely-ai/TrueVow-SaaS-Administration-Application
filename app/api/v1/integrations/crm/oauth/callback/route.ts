@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/integrations/crm/oauth/callback
@@ -78,7 +81,7 @@ export async function GET(request: NextRequest) {
 
     if (!tokenResponse.ok) {
       const errorData = await tokenResponse.json().catch(() => ({}))
-      console.error('Token exchange failed:', errorData)
+      logger.error('Token exchange failed:', errorData)
       return NextResponse.redirect(
         `${process.env.NEXT_PUBLIC_APP_URL}/tools/crm?error=token_exchange_failed`
       )
@@ -108,7 +111,7 @@ export async function GET(request: NextRequest) {
       })
 
     if (upsertError) {
-      console.error('Error storing integration:', upsertError)
+      logger.error('Error storing integration:', upsertError)
       return NextResponse.redirect(
         `${process.env.NEXT_PUBLIC_APP_URL}/tools/crm?error=storage_failed`
       )
@@ -119,7 +122,7 @@ export async function GET(request: NextRequest) {
       `${process.env.NEXT_PUBLIC_APP_URL}/tools/crm?success=connected&provider=${provider}`
     )
   } catch (error: any) {
-    console.error('Error handling OAuth callback:', error)
+    logger.error('Error handling OAuth callback:', error)
     return NextResponse.redirect(
       `${process.env.NEXT_PUBLIC_APP_URL}/tools/crm?error=${encodeURIComponent(error.message)}`
     )

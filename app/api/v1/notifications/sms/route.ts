@@ -5,9 +5,14 @@
  * This endpoint is called by Tenant App containers to send SMS via SaaS Admin's Twilio account.
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { sendSMSReply } from '@/lib/twilio/smsSender'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 interface SMSNotificationRequest {
   tenant_id: string
@@ -39,16 +44,14 @@ function loadSMSTemplate(templateName: string, data: Record<string, any>): strin
  * POST /api/v1/notifications/sms
  * Send SMS notification (called by Tenant App)
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body: SMSNotificationRequest = await request.json()
     
     // Validate required fields
     if (!body.tenant_id || !body.to || !body.template) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, to, template' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, to, template')
     }
     
     // Verify tenant exists
@@ -60,10 +63,7 @@ export async function POST(request: NextRequest) {
       .single()
     
     if (tenantError || !tenant) {
-      return NextResponse.json(
-        { error: 'Tenant not found or invalid' },
-        { status: 404 }
-      )
+      throw ApiErrors.NOT_FOUND('Tenant not found or invalid')
     }
     
     // Load template
@@ -80,11 +80,8 @@ export async function POST(request: NextRequest) {
     )
     
     if (!smsResult.success) {
-      console.error('Failed to send SMS:', smsResult.error)
-      return NextResponse.json(
-        { error: smsResult.error || 'Failed to send SMS' },
-        { status: 500 }
-      )
+      logger.error('Failed to send SMS:', smsResult.error)
+      throw ApiErrors.INTERNAL_ERROR()
     }
     
     // Log SMS in database (optional)
@@ -102,21 +99,18 @@ export async function POST(request: NextRequest) {
         })
     } catch (logError) {
       // Don't fail if logging fails
-      console.warn('Failed to log SMS notification:', logError)
+      logger.warn('Failed to log SMS notification:', logError)
     }
     
-    return NextResponse.json({
-      success: true,
+    return createSuccessResponse({ success: true,
       message_sid: smsResult.messageSid,
       sent_at: new Date().toISOString()
-    })
+     })
     
   } catch (error: any) {
-    console.error('Error in POST /api/v1/notifications/sms:', error)
-    return NextResponse.json(
-      { error: error.message || 'Internal server error' },
-      { status: 500 }
-    )
+    logger.error('Error in POST /api/v1/notifications/sms:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

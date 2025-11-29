@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/security/rate-limit-violations
  * Get recent rate limit violations
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user is admin
@@ -23,7 +29,7 @@ export async function GET(request: NextRequest) {
       .single()
 
     if (!adminUser || !['admin', 'manager'].includes(adminUser.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -41,16 +47,14 @@ export async function GET(request: NextRequest) {
       .limit(limit)
 
     if (error) {
-      return NextResponse.json({ error: 'Failed to get violations' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({ violations: violations || [] })
+    return createSuccessResponse({ violations: violations || []  })
   } catch (error: any) {
-    console.error('Error getting violations:', error)
-    return NextResponse.json(
-      { error: 'Failed to get violations', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting violations:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

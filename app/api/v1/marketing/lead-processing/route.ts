@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/marketing/lead-processing
  * Process a lead through automated workflow
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -21,10 +27,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!lead_id || !workflow_type) {
-      return NextResponse.json(
-        { error: 'Missing required fields: lead_id, workflow_type' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: lead_id, workflow_type')
     }
 
     // Verify lead exists
@@ -35,7 +38,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (leadError || !lead) {
-      return NextResponse.json({ error: 'Lead not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Lead not found')
     }
 
     // Create processing record
@@ -52,32 +55,33 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating lead processing:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating lead processing:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // TODO: Execute automated workflow steps
     // This would trigger qualification, routing, notifications, etc.
 
-    return NextResponse.json({
-      processing: data,
+    return createSuccessResponse({ processing: data,
       message: 'Lead processing started'
-    }, { status: 201 })
+     }, 201)
   } catch (error: any) {
-    console.error('Error in POST /api/v1/marketing/lead-processing:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in POST /api/v1/marketing/lead-processing:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * GET /api/v1/marketing/lead-processing
  * Get lead processing records
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -88,7 +92,7 @@ export async function GET(request: NextRequest) {
       .from('marketing_lead_processing')
       .select(`
         *,
-        leads:lead_id (
+        sales_leads:lead_id (
           lead_id,
           firm_name,
           contact_name
@@ -106,14 +110,15 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching lead processing:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching lead processing:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ processing: data || [] })
+    return createSuccessResponse({ processing: data || []  })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/marketing/lead-processing:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in GET /api/v1/marketing/lead-processing:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

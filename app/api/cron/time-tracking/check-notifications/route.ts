@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { checkAndSendOutcomeNotifications } from '@/lib/security/timeTracking/outcomeNotifications'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/time-tracking/check-notifications
@@ -18,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, message: 'Notifications checked and sent' })
   } catch (error: any) {
-    console.error('Error checking notifications:', error)
+    logger.error('Error checking notifications:', error)
     return NextResponse.json(
       { error: 'Failed to check notifications', details: error.message },
       { status: 500 }

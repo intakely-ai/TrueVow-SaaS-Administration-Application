@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // GET /api/v1/team-chat/channels/[channel_id] - Get channel details
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -25,13 +30,14 @@ export async function GET(
 
     return NextResponse.json({ channel })
   } catch (error: any) {
-    console.error('Error fetching channel:', error)
+    logger.error('Error fetching channel:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // PATCH /api/v1/team-chat/channels/[channel_id] - Update channel
-export async function PATCH(
+export const PATCH = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -60,7 +66,7 @@ export async function PATCH(
 
     return NextResponse.json({ channel })
   } catch (error: any) {
-    console.error('Error updating channel:', error)
+    logger.error('Error updating channel:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { rejectSelfReportedTime } from '@/lib/security/timeTracking/selfReported'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/time-tracking/self-reported/[entry_id]/reject
  * Reject a self-reported time entry
  */
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { entry_id: string } }
 ) {
@@ -44,7 +53,7 @@ export async function POST(
 
     return NextResponse.json({ entry })
   } catch (error: any) {
-    console.error('Error rejecting self-reported time:', error)
+    logger.error('Error rejecting self-reported time:', error)
     return NextResponse.json(
       { error: 'Failed to reject entry', details: error.message },
       { status: 500 }

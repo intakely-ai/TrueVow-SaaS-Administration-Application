@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * GET /api/v1/integrations/twilio/phone/{phone_number}
@@ -11,7 +13,8 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * 
  * Authentication: Bearer {tenant_api_key} (to be implemented)
  */
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { phone_number: string } }
 ) {
@@ -96,7 +99,7 @@ export async function GET(
       firm_name: tenant.firm_name,
     })
   } catch (error: any) {
-    console.error('Error looking up phone number:', error)
+    logger.error('Error looking up phone number:', error)
     return NextResponse.json(
       { error: error.message || 'Internal server error' },
       { status: 500 }

@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/support/workflows/templates
@@ -36,13 +39,13 @@ export async function GET(request: NextRequest) {
     const { data: templates, error } = await query
 
     if (error) {
-      console.error('Error fetching templates:', error)
+      logger.error('Error fetching templates:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
     return NextResponse.json({ templates: templates || [] })
   } catch (error: any) {
-    console.error('Error fetching templates:', error)
+    logger.error('Error fetching templates:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -109,13 +112,13 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (workflowError) {
-      console.error('Error creating workflow from template:', workflowError)
+      logger.error('Error creating workflow from template:', workflowError)
       return NextResponse.json({ error: workflowError.message }, { status: 500 })
     }
 
     return NextResponse.json({ workflow }, { status: 201 })
   } catch (error: any) {
-    console.error('Error creating workflow from template:', error)
+    logger.error('Error creating workflow from template:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -145,7 +145,7 @@ export default function CallsAnalyticsPage() {
               <p className="mt-1 text-[11px] text-tv-text-secondary">
                 {summary.totalCalls > 0
                   ? ((summary.failedCalls / summary.totalCalls) * 100).toFixed(1)
-                  : 0}
+                  : '0.0'}
                 % failure rate
               </p>
             </div>
@@ -186,7 +186,9 @@ export default function CallsAnalyticsPage() {
                 </tr>
               ) : (
                 metrics.map((metric, idx) => {
-                const daySuccessRate = (metric.successfulCalls / metric.totalCalls) * 100
+                const daySuccessRate = metric.totalCalls > 0 
+                  ? (metric.successfulCalls / metric.totalCalls) * 100 
+                  : 0
                 const latencyColor = metric.avgLatency < 550 ? 'text-emerald-300' : 'text-tv-accent-warning'
                 return (
                   <tr

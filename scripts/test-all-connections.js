@@ -41,7 +41,7 @@ async function testConnection(name, url, key) {
     if (error) {
       // If core_tenants doesn't exist, try a different table
       const { error: error2 } = await supabase
-        .from('tenants')
+        .from('core_tenants')
         .select('tenant_id')
         .limit(1);
 

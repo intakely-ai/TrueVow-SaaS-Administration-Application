@@ -1,12 +1,18 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/contacts
  * Get all contacts (with optional filters)
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const searchParams = request.nextUrl.searchParams
     const type = searchParams.get('type')
     const status = searchParams.get('status')
@@ -37,28 +43,30 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching contacts:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching contacts:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ contacts: data || [], count: data?.length || 0 })
+    return createSuccessResponse({ contacts: data || [], count: data?.length || 0  })
   } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/contacts:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in GET /api/v1/contacts:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/contacts
  * Create a new contact
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body = await request.json()
 
     // Validate required fields
     if (!body.firstName || !body.lastName) {
-      return NextResponse.json({ error: 'First name and last name are required' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('First name and last name are required')
     }
 
     // Transform frontend format to database format
@@ -154,14 +162,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating contact:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating contact:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ contact: data }, { status: 201 })
+    return createSuccessResponse({ contact: data  }, 201)
   } catch (error: any) {
-    console.error('Unexpected error in POST /api/v1/contacts:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in POST /api/v1/contacts:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
-}
+  })
+)
 

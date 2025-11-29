@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/admin/onboarding
  * Get all tenants in onboarding with progress tracking
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -35,8 +41,8 @@ export async function GET(request: NextRequest) {
     const { data: tenants, error } = await query
 
     if (error) {
-      console.error('Error fetching onboarding tenants:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching onboarding tenants:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     const SLA_TARGET_DAYS = 7
@@ -87,12 +93,13 @@ export async function GET(request: NextRequest) {
       filtered = enrichedTenants.filter((t: any) => t.sla_status === 'overdue')
     }
 
-    return NextResponse.json({ tenants: filtered })
+    return createSuccessResponse({ tenants: filtered  })
   } catch (error: any) {
-    console.error('Error fetching onboarding tenants:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching onboarding tenants:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 function getStepOrder(step?: string): number {
   const steps: Record<string, number> = {

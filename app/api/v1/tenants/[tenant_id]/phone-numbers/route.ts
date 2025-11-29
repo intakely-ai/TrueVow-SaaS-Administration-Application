@@ -1,5 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/{tenant_id}/phone-numbers
@@ -10,9 +15,11 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * 
  * Authentication: Bearer {tenant_api_key} (to be implemented)
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const tenantId = params.tenant_id
@@ -26,7 +33,7 @@ export async function GET(
       .single()
 
     if (tenantError || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     // Fetch phone numbers for this tenant
@@ -39,21 +46,20 @@ export async function GET(
       .order('assigned_at', { ascending: false })
 
     if (phoneError) {
-      console.error('Error fetching phone numbers:', phoneError)
-      return NextResponse.json({ error: phoneError.message }, { status: 500 })
+      logger.error('Error fetching phone numbers:', phoneError)
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({
-      tenant_id: tenantId,
+    return createSuccessResponse({ tenant_id: tenantId,
       phone_numbers: (phoneNumbers || []).map((pn: any) => ({
         phone_number: pn.phone_number,
         is_primary: pn.is_primary || false,
         assigned_at: pn.assigned_at,
-      })),
+       })),
     })
   } catch (error: any) {
-    console.error('Error fetching tenant phone numbers:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching tenant phone numbers:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

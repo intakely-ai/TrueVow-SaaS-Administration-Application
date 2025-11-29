@@ -1,29 +1,35 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions, getUserRole, getCategoryFilterForRole } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/search
  * Search conversations by keyword, tenant, status, etc.
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to view inbox
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_INBOX)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view inbox' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view inbox')
     }
 
     // Get user role for filtering
     const userRole = await getUserRole(user.id)
     if (!userRole) {
-      return NextResponse.json({ error: 'Forbidden: Invalid user role' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: Invalid user role')
     }
 
     const { searchParams } = new URL(request.url)
@@ -39,7 +45,7 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(searchParams.get('limit') || '50')
 
     if (!query && !tenantId && !status && !priority && !channel && !assignedTo && !category && !dateFrom && !dateTo) {
-      return NextResponse.json({ error: 'At least one search parameter required' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('At least one search parameter required')
     }
 
     let ticketsQuery = adminSupabase
@@ -116,8 +122,8 @@ export async function GET(request: NextRequest) {
     const { data: tickets, error } = await ticketsQuery
 
     if (error) {
-      console.error('Error searching tickets:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error searching tickets:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // If query provided, also search in messages
@@ -155,14 +161,14 @@ export async function GET(request: NextRequest) {
       new Map(allTickets.map((t) => [t.ticket_id, t])).values()
     )
 
-    return NextResponse.json({
-      tickets: uniqueTickets,
+    return createSuccessResponse({ tickets: uniqueTickets,
       count: uniqueTickets.length,
       query,
-    })
+     })
   } catch (error: any) {
-    console.error('Error searching conversations:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error searching conversations:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

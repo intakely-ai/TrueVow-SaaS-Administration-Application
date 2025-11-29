@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/workflows
  * Get all automation workflows
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_AUTOMATION_RULES)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view workflows' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view workflows')
     }
 
     const { searchParams } = new URL(request.url)
@@ -41,44 +47,46 @@ export async function GET(request: NextRequest) {
     const { data: workflows, error } = await query
 
     if (error) {
-      console.error('Error fetching workflows:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching workflows:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ workflows: workflows || [] })
+    return createSuccessResponse({ workflows: workflows || []  })
   } catch (error: any) {
-    console.error('Error fetching workflows:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching workflows:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/workflows
  * Create a new automation workflow
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_AUTOMATION_RULES)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to create workflows' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to create workflows')
     }
 
     const body = await request.json()
     const { workflow_name, workflow_description, workflow_definition, trigger_type, is_active, is_draft } = body
 
     if (!workflow_name || !workflow_definition || !trigger_type) {
-      return NextResponse.json({ error: 'Missing required fields: workflow_name, workflow_definition, trigger_type' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: workflow_name, workflow_definition, trigger_type')
     }
 
     // Validate workflow_definition structure
     if (!workflow_definition.nodes || !Array.isArray(workflow_definition.nodes)) {
-      return NextResponse.json({ error: 'Invalid workflow_definition: missing nodes array' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Invalid workflow_definition: missing nodes array')
     }
 
     const { data: workflow, error } = await adminSupabase
@@ -97,14 +105,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating workflow:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating workflow:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ workflow }, { status: 201 })
+    return createSuccessResponse({ workflow  }, 201)
   } catch (error: any) {
-    console.error('Error creating workflow:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating workflow:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

@@ -1,7 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { getUserRole, getCategoryFilterForRole, hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/tickets
@@ -13,23 +18,24 @@ import { getUserRole, getCategoryFilterForRole, hasPermission, Permissions } fro
  * - Marketing: Only marketing-related tickets
  * - Management: View all (read-only)
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to view inbox
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_INBOX)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view inbox' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view inbox')
     }
 
     // Get user role for filtering
     const userRole = await getUserRole(user.id)
     if (!userRole) {
-      return NextResponse.json({ error: 'Forbidden: Invalid user role' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: Invalid user role')
     }
 
     const { searchParams } = new URL(request.url)
@@ -74,16 +80,17 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching support tickets:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching support tickets:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ tickets: data || [], count: data?.length || 0 })
+    return createSuccessResponse({ tickets: data || [], count: data?.length || 0  })
   } catch (error: any) {
-    console.error('Error fetching support tickets:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching support tickets:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/tickets
@@ -93,27 +100,25 @@ export async function GET(request: NextRequest) {
  * - Admin, Sales, Customer Success, Support: Can create tickets
  * - Finance, Marketing, Management: Cannot create tickets
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to create tickets
     const hasReplyPermission = await hasPermission(user.id, Permissions.REPLY_TO_TICKETS)
     if (!hasReplyPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to create tickets' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to create tickets')
     }
 
     const body = await request.json()
     const { tenant_id, subject, category, priority, description } = body
 
     if (!tenant_id || !subject || !category || !priority) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, subject, category, priority' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, subject, category, priority')
     }
 
     // Generate ticket number
@@ -155,8 +160,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating support ticket:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating support ticket:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Initialize SLA tracking
@@ -188,14 +193,15 @@ export async function POST(request: NextRequest) {
           })
       }
     } catch (slaError) {
-      console.error('Error initializing SLA:', slaError)
+      logger.error('Error initializing SLA:', slaError)
       // Don't fail ticket creation if SLA init fails
     }
 
-    return NextResponse.json({ ticket }, { status: 201 })
+    return createSuccessResponse({ ticket  }, 201)
   } catch (error: any) {
-    console.error('Error creating support ticket:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating support ticket:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

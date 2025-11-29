@@ -86,14 +86,9 @@ export default function AnalyticsPage() {
   }, {})
 
   return (
-    <div className="space-y-8">
+    <div className="relative space-y-8">
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-        {loading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-tv-bg-primary/50">
-            <p className="text-sm text-tv-text-secondary">Loading analytics data...</p>
-          </div>
-        )}
         <div>
           <h1 className="text-2xl font-semibold text-tv-text-primary">Analytics</h1>
           <p className="mt-1 text-sm text-tv-text-secondary">
@@ -131,6 +126,17 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
+      {loading && (
+        <div className="absolute inset-0 flex items-center justify-center bg-tv-bg-primary/80 backdrop-blur-sm z-50">
+          <div className="flex flex-col items-center gap-2">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-tv-accent-primary border-t-transparent" />
+            <p className="text-sm text-tv-text-secondary">Loading analytics data...</p>
+          </div>
+        </div>
+      )}
+
+      {!loading && (
+        <>
       {/* Top stats row */}
       <section className="grid grid-cols-1 gap-4 md:grid-cols-3 xl:grid-cols-4">
         <div className="flex flex-col justify-between rounded-lg border border-tv-border bg-tv-bg-secondary p-4 shadow-sm">
@@ -318,6 +324,8 @@ export default function AnalyticsPage() {
           </table>
         </div>
       </section>
+        </>
+      )}
     </div>
   )
 }

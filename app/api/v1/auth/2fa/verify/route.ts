@@ -3,6 +3,9 @@ import { getCurrentUser } from '@/lib/auth'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { authenticator } from 'otplib'
 import crypto from 'crypto'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/auth/2fa/verify
@@ -121,7 +124,7 @@ export async function POST(request: NextRequest) {
       used_backup_code: isBackupCode,
     })
   } catch (error: any) {
-    console.error('Error verifying 2FA:', error)
+    logger.error('Error verifying 2FA:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

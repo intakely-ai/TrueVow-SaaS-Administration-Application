@@ -1,19 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/[tenant_id]/usage-limits
  * Get usage limits and current usage for a tenant
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Fetch tenant's active subscription and plan
@@ -28,7 +35,7 @@ export async function GET(
       .single()
 
     if (!subscription || !subscription.plan) {
-      return NextResponse.json({ error: 'No active subscription found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('No active subscription found')
     }
 
     const plan = subscription.plan
@@ -121,8 +128,8 @@ export async function GET(
       hasOverrides: Object.keys(overrides).length > 0,
     })
   } catch (error: any) {
-    console.error('Error fetching usage limits:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching usage limits:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -130,21 +137,23 @@ export async function GET(
  * PATCH /api/v1/tenants/[tenant_id]/usage-limits
  * Update usage limits for a tenant (create/update overrides)
  */
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { limitType, limitValue, unlimited } = body
 
     if (!limitType) {
-      return NextResponse.json({ error: 'Missing limitType' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing limitType')
     }
 
     // Map limit types to setting keys
@@ -157,7 +166,7 @@ export async function PATCH(
 
     const settingKey = settingKeyMap[limitType]
     if (!settingKey) {
-      return NextResponse.json({ error: 'Invalid limitType' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Invalid limitType')
     }
 
     // Check if override already exists
@@ -180,8 +189,8 @@ export async function PATCH(
           .eq('setting_id', existing.setting_id)
 
         if (error) {
-          console.error('Error deleting limit override:', error)
-          return NextResponse.json({ error: error.message }, { status: 500 })
+          logger.error('Error deleting limit override:', error)
+          throw ApiErrors.DATABASE_ERROR('Database error', error)
         }
       } else {
         // Update existing override
@@ -195,8 +204,8 @@ export async function PATCH(
           .eq('setting_id', existing.setting_id)
 
         if (error) {
-          console.error('Error updating limit override:', error)
-          return NextResponse.json({ error: error.message }, { status: 500 })
+          logger.error('Error updating limit override:', error)
+          throw ApiErrors.DATABASE_ERROR('Database error', error)
         }
       }
     } else if (value !== null) {
@@ -215,8 +224,8 @@ export async function PATCH(
         })
 
       if (error) {
-        console.error('Error creating limit override:', error)
-        return NextResponse.json({ error: error.message }, { status: 500 })
+        logger.error('Error creating limit override:', error)
+        throw ApiErrors.DATABASE_ERROR('Database error', error)
       }
     }
 
@@ -232,10 +241,10 @@ export async function PATCH(
       new_value: { [settingKey]: value },
     } as any)
 
-    return NextResponse.json({ success: true, limitType, limitValue: value })
+    return createSuccessResponse({ success: true, limitType, limitValue: value  })
   } catch (error: any) {
-    console.error('Error updating usage limits:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating usage limits:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

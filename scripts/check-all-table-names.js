@@ -51,11 +51,11 @@ async function checkAllTableNames() {
       needsRename.push({ old: 'notifications', new: 'system_notifications', reason: 'Add system_ prefix for system-level notifications' })
     }
     
-    if (tables.includes('usage_events') && tables.includes('billing_usage_events')) {
+    if (tables.includes('billing_usage_events') && tables.includes('billing_usage_events')) {
       // Check if they have different purposes
       const usageEventsCols = await client.query(`
         SELECT column_name FROM information_schema.columns 
-        WHERE table_name = 'usage_events' AND table_schema = 'public'
+        WHERE table_name = 'billing_usage_events' AND table_schema = 'public'
         ORDER BY ordinal_position
       `)
       const billingUsageCols = await client.query(`
@@ -65,12 +65,12 @@ async function checkAllTableNames() {
       `)
       
       if (usageEventsCols.rows.length === billingUsageCols.rows.length) {
-        needsRename.push({ old: 'usage_events', new: 'billing_usage_events', reason: 'Standardize to billing_* prefix (if duplicate)' })
+        needsRename.push({ old: 'billing_usage_events', new: 'billing_usage_events', reason: 'Standardize to billing_* prefix (if duplicate)' })
       } else {
         console.log('⚠️  usage_events and billing_usage_events have different schemas - keeping both')
       }
-    } else if (tables.includes('usage_events') && !tables.includes('billing_usage_events')) {
-      needsRename.push({ old: 'usage_events', new: 'billing_usage_events', reason: 'Standardize to billing_* prefix' })
+    } else if (tables.includes('billing_usage_events') && !tables.includes('billing_usage_events')) {
+      needsRename.push({ old: 'billing_usage_events', new: 'billing_usage_events', reason: 'Standardize to billing_* prefix' })
     }
     
     if (needsRename.length > 0) {

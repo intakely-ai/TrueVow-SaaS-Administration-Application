@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/tenants/[tenant_id]/settings/voice-ai
@@ -56,7 +59,7 @@ export async function GET(
 
     return NextResponse.json({ settings })
   } catch (error: any) {
-    console.error('Error fetching voice/AI settings:', error)
+    logger.error('Error fetching voice/AI settings:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -198,7 +201,7 @@ export async function PATCH(
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error updating voice/AI settings:', error)
+    logger.error('Error updating voice/AI settings:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

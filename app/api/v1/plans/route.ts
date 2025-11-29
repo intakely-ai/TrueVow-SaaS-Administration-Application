@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/plans
  * Get all available subscription plans
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -29,12 +35,11 @@ export async function GET(request: NextRequest) {
     const { data: plans, error } = await query
 
     if (error) {
-      console.error('Error fetching plans:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching plans:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({
-      plans: plans?.map((plan: any) => ({
+    return createSuccessResponse({ plans: plans?.map((plan: any) => ({
         plan_id: plan.plan_id,
         plan_name: plan.plan_name,
         plan_slug: plan.plan_slug,
@@ -49,11 +54,12 @@ export async function GET(request: NextRequest) {
         module_draft_enabled: plan.module_draft_enabled,
         module_settle_enabled: plan.module_settle_enabled,
         module_connect_enabled: plan.module_connect_enabled,
-      })) || [],
+       })) || [],
     })
   } catch (error: any) {
-    console.error('Error fetching plans:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching plans:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

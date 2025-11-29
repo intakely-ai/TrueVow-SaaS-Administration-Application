@@ -3,7 +3,7 @@
 /**
  * Fix Redundant Tenants Table
  * 
- * Executes the migration to remove redundant 'tenants' table
+ * Executes the migration to remove redundant 'core_tenants' table
  * and update all foreign key references to 'core_tenants'
  */
 
@@ -79,8 +79,8 @@ async function fixRedundantTenants() {
     // Show what will be done
     console.log(`${colors.yellow}⚠${colors.reset} This migration will:`);
     console.log(`  1. Update 8 foreign key constraints to reference 'core_tenants'`);
-    console.log(`  2. Migrate any unique data from 'tenants' to 'core_tenants'`);
-    console.log(`  3. Drop the redundant 'tenants' table\n`);
+    console.log(`  2. Migrate any unique data from 'core_tenants' to 'core_tenants'`);
+    console.log(`  3. Drop the redundant 'core_tenants' table\n`);
 
     // Confirm
     const confirm = await prompt(`${colors.cyan}Proceed with migration? (yes/no): ${colors.reset}`);
@@ -102,7 +102,7 @@ async function fixRedundantTenants() {
     const tenantsExists = await client.query(`
       SELECT EXISTS (
         SELECT FROM information_schema.tables 
-        WHERE table_schema = 'public' AND table_name = 'tenants'
+        WHERE table_schema = 'public' AND table_name = 'core_tenants'
       ) as exists
     `);
 
@@ -120,7 +120,7 @@ async function fixRedundantTenants() {
         ON ccu.constraint_name = tc.constraint_name
       WHERE tc.constraint_type = 'FOREIGN KEY'
         AND tc.table_schema = 'public'
-        AND ccu.table_name = 'tenants'
+        AND ccu.table_name = 'core_tenants'
     `);
 
     const remainingRefs = parseInt(fkCheck.rows[0].count);

@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { syncLeadToCRM } from '@/lib/integrations/crm/fastapi-client'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/crm/internal/clio/sync-lead
@@ -7,7 +11,12 @@ import { syncLeadToCRM } from '@/lib/integrations/crm/fastapi-client'
  * 
  * This bridges TypeScript API routes to Python CRM clients via FastAPI
  */
-export async function POST(request: NextRequest) {
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) {
   try {
     const body = await request.json()
     const { api_key, lead_data, action, account_id } = body
@@ -34,7 +43,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(result)
   } catch (error: any) {
-    console.error('Error calling CRM API:', error)
+    logger.error('Error calling CRM API:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

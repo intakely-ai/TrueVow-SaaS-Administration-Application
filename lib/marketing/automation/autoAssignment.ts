@@ -36,7 +36,7 @@ export async function autoAssignLead(leadId: string): Promise<AssignmentResult> 
   try {
     // Get lead data
     const { data: lead, error: leadError } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*')
       .eq('lead_id', leadId)
       .single()

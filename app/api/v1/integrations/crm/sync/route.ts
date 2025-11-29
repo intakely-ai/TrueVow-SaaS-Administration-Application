@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { getCRMIntegration, syncLeadToCRM, syncBookingToCRM } from '@/lib/integrations/crm/service'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/crm/sync
@@ -62,7 +65,7 @@ export async function POST(request: NextRequest) {
       crm_id: result.crm_lead_id || result.crm_event_id,
     })
   } catch (error: any) {
-    console.error('Error syncing to CRM:', error)
+    logger.error('Error syncing to CRM:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

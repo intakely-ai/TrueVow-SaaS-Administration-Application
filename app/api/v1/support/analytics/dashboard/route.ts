@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/support/analytics/dashboard
@@ -53,7 +56,7 @@ export async function GET(request: NextRequest) {
     const { data: tickets, error: ticketsError } = await ticketQuery
 
     if (ticketsError) {
-      console.error('Error fetching tickets:', ticketsError)
+      logger.error('Error fetching tickets:', ticketsError)
       return NextResponse.json({ error: ticketsError.message }, { status: 500 })
     }
 
@@ -173,7 +176,7 @@ export async function GET(request: NextRequest) {
       priority_distribution: priorityDistribution,
     })
   } catch (error: any) {
-    console.error('Error fetching analytics:', error)
+    logger.error('Error fetching analytics:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

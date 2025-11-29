@@ -76,7 +76,7 @@ export default function CreateTenantPage() {
       // Create subscription if trial plan exists
       if (trialPlan && formData.status === 'trial') {
         await adminSupabase
-          .from('subscriptions')
+          .from('pricing_subscriptions')
           .insert({
             tenant_id: tenant.tenant_id,
             pricing_tier_id: trialPlan.tier_id,

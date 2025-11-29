@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { createVideoCallRecording } from '@/lib/recordings/recordingService'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/video/zoom/webhook
@@ -22,13 +23,13 @@ export async function POST(request: NextRequest) {
       // Find meeting in database
       const { data: meetingRecord } = await adminSupabase
         .from('sales_meetings')
-        .select('*, leads:lead_id(tenant_id, firm_name, contact_name, contact_email)')
+        .select('*, sales_leads:lead_id(tenant_id, firm_name, contact_name, contact_email)')
         .eq('meeting_url', `https://zoom.us/j/${meetingId}`)
         .or(`meeting_id.eq.${meetingId},metadata->>zoom_meeting_id.eq.${meetingId}`)
         .single()
 
       if (meetingRecord) {
-        const tenantId = meetingRecord.leads?.tenant_id || meetingRecord.tenant_id
+        const tenantId = meetingRecord.sales_leads?.tenant_id || meetingRecord.tenant_id
 
         if (tenantId) {
           // Create video call recording
@@ -40,8 +41,8 @@ export async function POST(request: NextRequest) {
             module: 'customer_support', // Could be determined from meeting type
             ticket_id: meetingRecord.ticket_id,
             lead_id: meetingRecord.lead_id,
-            law_firm_contact_name: meetingRecord.leads?.contact_name,
-            law_firm_contact_email: meetingRecord.leads?.contact_email,
+            law_firm_contact_name: meetingRecord.sales_leads?.contact_name,
+            law_firm_contact_email: meetingRecord.sales_leads?.contact_email,
           })
         }
       }
@@ -56,12 +57,12 @@ export async function POST(request: NextRequest) {
       // Find meeting
       const { data: meetingRecord } = await adminSupabase
         .from('sales_meetings')
-        .select('*, leads:lead_id(tenant_id)')
+        .select('*, sales_leads:lead_id(tenant_id)')
         .or(`meeting_id.eq.${meetingId},metadata->>zoom_meeting_id.eq.${meetingId}`)
         .single()
 
       if (meetingRecord) {
-        const tenantId = meetingRecord.leads?.tenant_id || meetingRecord.tenant_id
+        const tenantId = meetingRecord.sales_leads?.tenant_id || meetingRecord.tenant_id
 
         if (tenantId) {
           // Find recording URL (prefer video, then audio)
@@ -86,7 +87,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true })
   } catch (error: any) {
-    console.error('Error processing Zoom webhook:', error)
+    logger.error('Error processing Zoom webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

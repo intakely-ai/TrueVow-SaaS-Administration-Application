@@ -1,30 +1,36 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/support/csat
  * Submit a CSAT/NPS survey
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body = await request.json()
     const { ticket_id, survey_type, rating, comment, feedback_categories, customer_email, customer_name, tenant_id, agent_id, ticket_number, survey_channel } = body
 
     if (!ticket_id || !survey_type || rating === undefined) {
-      return NextResponse.json({ error: 'Missing required fields: ticket_id, survey_type, rating' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required fields: ticket_id, survey_type, rating')
     }
 
     // Validate rating based on survey type
     if (survey_type === 'csat' && (rating < 1 || rating > 5)) {
-      return NextResponse.json({ error: 'CSAT rating must be between 1 and 5' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('CSAT rating must be between 1 and 5')
     }
     if (survey_type === 'nps' && (rating < 0 || rating > 10)) {
-      return NextResponse.json({ error: 'NPS rating must be between 0 and 10' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('NPS rating must be between 0 and 10')
     }
     if (survey_type === 'ces' && (rating < 1 || rating > 7)) {
-      return NextResponse.json({ error: 'CES rating must be between 1 and 7' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('CES rating must be between 1 and 7')
     }
 
     // Get ticket info if not provided
@@ -66,32 +72,34 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating survey:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating survey:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ survey }, { status: 201 })
+    return createSuccessResponse({ survey  }, 201)
   } catch (error: any) {
-    console.error('Error creating survey:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating survey:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * GET /api/v1/support/csat
  * Get CSAT/NPS survey results
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_REPORTS)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view surveys' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view surveys')
     }
 
     const { searchParams } = new URL(request.url)
@@ -131,8 +139,8 @@ export async function GET(request: NextRequest) {
     const { data: surveys, error } = await query
 
     if (error) {
-      console.error('Error fetching surveys:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching surveys:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Calculate aggregate metrics
@@ -169,14 +177,14 @@ export async function GET(request: NextRequest) {
       metrics.nps.score = Math.round(promoterPercent - detractorPercent)
     }
 
-    return NextResponse.json({
-      surveys: surveys || [],
+    return createSuccessResponse({ surveys: surveys || [],
       metrics,
-    })
+     })
   } catch (error: any) {
-    console.error('Error fetching surveys:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching surveys:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 

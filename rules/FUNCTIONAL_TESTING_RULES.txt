@@ -1,0 +1,311 @@
+# FUNCTIONAL TESTING RULES - MANDATORY
+
+**Date:** 2025-01-19
+**Status:** ✅ **ACTIVE - MANDATORY**
+**Priority:** **HIGH - MUST FOLLOW**
+
+---
+
+## 🎯 CORE PRINCIPLE
+
+**NEVER create tests that only check code quality or structure.**
+
+**ALWAYS create functional tests that:**
+1. ✅ Inject real demo data into the database
+2. ✅ Make actual HTTP requests to API endpoints
+3. ✅ Verify actual results and responses
+4. ✅ Test different scenarios (success, error, edge cases)
+5. ✅ Clean up test data automatically
+
+---
+
+## 📋 MANDATORY TESTING REQUIREMENTS
+
+### **1. Test Data Seeding** ✅ **REQUIRED**
+
+**For EVERY new feature/API endpoint:**
+- ✅ Create test data seeder functions
+- ✅ Seed demo data before tests run
+- ✅ Support custom scenarios with overrides
+- ✅ Automatically clean up after tests
+
+**Example:**
+```typescript
+// ✅ GOOD - Seeds real data
+const testData = await seedTestScenario();
+const response = await makeApiRequest('/api/v1/leads', {
+  method: 'POST',
+  body: { firm: 'Test Firm', contactName: 'John Doe' }
+});
+expect(response.status).toBe(201);
+
+// ❌ BAD - Only mocks, no real data
+jest.mock('@/lib/supabaseClient');
+const mockData = { lead_id: 'fake-id' };
+expect(mockData.lead_id).toBe('fake-id');
+```
+
+---
+
+### **2. Real API Calls** ✅ **REQUIRED**
+
+**For EVERY API endpoint test:**
+- ✅ Make actual HTTP requests to running API
+- ✅ Use `makeApiRequest()` helper function
+- ✅ Verify actual HTTP status codes
+- ✅ Verify actual response data structure
+- ✅ Verify actual database changes
+
+**Example:**
+```typescript
+// ✅ GOOD - Real API call
+const response = await makeApiRequest('/api/v1/leads', {
+  method: 'GET',
+});
+const data = await response.json();
+expect(response.status).toBe(200);
+expect(Array.isArray(data.leads)).toBe(true);
+
+// ❌ BAD - Only mocks
+const mockResponse = { status: 200, data: [] };
+expect(mockResponse.status).toBe(200);
+```
+
+---
+
+### **3. Scenario Testing** ✅ **REQUIRED**
+
+**For EVERY feature, test:**
+- ✅ Success scenarios (valid data, correct flow)
+- ✅ Error scenarios (validation errors, 404s, etc.)
+- ✅ Edge cases (empty results, large limits, special chars)
+- ✅ Different data combinations
+
+**Required Scenarios:**
+1. **Success Cases:**
+   - Creating resources with valid data
+   - Reading resources with filters
+   - Updating resources
+   - Deleting resources
+
+2. **Error Cases:**
+   - Missing required fields → 400
+   - Invalid data formats → 400/422
+   - Non-existent resources → 404
+   - Unauthorized access → 401
+   - Forbidden access → 403
+
+3. **Edge Cases:**
+   - Empty results
+   - Large pagination limits
+   - Special characters in input
+   - Invalid parameters
+   - Concurrent requests
+
+---
+
+### **4. Data Verification** ✅ **REQUIRED**
+
+**For EVERY test:**
+- ✅ Verify actual database records created/updated
+- ✅ Verify actual response data matches expectations
+- ✅ Verify relationships between entities
+- ✅ Verify data integrity
+
+**Example:**
+```typescript
+// ✅ GOOD - Verifies actual data
+const response = await makeApiRequest('/api/v1/leads', {
+  method: 'POST',
+  body: { firm: 'Test Firm', contactName: 'John' }
+});
+const data = await response.json();
+expect(data.lead.firm_name).toBe('Test Firm');
+expect(data.lead.contact_name).toBe('John');
+
+// Verify in database
+const dbLead = await adminSupabase
+  .from('sales_leads')
+  .select('*')
+  .eq('lead_id', data.lead.lead_id)
+  .single();
+expect(dbLead.data.firm_name).toBe('Test Firm');
+
+// ❌ BAD - Only checks mock
+expect(mockLead.firm_name).toBe('Test Firm');
+```
+
+---
+
+### **5. Test Data Cleanup** ✅ **REQUIRED**
+
+**For EVERY test suite:**
+- ✅ Clean up all test data after tests complete
+- ✅ Use `afterAll` hooks for cleanup
+- ✅ Handle cleanup errors gracefully
+- ✅ Ensure no test data remains in database
+
+**Example:**
+```typescript
+// ✅ GOOD - Cleans up
+afterAll(async () => {
+  if (testData) {
+    await testData.cleanup();
+  }
+});
+
+// ❌ BAD - Leaves test data
+// No cleanup - test data remains in database
+```
+
+---
+
+## 🚫 FORBIDDEN PRACTICES
+
+### **NEVER:**
+- ❌ Create tests that only check code structure
+- ❌ Create tests that only use mocks without real data
+- ❌ Create tests that don't make actual API calls
+- ❌ Create tests that don't verify actual results
+- ❌ Create tests that don't clean up test data
+- ❌ Create tests that only check if code compiles
+
+### **ALWAYS:**
+- ✅ Use real database for testing
+- ✅ Make actual HTTP requests
+- ✅ Verify actual responses
+- ✅ Test with real data
+- ✅ Clean up after tests
+
+---
+
+## 📁 FILE STRUCTURE REQUIREMENTS
+
+### **For EVERY new API endpoint:**
+
+1. **Create Test Data Seeder:**
+   - Location: `tests/helpers/test-data-seeder.ts`
+   - Function: `seedTest[Resource]()`
+   - Function: `cleanupTestData()`
+
+2. **Create Functional Test File:**
+   - Location: `tests/api/v1/[endpoint]-functional.test.ts`
+   - Include: Success, error, and edge case scenarios
+   - Include: Data verification
+   - Include: Cleanup hooks
+
+3. **Update Test Runner:**
+   - Location: `scripts/run-functional-tests.js`
+   - Add new test file to runner
+
+---
+
+## ✅ VERIFICATION CHECKLIST
+
+**Before marking tests as complete, verify:**
+
+- [ ] Test data seeder created
+- [ ] Functional test file created
+- [ ] Tests make actual HTTP requests
+- [ ] Tests use real database data
+- [ ] Success scenarios tested
+- [ ] Error scenarios tested
+- [ ] Edge cases tested
+- [ ] Data verification included
+- [ ] Cleanup hooks added
+- [ ] Tests can run independently
+- [ ] Tests clean up after themselves
+
+---
+
+## 🎯 EXAMPLES
+
+### **✅ GOOD Example:**
+```typescript
+describe('Leads API - Functional Tests', () => {
+  let testData: Awaited<ReturnType<typeof seedTestScenario>>;
+
+  beforeAll(async () => {
+    testData = await seedTestScenario(); // Real data
+  });
+
+  afterAll(async () => {
+    await testData.cleanup(); // Cleanup
+  });
+
+  it('should create a new lead successfully', async () => {
+    const response = await makeApiRequest('/api/v1/leads', {
+      method: 'POST',
+      body: { firm: 'Test Firm', contactName: 'John' }
+    }); // Real API call
+
+    expect(response.status).toBe(201);
+    const data = await response.json();
+    expect(data.lead.firm_name).toBe('Test Firm'); // Verify result
+  });
+});
+```
+
+### **❌ BAD Example:**
+```typescript
+describe('Leads API', () => {
+  it('should create a lead', () => {
+    const mockData = { firm_name: 'Test Firm' }; // Mock only
+    expect(mockData.firm_name).toBe('Test Firm'); // No real test
+  });
+});
+```
+
+---
+
+## 📊 TESTING METRICS
+
+**For EVERY feature, track:**
+- Number of success scenarios tested
+- Number of error scenarios tested
+- Number of edge cases tested
+- Test data cleanup success rate
+- Test execution time
+
+---
+
+## 🔄 CONTINUOUS IMPROVEMENT
+
+**Regularly:**
+- Review test coverage
+- Add missing scenarios
+- Improve test data seeding
+- Optimize test execution
+- Enhance cleanup procedures
+
+---
+
+## 🚨 ENFORCEMENT
+
+**If tests don't follow these rules:**
+1. Tests will be rejected
+2. Feature will not be marked complete
+3. Must fix tests before proceeding
+
+**This is MANDATORY - no exceptions.**
+
+---
+
+**Last Updated:** 2025-01-19
+**Status:** ✅ **ACTIVE - MANDATORY**
+**Applies To:** All new features, API endpoints, and test files
+
+---
+
+## 📝 NOTES
+
+- This rule applies to ALL new test files
+- Existing test files should be migrated when updated
+- Code quality checks are still useful, but NOT sufficient
+- Functional tests with real data are REQUIRED
+- This ensures we test actual behavior, not just code structure
+
+---
+
+**Remember:** We test to verify the system works, not just that the code compiles.
+

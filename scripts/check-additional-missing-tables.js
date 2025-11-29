@@ -24,16 +24,16 @@ async function checkAdditionalMissingTables() {
       // From Phase 2 doc and other sources
       'tenant_user_roles',
       'tenant_user_permissions',
-      'report_templates',
-      'report_runs',
+      'system_report_templates',
+      'system_report_runs',
       'tenant_fsm_config',
       'tenant_api_keys',
-      'contact_tags',
-      'custom_field_values',
+      'core_contact_tags',
+      'config_custom_field_values',
       
       // Junction/relationship tables
       'subscription_plan_features', // Plan features junction
-      'role_permissions', // Junction for roles and permissions
+      'system_role_permissions', // Junction for roles and permissions
       'team_members', // Junction for organization teams
       'support_team_members', // Junction for support teams
       

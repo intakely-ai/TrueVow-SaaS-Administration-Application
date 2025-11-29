@@ -17,7 +17,7 @@ async function verifyTableNames() {
       { name: 'tenant_bar_associations', alternatives: ['core_bar_associations'] },
       { name: 'subscription_plan_features', alternatives: ['pricing_plan_features'] },
       { name: 'subscription_history', alternatives: ['pricing_subscription_history'] },
-      { name: 'usage_metrics', alternatives: ['usage_events', 'billing_usage_events'] },
+      { name: 'usage_metrics', alternatives: ['billing_usage_events', 'billing_usage_events'] },
       { name: 'system_notifications', alternatives: ['notifications', 'support_notifications', 'tenant_notifications'] },
     ]
     
@@ -43,13 +43,13 @@ async function verifyTableNames() {
     const trulyMissing = [
       'tenant_user_roles',
       'tenant_user_permissions',
-      'report_templates',
-      'report_runs',
+      'system_report_templates',
+      'system_report_runs',
       'tenant_fsm_config',
       'tenant_api_keys',
-      'contact_tags',
-      'custom_field_values',
-      'role_permissions',
+      'core_contact_tags',
+      'config_custom_field_values',
+      'system_role_permissions',
       'support_team_members',
       'analytics_reports',
       'analytics_report_schedules',

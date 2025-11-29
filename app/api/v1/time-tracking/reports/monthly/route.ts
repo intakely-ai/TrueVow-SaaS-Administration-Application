@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { getMonthlyTimesheet } from '@/lib/security/timeTracking/timesheet'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/time-tracking/reports/monthly
  * Get monthly time tracking report
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -24,36 +30,34 @@ export async function GET(request: NextRequest) {
       const today = new Date()
       const summary = await getMonthlyTimesheet(user.id, today.getMonth() + 1, today.getFullYear())
       if (!summary) {
-        return NextResponse.json({ error: 'Summary not found' }, { status: 404 })
+        throw ApiErrors.NOT_FOUND('Summary not found')
       }
-      return NextResponse.json({ summary })
+      return createSuccessResponse({ summary  })
     }
 
     if (month) {
       const [yearStr, monthStr] = month.split('-')
       const summary = await getMonthlyTimesheet(user.id, parseInt(monthStr), parseInt(yearStr))
       if (!summary) {
-        return NextResponse.json({ error: 'Summary not found' }, { status: 404 })
+        throw ApiErrors.NOT_FOUND('Summary not found')
       }
-      return NextResponse.json({ summary })
+      return createSuccessResponse({ summary  })
     }
 
     if (year) {
       const today = new Date()
       const summary = await getMonthlyTimesheet(user.id, today.getMonth() + 1, parseInt(year))
       if (!summary) {
-        return NextResponse.json({ error: 'Summary not found' }, { status: 404 })
+        throw ApiErrors.NOT_FOUND('Summary not found')
       }
-      return NextResponse.json({ summary })
+      return createSuccessResponse({ summary  })
     }
 
-    return NextResponse.json({ error: 'Invalid parameters' }, { status: 400 })
+    throw ApiErrors.BAD_REQUEST('Invalid parameters')
   } catch (error: any) {
-    console.error('Error getting monthly report:', error)
-    return NextResponse.json(
-      { error: 'Failed to get monthly report', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting monthly report:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

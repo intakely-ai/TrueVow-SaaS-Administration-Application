@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { createOutcome, getUserOutcomes, getAtRiskOutcomes } from '@/lib/security/timeTracking/outcomeTracking'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/time-tracking/outcomes
  * Get all outcomes for the current user
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -27,27 +33,26 @@ export async function GET(request: NextRequest) {
       outcomes = await getUserOutcomes(user.id, status || undefined, priority || undefined)
     }
 
-    return NextResponse.json({ outcomes })
+    return createSuccessResponse({ outcomes  })
   } catch (error: any) {
-    console.error('Error getting outcomes:', error)
-    return NextResponse.json(
-      { error: 'Failed to get outcomes', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting outcomes:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/time-tracking/outcomes
  * Create a new outcome to track
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -67,10 +72,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!outcomeType || !outcomeTitle || !windowStartDate || !windowEndDate) {
-      return NextResponse.json(
-        { error: 'Missing required fields: outcomeType, outcomeTitle, windowStartDate, windowEndDate' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: outcomeType, outcomeTitle, windowStartDate, windowEndDate')
     }
 
     const outcome = await createOutcome(user.id, {
@@ -89,16 +91,14 @@ export async function POST(request: NextRequest) {
     })
 
     if (!outcome) {
-      return NextResponse.json({ error: 'Failed to create outcome' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({ outcome }, { status: 201 })
+    return createSuccessResponse({ outcome  }, 201)
   } catch (error: any) {
-    console.error('Error creating outcome:', error)
-    return NextResponse.json(
-      { error: 'Failed to create outcome', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error creating outcome:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

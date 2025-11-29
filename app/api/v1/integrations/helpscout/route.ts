@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/integrations/helpscout
  * Get HelpScout integration configuration
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -27,51 +33,48 @@ export async function GET(request: NextRequest) {
       .single()
 
     if (error && error.code !== 'PGRST116') {
-      console.error('Error fetching HelpScout integration:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching HelpScout integration:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     if (!helpscoutIntegration) {
-      return NextResponse.json({
-        status: 'not_configured',
+      return createSuccessResponse({ status: 'not_configured',
         isEnabled: false,
-      })
+       })
     }
 
-    return NextResponse.json({
-      status: helpscoutIntegration.is_enabled ? 'configured' : 'not_configured',
+    return createSuccessResponse({ status: helpscoutIntegration.is_enabled ? 'configured' : 'not_configured',
       isEnabled: helpscoutIntegration.is_enabled,
       appId: helpscoutIntegration.configuration?.app_id || null,
       apiKey: helpscoutIntegration.api_key_encrypted ? '***' : null,
       lastSyncAt: helpscoutIntegration.last_sync_at,
       syncStatus: helpscoutIntegration.sync_status,
       errorMessage: helpscoutIntegration.error_message,
-    })
+     })
   } catch (error: any) {
-    console.error('Error fetching HelpScout integration:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching HelpScout integration:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/integrations/helpscout
  * Save HelpScout integration configuration
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { tenant_id, app_id, api_key, is_enabled } = body
 
     if (!tenant_id || !app_id || !api_key) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, app_id, api_key' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, app_id, api_key')
     }
 
     // Upsert HelpScout integration
@@ -97,33 +100,35 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error saving HelpScout integration:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error saving HelpScout integration:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ integration, success: true })
+    return createSuccessResponse({ integration, success: true  })
   } catch (error: any) {
-    console.error('Error saving HelpScout integration:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error saving HelpScout integration:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/integrations/helpscout/sync
  * Sync HelpScout tickets/conversations
  */
-export async function PUT(request: NextRequest) {
-  try {
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
     const { tenant_id } = body
 
     if (!tenant_id) {
-      return NextResponse.json({ error: 'Missing required field: tenant_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing required field: tenant_id')
     }
 
     // Get HelpScout configuration
@@ -136,7 +141,7 @@ export async function PUT(request: NextRequest) {
       .single()
 
     if (fetchError || !integration || !integration.is_enabled) {
-      return NextResponse.json({ error: 'HelpScout integration not configured or enabled' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('HelpScout integration not configured or enabled')
     }
 
     // TODO: Implement actual HelpScout API sync
@@ -158,14 +163,14 @@ export async function PUT(request: NextRequest) {
       })
       .eq('integration_id', integration.integration_id)
 
-    return NextResponse.json({
-      success: syncStatus === 'success',
+    return createSuccessResponse({ success: syncStatus === 'success',
       syncedCount,
       lastSyncAt: new Date().toISOString(),
-    })
+     })
   } catch (error: any) {
-    console.error('Error syncing HelpScout:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error syncing HelpScout:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

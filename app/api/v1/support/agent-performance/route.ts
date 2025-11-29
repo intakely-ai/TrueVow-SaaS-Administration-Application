@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/support/agent-performance
  * Get agent performance metrics
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_REPORTS)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to view agent performance' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to view agent performance')
     }
 
     const { searchParams } = new URL(request.url)
@@ -63,8 +69,8 @@ export async function GET(request: NextRequest) {
     const { data: metrics, error } = await query
 
     if (error) {
-      console.error('Error fetching agent performance:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching agent performance:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Format metrics
@@ -99,38 +105,37 @@ export async function GET(request: NextRequest) {
       calculatedAt: metric.calculated_at,
     }))
 
-    return NextResponse.json({ metrics: formattedMetrics })
+    return createSuccessResponse({ metrics: formattedMetrics  })
   } catch (error: any) {
-    console.error('Error in agent performance:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in agent performance:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/support/agent-performance/calculate
  * Trigger calculation of agent performance metrics
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasManagePermission = await hasPermission(user.id, Permissions.MANAGE_SETTINGS)
     if (!hasManagePermission) {
-      return NextResponse.json({ error: 'Forbidden: No permission to calculate metrics' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden: No permission to calculate metrics')
     }
 
     const body = await request.json()
     const { agent_id, period_start, period_end, period_type } = body
 
     if (!agent_id || !period_start || !period_end || !period_type) {
-      return NextResponse.json(
-        { error: 'Missing required fields: agent_id, period_start, period_end, period_type' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: agent_id, period_start, period_end, period_type')
     }
 
     // Call the database function to calculate metrics
@@ -142,14 +147,15 @@ export async function POST(request: NextRequest) {
     })
 
     if (error) {
-      console.error('Error calculating agent performance:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error calculating agent performance:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ success: true, metric_id: data })
+    return createSuccessResponse({ success: true, metric_id: data  })
   } catch (error: any) {
-    console.error('Error in calculate agent performance:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in calculate agent performance:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

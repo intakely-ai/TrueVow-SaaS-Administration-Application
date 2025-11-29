@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
 
 /**
  * GET /api/v1/tenants/{tenant_id}/config
@@ -11,7 +13,8 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * 
  * Authentication: Bearer {tenant_api_key} (to be implemented)
  */
-export async function GET(
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { tenant_id: string } }
 ) {
@@ -155,7 +158,7 @@ export async function GET(
 
     return NextResponse.json(config)
   } catch (error: any) {
-    console.error('Error fetching tenant config:', error)
+    logger.error('Error fetching tenant config:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

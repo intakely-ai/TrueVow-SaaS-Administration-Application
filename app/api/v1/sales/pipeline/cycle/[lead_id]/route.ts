@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/pipeline/cycle/[lead_id]
@@ -37,7 +38,7 @@ export async function GET(
       .single()
 
     if (cycleError && cycleError.code !== 'PGRST116') {
-      console.error('Error fetching cycle tracking:', cycleError)
+      logger.error('Error fetching cycle tracking:', cycleError)
       return NextResponse.json({ error: cycleError.message }, { status: 500 })
     }
 
@@ -71,7 +72,7 @@ export async function GET(
 
     return NextResponse.json({ cycle: cycle || null })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/pipeline/cycle/[lead_id]:', error)
+    logger.error('Error in GET /api/v1/sales/pipeline/cycle/[lead_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

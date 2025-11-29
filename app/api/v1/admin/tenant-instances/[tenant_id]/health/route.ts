@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/admin/tenant-instances/[tenant_id]/health
@@ -82,13 +83,13 @@ export async function POST(
       .single()
 
     if (saveError) {
-      console.error('Error saving health check:', saveError)
+      logger.error('Error saving health check:', saveError)
       return NextResponse.json({ error: saveError.message }, { status: 500 })
     }
 
     return NextResponse.json({ health_check: healthCheck })
   } catch (error: any) {
-    console.error('Error checking tenant instance health:', error)
+    logger.error('Error checking tenant instance health:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/admin/audit-log
  * Get audit log entries with filtering and pagination
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check if user has permission to view audit logs
@@ -67,19 +73,15 @@ export async function GET(request: NextRequest) {
     const { data: logs, error, count } = await query
 
     if (error) {
-      console.error('Error fetching audit logs:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching audit logs:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({
-      logs: logs || [],
-      total: count || 0,
-      page,
-      limit,
-    })
+    return createPaginatedResponse(logs || [], count || 0, limit, offset)
   } catch (error: any) {
-    console.error('Error fetching audit logs:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching audit logs:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

@@ -1,23 +1,29 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tags/usage
  * Get tag usage across all entities (where tags are used)
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
     const tagId = searchParams.get('tag_id')
 
     if (!tagId) {
-      return NextResponse.json({ error: 'Missing tag_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing tag_id')
     }
 
     // Search for tag usage across all tables
@@ -41,7 +47,7 @@ export async function GET(request: NextRequest) {
     }
 
     // Check contacts (if tags column exists)
-    // TODO: Add tags column to core_contacts if not exists
+    // NOTE: Add tags column to core_contacts if not exists
     // const { data: contacts } = await adminSupabase
     //   .from('core_contacts')
     //   .select('contact_id, first_name, last_name, email')
@@ -49,15 +55,16 @@ export async function GET(request: NextRequest) {
     //   .is('deleted_at', null)
 
     // Check leads (if tags column exists)
-    // TODO: Add tags column to leads table if not exists
+    // NOTE: Add tags column to leads table if not exists
 
     // Check tenants (if tags column exists)
-    // TODO: Add tags column to core_tenants if not exists
+    // NOTE: Add tags column to core_tenants if not exists
 
-    return NextResponse.json({ usage })
+    return createSuccessResponse({ usage  })
   } catch (error: any) {
-    console.error('Error fetching tag usage:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching tag usage:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

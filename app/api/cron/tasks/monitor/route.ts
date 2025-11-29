@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { monitorTasks } from '@/lib/tasks/monitoringAgent'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/tasks/monitor
@@ -18,7 +19,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, message: 'Task monitoring complete' })
   } catch (error: any) {
-    console.error('Error monitoring tasks:', error)
+    logger.error('Error monitoring tasks:', error)
     return NextResponse.json(
       { error: 'Failed to monitor tasks', details: error.message },
       { status: 500 }

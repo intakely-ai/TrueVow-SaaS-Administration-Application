@@ -168,7 +168,7 @@ async function analyzeTenantSchema() {
             const hasLeadId = schemaAnalysis.tables.leads.columnNames.includes('lead_id');
             if (!hasLeadId) {
                 schemaAnalysis.issues.push({
-                    table: 'leads',
+                    table: 'sales_leads',
                     issue: 'Missing lead_id column',
                     severity: 'high',
                     suggestion: 'Table might use different primary key column name'
@@ -235,7 +235,7 @@ async function analyzeTenantSchema() {
 
         // Print table structure for key tables
         console.log(`${colors.cyan}Key tables structure:${colors.reset}\n`);
-        const keyTables = ['leads', 'contacts', 'tenants', 'user_roles', 'practice_areas', 'lead_sources'];
+        const keyTables = ['sales_leads', 'core_contacts', 'core_tenants', 'core_user_roles', 'practice_areas', 'lead_sources'];
         for (const tableName of keyTables) {
             if (schemaAnalysis.tables[tableName]) {
                 const table = schemaAnalysis.tables[tableName];

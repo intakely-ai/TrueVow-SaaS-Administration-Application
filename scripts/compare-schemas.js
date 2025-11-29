@@ -75,7 +75,7 @@ const TABLE_MAPPINGS = {
   'config_tenant_settings': 'tenant_settings',
   'audit_log': 'system_audit_log',
   'notifications': 'system_notifications',
-  'usage_events': 'usage_metrics'
+  'billing_usage_events': 'usage_metrics'
 };
 
 async function compareSchemas() {

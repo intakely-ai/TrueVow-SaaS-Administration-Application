@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * GET /api/v1/sales/provisioning/status/[tenant_id]
@@ -35,7 +36,7 @@ export async function GET(
       .single()
 
     if (executionError && executionError.code !== 'PGRST116') {
-      console.error('Error fetching provisioning execution:', executionError)
+      logger.error('Error fetching provisioning execution:', executionError)
       return NextResponse.json({ error: executionError.message }, { status: 500 })
     }
 
@@ -47,7 +48,7 @@ export async function GET(
       .order('created_at', { ascending: false })
 
     if (containersError) {
-      console.error('Error fetching containers:', containersError)
+      logger.error('Error fetching containers:', containersError)
       return NextResponse.json({ error: containersError.message }, { status: 500 })
     }
 
@@ -59,7 +60,7 @@ export async function GET(
       .order('created_at', { ascending: false })
 
     if (tasksError) {
-      console.error('Error fetching implementation tasks:', tasksError)
+      logger.error('Error fetching implementation tasks:', tasksError)
       return NextResponse.json({ error: tasksError.message }, { status: 500 })
     }
 
@@ -69,7 +70,7 @@ export async function GET(
       tasks: tasks || []
     })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/sales/provisioning/status/[tenant_id]:', error)
+    logger.error('Error in GET /api/v1/sales/provisioning/status/[tenant_id]:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

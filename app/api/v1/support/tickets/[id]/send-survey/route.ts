@@ -3,6 +3,9 @@ import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { sendEmail } from '@/lib/email/sender'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/tickets/[id]/send-survey
@@ -88,7 +91,7 @@ export async function POST(
       .single()
 
     if (surveyError) {
-      console.error('Error creating survey record:', surveyError)
+      logger.error('Error creating survey record:', surveyError)
       return NextResponse.json({ error: surveyError.message }, { status: 500 })
     }
 
@@ -117,7 +120,7 @@ export async function POST(
         from: process.env.SUPPORT_EMAIL || 'support@truevow.com',
       })
     } catch (emailError) {
-      console.error('Error sending survey email:', emailError)
+      logger.error('Error sending survey email:', emailError)
       // Don't fail the request, survey record is created
     }
 
@@ -127,7 +130,7 @@ export async function POST(
       survey_url: surveyUrl,
     })
   } catch (error: any) {
-    console.error('Error sending survey:', error)
+    logger.error('Error sending survey:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

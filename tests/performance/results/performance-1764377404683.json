@@ -1,0 +1,65 @@
+{
+  "timestamp": "2025-11-29T00:50:04.372Z",
+  "baseUrl": "http://localhost:3000",
+  "tests": [
+    {
+      "name": "GET /api/v1/tenants",
+      "url": "http://localhost:3000/api/v1/tenants?limit=10&offset=0",
+      "method": "GET",
+      "success": false,
+      "statusCode": null,
+      "responseTime": 253,
+      "error": "fetch failed",
+      "timestamp": "2025-11-29T00:50:04.629Z"
+    },
+    {
+      "name": "GET /api/v1/leads",
+      "url": "http://localhost:3000/api/v1/leads?limit=10&offset=0",
+      "method": "GET",
+      "success": false,
+      "statusCode": null,
+      "responseTime": 12,
+      "error": "fetch failed",
+      "timestamp": "2025-11-29T00:50:04.642Z"
+    },
+    {
+      "name": "GET /api/v1/tasks",
+      "url": "http://localhost:3000/api/v1/tasks",
+      "method": "GET",
+      "success": false,
+      "statusCode": null,
+      "responseTime": 12,
+      "error": "fetch failed",
+      "timestamp": "2025-11-29T00:50:04.656Z"
+    },
+    {
+      "name": "GET /api/v1/support/tickets",
+      "url": "http://localhost:3000/api/v1/support/tickets?limit=10",
+      "method": "GET",
+      "success": false,
+      "statusCode": null,
+      "responseTime": 11,
+      "error": "fetch failed",
+      "timestamp": "2025-11-29T00:50:04.669Z"
+    },
+    {
+      "name": "GET /api/v1/billing/invoices",
+      "url": "http://localhost:3000/api/v1/billing/invoices?limit=10",
+      "method": "GET",
+      "success": false,
+      "statusCode": null,
+      "responseTime": 13,
+      "error": "fetch failed",
+      "timestamp": "2025-11-29T00:50:04.682Z"
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "successful": 0,
+    "failed": 5,
+    "successRate": "0.0%",
+    "avgResponseTime": "0.00ms",
+    "maxResponseTime": "0ms",
+    "minResponseTime": "0ms"
+  }
+}

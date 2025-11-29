@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // POST /api/v1/team-chat/channels/[channel_id]/messages/[message_id]/pin - Pin/unpin message
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string; message_id: string } }
 ) {
@@ -10,7 +19,10 @@ export async function POST(
     const body = await request.json()
     const { pin = true } = body
 
-    // TODO: Get current user from session
+    const user = await getCurrentUser()
+    if (!user) {
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
+    }
     const userId = '00000000-0000-0000-0000-000000000000' // Placeholder
 
     const { data: message, error } = await adminSupabase
@@ -28,7 +40,7 @@ export async function POST(
 
     return NextResponse.json({ message })
   } catch (error: any) {
-    console.error('Error pinning message:', error)
+    logger.error('Error pinning message:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

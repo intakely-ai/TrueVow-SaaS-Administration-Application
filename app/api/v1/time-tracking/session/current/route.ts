@@ -1,18 +1,24 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { createServerClient } from '@/lib/supabaseServer'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/time-tracking/session/current
  * Get current active session
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const supabase = createServerClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data: session, error } = await adminSupabase
@@ -25,20 +31,18 @@ export async function GET(request: NextRequest) {
       .single()
 
     if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
-      return NextResponse.json({ error: 'Failed to get session' }, { status: 500 })
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
     if (!session) {
-      return NextResponse.json({ session: null })
+      return createSuccessResponse({ session: null  })
     }
 
-    return NextResponse.json({ session })
+    return createSuccessResponse({ session  })
   } catch (error: any) {
-    console.error('Error getting current session:', error)
-    return NextResponse.json(
-      { error: 'Failed to get session', details: error.message },
-      { status: 500 }
-    )
+    logger.error('Error getting current session:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

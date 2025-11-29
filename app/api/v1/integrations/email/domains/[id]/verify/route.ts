@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/integrations/email/domains/[id]/verify
@@ -59,7 +60,7 @@ export async function POST(
       dns_records: dnsRecords,
     })
   } catch (error: any) {
-    console.error('Error verifying domain:', error)
+    logger.error('Error verifying domain:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

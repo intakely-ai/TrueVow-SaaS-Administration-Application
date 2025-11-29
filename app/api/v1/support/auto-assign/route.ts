@@ -1,17 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/support/auto-assign
  * Auto-assign ticket based on rules
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body = await request.json()
     const { ticket_id, rule_type } = body
 
     if (!ticket_id) {
-      return NextResponse.json({ error: 'Missing ticket_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing ticket_id')
     }
 
     // Get ticket
@@ -23,7 +29,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (ticketError || !ticket) {
-      return NextResponse.json({ error: 'Ticket not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Ticket not found')
     }
 
     let assignedTo: string | null = null
@@ -112,13 +118,13 @@ export async function POST(request: NextRequest) {
         })
     }
 
-    return NextResponse.json({
-      success: true,
+    return createSuccessResponse({ success: true,
       assigned_to: assignedTo,
-    })
+     })
   } catch (error: any) {
-    console.error('Error auto-assigning ticket:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error auto-assigning ticket:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

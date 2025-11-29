@@ -1,26 +1,33 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/[tenant_id]/recording-config
  * Get recording configuration for a tenant
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasViewPermission = await hasPermission(user.id, Permissions.VIEW_TENANTS)
     if (!hasViewPermission) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden')
     }
 
     const { tenant_id } = params
@@ -35,8 +42,7 @@ export async function GET(
     if (error) {
       if (error.code === 'PGRST116') {
         // No config exists, return default
-        return NextResponse.json({
-          tenant_id,
+        return createSuccessResponse({ tenant_id,
           recording_enabled: false,
           consent_provided: false,
           record_phone_calls: true,
@@ -45,16 +51,16 @@ export async function GET(
           record_chat_conversations: true,
           retention_days: 7,
           grace_period_hours: 48,
-        })
+         })
       }
-      console.error('Error fetching recording config:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching recording config:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     return NextResponse.json(config)
   } catch (error: any) {
-    console.error('Error fetching recording config:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching recording config:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -62,20 +68,22 @@ export async function GET(
  * PUT /api/v1/tenants/[tenant_id]/recording-config
  * Update recording configuration for a tenant
  */
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     // Check permission
     const hasEditPermission = await hasPermission(user.id, Permissions.EDIT_TENANTS)
     if (!hasEditPermission) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
+      return ApiErrors.FORBIDDEN('Forbidden')
     }
 
     const { tenant_id } = params
@@ -83,17 +91,11 @@ export async function PUT(
 
     // Validate required fields if enabling recording
     if (body.recording_enabled && !body.consent_provided) {
-      return NextResponse.json(
-        { error: 'Written consent is required before enabling recording' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Written consent is required before enabling recording')
     }
 
     if (body.recording_enabled && !body.consent_document_url) {
-      return NextResponse.json(
-        { error: 'Consent document URL is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Consent document URL is required')
     }
 
     // Prepare update data
@@ -131,8 +133,8 @@ export async function PUT(
         .single()
 
       if (error) {
-        console.error('Error updating recording config:', error)
-        return NextResponse.json({ error: error.message }, { status: 500 })
+        logger.error('Error updating recording config:', error)
+        throw ApiErrors.DATABASE_ERROR('Database error', error)
       }
       result = data
     } else {
@@ -145,16 +147,16 @@ export async function PUT(
         .single()
 
       if (error) {
-        console.error('Error creating recording config:', error)
-        return NextResponse.json({ error: error.message }, { status: 500 })
+        logger.error('Error creating recording config:', error)
+        throw ApiErrors.DATABASE_ERROR('Database error', error)
       }
       result = data
     }
 
     return NextResponse.json(result)
   } catch (error: any) {
-    console.error('Error updating recording config:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating recording config:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
 import { sendEmail } from '@/lib/email/sender'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/sla/escalate
@@ -194,7 +197,7 @@ export async function POST(request: NextRequest) {
       assigned_team: escalateToTeamId,
     })
   } catch (error: any) {
-    console.error('Error escalating ticket:', error)
+    logger.error('Error escalating ticket:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

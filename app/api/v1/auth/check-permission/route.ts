@@ -1,6 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * Role-based permission mapping
@@ -49,8 +54,9 @@ const ROLE_PERMISSIONS: Record<string, string[]> = {
  * GET /api/v1/auth/check-permission
  * Check if current user has a specific permission
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     
     if (!user) {
@@ -61,7 +67,7 @@ export async function GET(request: NextRequest) {
     const permission = searchParams.get('permission')
 
     if (!permission) {
-      return NextResponse.json({ error: 'Permission parameter required' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Permission parameter required')
     }
 
     // Get user role from database
@@ -77,14 +83,14 @@ export async function GET(request: NextRequest) {
     const rolePermissions = ROLE_PERMISSIONS[userRole] || []
     const hasPermission = rolePermissions.includes(permission) || userRole === 'admin'
 
-    return NextResponse.json({
-      hasPermission,
+    return createSuccessResponse({ hasPermission,
       role: userRole,
       permission,
-    })
+     })
   } catch (error: any) {
-    console.error('Error checking permission:', error)
+    logger.error('Error checking permission:', error)
     return NextResponse.json({ hasPermission: false, error: 'Internal server error' }, { status: 500 })
   }
-}
+  })
+)
 

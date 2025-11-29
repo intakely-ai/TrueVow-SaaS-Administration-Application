@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/integrations/crm/sync-booking
@@ -49,7 +52,7 @@ export async function POST(request: NextRequest) {
 
     if (crmError || !crmIntegration) {
       // No CRM integration configured
-      console.log(`No CRM integration for tenant ${tenant_id}`)
+      logger.log(`No CRM integration for tenant ${tenant_id}`)
       return NextResponse.json({ 
         success: true, 
         message: 'No CRM integration configured',
@@ -120,7 +123,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(syncResult)
   } catch (error: any) {
-    console.error('Error syncing booking to CRM:', error)
+    logger.error('Error syncing booking to CRM:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -142,7 +145,7 @@ async function syncBookingToClio(integration: any, bookingData: any, action: str
       crm_event_id: result.event_id 
     }
   } catch (error: any) {
-    console.error('Error syncing booking to Clio:', error)
+    logger.error('Error syncing booking to Clio:', error)
     return { success: false, provider: 'clio', action, error: error.message }
   }
 }
@@ -163,7 +166,7 @@ async function syncBookingToMyCase(integration: any, bookingData: any, action: s
       crm_event_id: result.event_id 
     }
   } catch (error: any) {
-    console.error('Error syncing booking to MyCase:', error)
+    logger.error('Error syncing booking to MyCase:', error)
     return { success: false, provider: 'mycase', action, error: error.message }
   }
 }
@@ -185,7 +188,7 @@ async function syncBookingToCasepeer(integration: any, bookingData: any, action:
       crm_event_id: result.event_id 
     }
   } catch (error: any) {
-    console.error('Error syncing booking to CASEpeer:', error)
+    logger.error('Error syncing booking to CASEpeer:', error)
     return { success: false, provider: 'casepeer', action, error: error.message }
   }
 }
@@ -207,7 +210,7 @@ async function syncBookingToCloudLex(integration: any, bookingData: any, action:
       crm_event_id: result.event_id 
     }
   } catch (error: any) {
-    console.error('Error syncing booking to CloudLex:', error)
+    logger.error('Error syncing booking to CloudLex:', error)
     return { success: false, provider: 'cloudlex', action, error: error.message }
   }
 }
@@ -229,7 +232,7 @@ async function syncBookingToFilevine(integration: any, bookingData: any, action:
       crm_event_id: result.event_id 
     }
   } catch (error: any) {
-    console.error('Error syncing booking to Filevine:', error)
+    logger.error('Error syncing booking to Filevine:', error)
     return { success: false, provider: 'filevine', action, error: error.message }
   }
 }

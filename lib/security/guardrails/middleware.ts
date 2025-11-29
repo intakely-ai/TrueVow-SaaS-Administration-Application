@@ -14,6 +14,8 @@ import { validateURL } from './urlSecurity'
 import { checkRateLimit } from './rateLimiting'
 import { calculateThreatScore, detectAnomalies } from '../monitoring/threatDetection'
 import { checkAndAlertThreatScore, checkAndAlertAnomalies, alertRateLimitViolation } from '../monitoring/alerting'
+import { processThreatRemediation } from '../remediation/automatedActions'
+import { getDeterministicAgent } from '../response/deterministicAgent'
 import { adminSupabase } from '@/lib/supabaseClient'
 
 export interface GuardrailResult {
@@ -91,6 +93,33 @@ export async function applyGuardrails(
     const violationCount = await getRecentViolationCount(context.userId, context.endpoint)
     await alertRateLimitViolation(context.userId, context.tenantId, context.endpoint, violationCount)
 
+    // Check deterministic agent for immediate response to rate limit violations
+    const deterministicAgent = getDeterministicAgent()
+    const agentResponse = await deterministicAgent.evaluateAndRespond({
+      userId: context.userId,
+      tenantId: context.tenantId,
+      ipAddress,
+      endpoint: context.endpoint,
+      threatType: 'rate_limit',
+      threatLevel: 'high',
+      threatDetails: {
+        limit: rateLimitCheck.limit,
+        remaining: rateLimitCheck.remaining,
+        violationCount
+      },
+      inputText: input.substring(0, 1000), // First 1000 chars for pattern matching
+      requestHeaders: Object.fromEntries(request?.headers.entries() || [])
+    })
+
+    if (agentResponse.blocked) {
+      return {
+        blocked: true,
+        reason: agentResponse.reason || 'rate_limit_exceeded',
+        errors: [`Rate limit exceeded and immediate action taken: ${agentResponse.reason}`],
+        warnings: []
+      }
+    }
+
     return {
       blocked: true,
       reason: 'rate_limit_exceeded',
@@ -125,6 +154,33 @@ export async function applyGuardrails(
   if (checkSQLInjection) {
     const sqlCheck = detectSQLInjection(input)
     if (sqlCheck.threat && blockOnThreat) {
+      // DETERMINISTIC AGENT: Immediate response to SQL injection
+      const deterministicAgent = getDeterministicAgent()
+      const agentResponse = await deterministicAgent.evaluateAndRespond({
+        userId: context.userId,
+        tenantId: context.tenantId,
+        ipAddress,
+        endpoint: context.endpoint,
+        threatType: 'sql_injection',
+        threatLevel: sqlCheck.threatLevel,
+        threatDetails: {
+          threats: sqlCheck.threats,
+          input: input.substring(0, 500)
+        },
+        inputText: input,
+        requestHeaders: Object.fromEntries(request?.headers.entries() || [])
+      })
+
+      // If agent blocked, return immediately (no further processing)
+      if (agentResponse.blocked) {
+        return {
+          blocked: true,
+          reason: agentResponse.reason || 'sql_injection',
+          threats: sqlCheck.threats,
+          errors: [`SQL injection detected and blocked: ${agentResponse.reason}`]
+        }
+      }
+
       await logThreatEvent({
         userId: context.userId,
         tenantId: context.tenantId,
@@ -261,13 +317,48 @@ export async function applyGuardrails(
   })
 
   if (sanitizationResult.threats.length > 0 && blockOnThreat) {
-    // Log threat event
+    // DETERMINISTIC AGENT: Immediate response to prompt injection
+    const deterministicAgent = getDeterministicAgent()
+    const threatLevel = sanitizationResult.threats[0]?.threatLevel || 'medium'
+    const agentResponse = await deterministicAgent.evaluateAndRespond({
+      userId: context.userId,
+      tenantId: context.tenantId,
+      ipAddress,
+      endpoint: context.endpoint,
+      threatType: 'prompt_injection',
+      threatLevel: threatLevel as 'low' | 'medium' | 'high' | 'critical',
+      threatDetails: {
+        threats: sanitizationResult.threats,
+        input: input.substring(0, 500)
+      },
+      inputText: input,
+      requestHeaders: Object.fromEntries(request?.headers.entries() || [])
+    })
+
+    // If agent blocked, return immediately (no further processing)
+    if (agentResponse.blocked) {
+      // Log input if needed
+      let inputLogId: string | undefined
+      if (logInput) {
+        inputLogId = await logInput(input, sanitizationResult, context, startTime, rateLimitCheck)
+      }
+
+      return {
+        blocked: true,
+        reason: agentResponse.reason || 'prompt_injection',
+        threats: sanitizationResult.threats,
+        errors: [`Prompt injection detected and blocked: ${agentResponse.reason}`],
+        inputLogId
+      }
+    }
+
+    // Log threat event (agent didn't block, but threat detected)
     await logThreatEvent({
       userId: context.userId,
       tenantId: context.tenantId,
       endpoint: context.endpoint,
       threatType: 'prompt_injection',
-      threatLevel: sanitizationResult.threats[0]?.threatLevel || 'medium',
+      threatLevel: threatLevel,
       threatDetails: {
         threats: sanitizationResult.threats,
         input: input.substring(0, 500) // Log first 500 chars
@@ -517,9 +608,9 @@ async function logThreatEvent(event: {
   actionTaken: string
   inputLogId?: string
   outputLogId?: string
-}): Promise<void> {
+}): Promise<string | null> {
   try {
-    await adminSupabase
+    const { data, error } = await adminSupabase
       .from('security_llm_threat_events')
       .insert({
         user_id: event.userId,
@@ -534,8 +625,28 @@ async function logThreatEvent(event: {
         action_taken: event.actionTaken,
         alert_sent: false
       })
+      .select('event_id')
+      .single()
+
+    if (error) {
+      console.error('Error logging threat event:', error)
+      return null
+    }
+
+    const eventId = data?.event_id
+
+    // Trigger automated remediation asynchronously (don't block)
+    if (eventId && event.blocked) {
+      // Process remediation in background
+      processThreatRemediation(eventId).catch(error => {
+        console.error('Error processing automated remediation:', error)
+      })
+    }
+
+    return eventId || null
   } catch (error) {
     console.error('Error logging threat event:', error)
+    return null
   }
 }
 

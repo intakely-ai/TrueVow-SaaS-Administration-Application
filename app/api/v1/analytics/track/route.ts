@@ -1,5 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/analytics/track
@@ -11,8 +16,9 @@ import { adminSupabase } from '@/lib/supabaseClient'
  * - Button clicks
  * - Conversion events
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const body = await request.json()
     const {
       event_type,
@@ -25,10 +31,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!event_type || !event_name) {
-      return NextResponse.json(
-        { error: 'Missing required fields: event_type, event_name' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: event_type, event_name')
     }
 
     // Store in database for custom analytics
@@ -43,18 +46,16 @@ export async function POST(request: NextRequest) {
     })
 
     if (error) {
-      console.error('Error tracking analytics event:', error)
+      logger.error('Error tracking analytics event:', error)
       // Don't fail the request if analytics tracking fails
-      return NextResponse.json({ success: true, warning: 'Analytics tracking failed' })
+      return createSuccessResponse({ success: true, warning: 'Analytics tracking failed'  })
     }
 
-    return NextResponse.json({ success: true })
+    return createSuccessResponse({ success: true  })
   } catch (error: any) {
-    console.error('Error in analytics tracking:', error)
-    return NextResponse.json(
-      { error: error.message || 'Internal server error' },
-      { status: 500 }
-    )
+    logger.error('Error in analytics tracking:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

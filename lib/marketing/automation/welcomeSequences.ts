@@ -116,7 +116,7 @@ async function executeSequenceStep(
   try {
     // Get lead data
     const { data: lead } = await adminSupabase
-      .from('leads')
+      .from('sales_leads')
       .select('*')
       .eq('lead_id', leadId)
       .single()

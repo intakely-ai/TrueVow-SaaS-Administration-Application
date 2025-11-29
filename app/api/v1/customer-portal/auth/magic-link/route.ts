@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { sendEmail } from '@/lib/email/sender'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/customer-portal/auth/magic-link
@@ -54,7 +57,7 @@ export async function POST(request: NextRequest) {
     })
 
     if (tokenError || !tokenResult) {
-      console.error('Error generating token:', tokenError)
+      logger.error('Error generating token:', tokenError)
       return NextResponse.json({ error: 'Failed to generate access token' }, { status: 500 })
     }
 
@@ -79,7 +82,7 @@ export async function POST(request: NextRequest) {
         from: process.env.SUPPORT_EMAIL || 'support@truevow.com',
       })
     } catch (emailError) {
-      console.error('Error sending magic link email:', emailError)
+      logger.error('Error sending magic link email:', emailError)
       // Don't fail the request, token is still generated
     }
 
@@ -89,7 +92,7 @@ export async function POST(request: NextRequest) {
       expires_in_hours,
     })
   } catch (error: any) {
-    console.error('Error generating magic link:', error)
+    logger.error('Error generating magic link:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

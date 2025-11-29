@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * POST /api/v1/billing/settlement-contributions
  * Submit settlement data contribution for Founding Member eligibility
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -25,10 +31,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!tenant_id || !settlement_amount || !settlement_date) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, settlement_amount, settlement_date' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, settlement_amount, settlement_date')
     }
 
     const { data, error } = await adminSupabase
@@ -48,8 +51,8 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating settlement contribution:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating settlement contribution:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     // Update founding member status if applicable
@@ -70,22 +73,24 @@ export async function POST(request: NextRequest) {
         .eq('founding_member_id', foundingMember.founding_member_id)
     }
 
-    return NextResponse.json({ contribution: data }, { status: 201 })
+    return createSuccessResponse({ contribution: data  }, 201)
   } catch (error: any) {
-    console.error('Error in POST /api/v1/billing/settlement-contributions:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in POST /api/v1/billing/settlement-contributions:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * GET /api/v1/billing/settlement-contributions
  * Get settlement contributions
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -107,14 +112,15 @@ export async function GET(request: NextRequest) {
     const { data, error } = await query
 
     if (error) {
-      console.error('Error fetching settlement contributions:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching settlement contributions:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ contributions: data || [] })
+    return createSuccessResponse({ contributions: data || []  })
   } catch (error: any) {
-    console.error('Error in GET /api/v1/billing/settlement-contributions:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error in GET /api/v1/billing/settlement-contributions:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

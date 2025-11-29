@@ -10,12 +10,12 @@ const { glob } = require('glob')
 
 // Table name mappings (old → new)
 const TABLE_MAPPINGS = {
-  'leads': 'sales_leads',
+  'sales_leads': 'sales_leads',
   'appointments': 'tenant_appointments',
-  'tasks': 'system_tasks',
-  'subscriptions': 'pricing_subscriptions',
-  'timesheet_entries': 'system_timesheet_entries',
-  'usage_events': 'billing_usage_events',
+  'system_tasks': 'system_tasks',
+  'pricing_subscriptions': 'pricing_subscriptions',
+  'system_timesheet_entries': 'system_timesheet_entries',
+  'billing_usage_events': 'billing_usage_events',
   'module_llm_config': 'system_module_llm_config',
   'module_llm_responses': 'system_module_llm_responses',
   'security_llm_threat_events': 'system_security_llm_threat_events',

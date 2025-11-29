@@ -1,9 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getWebSocketServer } from '@/lib/websocket/server'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 // GET /api/v1/team-chat/channels/[channel_id]/messages - Get channel messages
-export async function GET(
+const querySchema = z.object({
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+});
+
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -44,13 +54,18 @@ export async function GET(
 
     return NextResponse.json({ messages: (messages || []).reverse() }) // Reverse to show oldest first
   } catch (error: any) {
-    console.error('Error fetching messages:', error)
+    logger.error('Error fetching messages:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }
 
 // POST /api/v1/team-chat/channels/[channel_id]/messages - Send message
-export async function POST(
+const bodySchema = z.object({
+  // Basic validation - refine as needed
+});
+
+export const POST = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { channel_id: string } }
 ) {
@@ -109,7 +124,7 @@ export async function POST(
 
     return NextResponse.json({ message }, { status: 201 })
   } catch (error: any) {
-    console.error('Error sending message:', error)
+    logger.error('Error sending message:', error)
     return NextResponse.json({ error: error.message }, { status: 500 })
   }
 }

@@ -4,6 +4,9 @@
   "description": "TrueVow SaaS Administration Dashboard - Internal tenant management and billing platform",
   "private": true,
   "scripts": {
+    "migrate:security": "node scripts/run-security-migrations.js",
+    "migrate:all-pending": "node scripts/run-all-pending-migrations.js",
+    "migrate:all": "node scripts/run-all-migrations-complete.js",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -29,7 +32,20 @@
     "migrations:list": "node scripts/run-all-migrations.js list",
     "migrations:run": "node scripts/run-all-migrations.js run",
     "migrations:verify": "node scripts/verify-migrations-executed.js",
-    "ingest-faq": "tsx scripts/ingest-faq-to-rag.ts"
+    "ingest-faq": "tsx scripts/ingest-faq-to-rag.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:functional": "node scripts/run-functional-tests.js",
+    "test:performance": "node tests/performance/run-performance-tests.js",
+    "test:performance:load": "node tests/performance/performance-test-suite.js",
+    "test:performance:k6": "node tests/performance/run-tests.js",
+    "security:audit": "node scripts/security-audit.js",
+    "migrate:routes": "node scripts/automated-route-migration.js",
+    "fix:auth": "node scripts/fix-authentication-batch.js",
+    "fix:validation": "node scripts/add-validation-batch.js",
+    "fix:todos": "node scripts/fix-all-todos.js",
+    "create:tests": "node scripts/create-comprehensive-tests.js"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
@@ -48,15 +64,21 @@
     "react-hook-form": "^7.49.2",
     "recharts": "^2.10.3",
     "stripe": "^14.9.0",
-    "tailwind-merge": "^2.2.0"
+    "tailwind-merge": "^2.2.0",
+    "zod": "^4.1.13"
   },
   "devDependencies": {
+    "@jest/globals": "^30.2.0",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.10.5",
     "@types/react": "^18.2.45",
     "autoprefixer": "^10.4.16",
     "dotenv": "^16.3.1",
+    "glob": "^13.0.0",
+    "jest": "^30.2.0",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.3.6",
+    "ts-jest": "^29.4.5",
     "typescript": "^5.3.3"
   },
   "engines": {

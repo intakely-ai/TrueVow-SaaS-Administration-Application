@@ -3,6 +3,9 @@ import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { GoogleCalendarClient } from '@/lib/integrations/calendar/googleCalendar'
 import { OutlookCalendarClient } from '@/lib/integrations/calendar/outlookCalendar'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/calendar/events
@@ -112,7 +115,7 @@ export async function POST(request: NextRequest) {
       meet_link: meetLink,
     })
   } catch (error: any) {
-    console.error('Error creating calendar event:', error)
+    logger.error('Error creating calendar event:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

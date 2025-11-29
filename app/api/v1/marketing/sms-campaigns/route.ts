@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/marketing/sms-campaigns
  * Get all SMS campaigns
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const searchParams = request.nextUrl.searchParams
@@ -29,26 +35,28 @@ export async function GET(request: NextRequest) {
     const { data: campaigns, error } = await query
 
     if (error) {
-      console.error('Error fetching SMS campaigns:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching SMS campaigns:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ campaigns: campaigns || [] })
+    return createSuccessResponse({ campaigns: campaigns || []  })
   } catch (error: any) {
-    console.error('Error fetching SMS campaigns:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching SMS campaigns:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/marketing/sms-campaigns
  * Create a new SMS campaign
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -61,10 +69,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!campaign_name || !message) {
-      return NextResponse.json(
-        { error: 'campaign_name and message are required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('campaign_name and message are required')
     }
 
     const { data: campaign, error } = await adminSupabase
@@ -81,14 +86,15 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (error) {
-      console.error('Error creating SMS campaign:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error creating SMS campaign:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ campaign }, { status: 201 })
+    return createSuccessResponse({ campaign  }, 201)
   } catch (error: any) {
-    console.error('Error creating SMS campaign:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error creating SMS campaign:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

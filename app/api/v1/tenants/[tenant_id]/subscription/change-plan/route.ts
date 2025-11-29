@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/tenants/[tenant_id]/subscription/change-plan
@@ -78,7 +81,7 @@ export async function POST(
         .eq('subscription_id', currentSubscription.subscription_id)
 
       if (updateError) {
-        console.error('Error updating subscription:', updateError)
+        logger.error('Error updating subscription:', updateError)
         return NextResponse.json({ error: updateError.message }, { status: 500 })
       }
     } else {
@@ -95,7 +98,7 @@ export async function POST(
         .eq('subscription_id', currentSubscription.subscription_id)
 
       if (updateError) {
-        console.error('Error scheduling plan change:', updateError)
+        logger.error('Error scheduling plan change:', updateError)
         return NextResponse.json({ error: updateError.message }, { status: 500 })
       }
     }
@@ -119,7 +122,7 @@ export async function POST(
         : 'Plan change scheduled for end of billing cycle',
     })
   } catch (error: any) {
-    console.error('Error changing plan:', error)
+    logger.error('Error changing plan:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

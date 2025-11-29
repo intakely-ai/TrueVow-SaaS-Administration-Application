@@ -1,0 +1,227 @@
+# 🗄️ Database Migration Rules - TrueVow SaaS Administration
+
+**Created:** 2025-01-19  
+**Status:** ✅ **ACTIVE RULE**
+
+---
+
+## 📋 RULE: Table Creation Requirement
+
+### **CRITICAL RULE:**
+**When creating database migrations, the AI agent MUST:**
+1. ✅ Create the SQL migration file
+2. ✅ **ACTUALLY EXECUTE the migration to create tables in the database**
+3. ✅ Verify tables were created successfully
+4. ✅ Follow the table prefix taxonomy
+
+**❌ FORBIDDEN:**
+- Creating migration files without executing them
+- Leaving tables undefined in the database
+- Assuming migrations will be run later
+
+---
+
+## 🏷️ Table Prefix Taxonomy (MANDATORY)
+
+### **Prefix Categories:**
+
+1. **`security_llm_*`** - LLM Security & Guardrails
+   - Examples: `security_llm_threat_events`, `security_llm_remediation_rules`
+   - Use for: Security guardrails, threat detection, remediation
+
+2. **`core_*`** - Core foundational entities
+   - Examples: `core_tenants`, `core_users`, `core_contacts`
+   - Use for: Fundamental entities referenced by many tables
+
+3. **`support_*`** - Customer support, shared inbox, team collaboration
+   - Examples: `support_tickets`, `support_messages`, `support_teams`
+   - Use for: All customer support and team collaboration features
+
+4. **`pricing_*`** - Pricing tiers, subscriptions, plans
+   - Examples: `pricing_tiers`, `pricing_subscriptions`, `pricing_plan_features`
+   - Use for: All pricing and subscription-related tables
+
+5. **`billing_*`** - Invoices, payments, transactions
+   - Examples: `billing_invoices`, `billing_transactions`, `billing_usage_events`
+   - Use for: All billing and payment-related tables
+
+6. **`system_*`** - System-level configuration, audit logs, health checks
+   - Examples: `system_notifications`, `system_audit_log`, `system_health_checks`
+   - Use for: System-level tables that are not tenant-specific
+
+7. **`integration_*`** - Third-party integrations
+   - Examples: `integration_catalog`, `integration_tenant_connections`
+   - Use for: All integration-related tables
+
+8. **`analytics_*`** - Analytics and reporting
+   - Examples: `analytics_platform`, `analytics_channel_usage`
+   - Use for: Analytics and reporting tables
+
+9. **`tenant_*`** - Tenant-specific settings and configuration
+   - Examples: `tenant_settings`, `tenant_notifications`, `tenant_calendar_connections`
+   - Use for: Tenant-specific configuration and settings
+
+10. **`sales_*`** - Sales and business development
+    - Examples: `sales_lead_scores`, `sales_outreach_sequences`
+    - Use for: Sales and business development tables
+
+11. **`config_*`** - System configuration and feature flags
+    - Examples: `config_feature_flags`, `config_tenant_settings`
+    - Use for: System configuration (can overlap with `system_*`)
+
+---
+
+## ✅ Migration Execution Workflow (MANDATORY)
+
+### **Step 1: Create Migration File**
+- Create SQL file in `supabase/migrations/` directory
+- Follow naming convention: `XXX_descriptive_name.sql`
+- Use `CREATE TABLE IF NOT EXISTS` for safety
+- Include indexes, triggers, and comments
+
+### **Step 2: Execute Migration**
+**MUST execute one of these methods:**
+
+**Method A: Supabase Dashboard (Recommended)**
+1. Open Supabase Dashboard → SQL Editor
+2. Copy migration file contents
+3. Paste and execute
+4. Verify success
+
+**Method B: Supabase CLI**
+```bash
+supabase db push
+```
+
+**Method C: Database Connection Script**
+```bash
+node scripts/run-migration.js <migration_file>
+```
+
+### **Step 3: Verify Tables Created**
+**MUST run verification query:**
+```sql
+SELECT table_name 
+FROM information_schema.tables 
+WHERE table_schema = 'public' 
+  AND table_name LIKE '<prefix>_%'
+ORDER BY table_name;
+```
+
+### **Step 4: Document Completion**
+- Update documentation with table names
+- List all tables created
+- Note any dependencies
+
+---
+
+## 🚫 Common Violations (FORBIDDEN)
+
+### **Violation 1: Migration File Only**
+❌ **WRONG:**
+```
+Created migration file: supabase/migrations/040_security_remediation_tables.sql
+Status: Complete
+```
+
+✅ **CORRECT:**
+```
+Created migration file: supabase/migrations/040_security_remediation_tables.sql
+Executed migration: ✅ Tables created in database
+Verified: ✅ 6 tables created successfully
+Status: Complete
+```
+
+### **Violation 2: Wrong Prefix**
+❌ **WRONG:**
+```
+CREATE TABLE IF NOT EXISTS remediation_rules (...)
+```
+
+✅ **CORRECT:**
+```
+CREATE TABLE IF NOT EXISTS security_llm_remediation_rules (...)
+```
+
+### **Violation 3: No Verification**
+❌ **WRONG:**
+```
+Executed migration
+Status: Complete
+```
+
+✅ **CORRECT:**
+```
+Executed migration
+Verified tables:
+- security_llm_remediation_rules ✅
+- security_llm_remediation_actions ✅
+- security_llm_blocked_ips ✅
+Status: Complete
+```
+
+---
+
+## 📝 Checklist for Every Migration
+
+Before marking a migration as "complete", verify:
+
+- [ ] Migration file created with correct prefix
+- [ ] Migration executed in database
+- [ ] Tables verified to exist
+- [ ] Indexes created
+- [ ] Triggers created (if needed)
+- [ ] Foreign keys created (if needed)
+- [ ] Default data inserted (if needed)
+- [ ] Documentation updated
+- [ ] No errors in execution
+
+---
+
+## 🔍 Verification Queries
+
+### **Check All Security Tables:**
+```sql
+SELECT table_name 
+FROM information_schema.tables 
+WHERE table_schema = 'public' 
+  AND table_name LIKE 'security_llm_%'
+ORDER BY table_name;
+```
+
+### **Check Table Structure:**
+```sql
+SELECT 
+    column_name,
+    data_type,
+    is_nullable,
+    column_default
+FROM information_schema.columns
+WHERE table_schema = 'public'
+  AND table_name = 'security_llm_remediation_rules'
+ORDER BY ordinal_position;
+```
+
+### **Check Indexes:**
+```sql
+SELECT 
+    indexname,
+    indexdef
+FROM pg_indexes
+WHERE schemaname = 'public'
+  AND tablename = 'security_llm_remediation_rules';
+```
+
+---
+
+## 📚 Related Documentation
+
+- **Table Prefix Taxonomy:** See main system documentation
+- **Migration Guidelines:** `docs/TABLES_CREATED_SUMMARY.md`
+- **Database Schema:** `supabase/migrations/`
+
+---
+
+**Last Updated:** 2025-01-19  
+**Status:** ✅ **ACTIVE RULE - MUST FOLLOW**
+

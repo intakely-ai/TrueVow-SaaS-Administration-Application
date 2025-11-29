@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import Stripe from 'stripe'
+import { logger } from '@/lib/api/logger';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2024-11-20.acacia',
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
     try {
       event = stripe.webhooks.constructEvent(body, signature, webhookSecret)
     } catch (err: any) {
-      console.error('Webhook signature verification failed:', err.message)
+      logger.error('Webhook signature verification failed:', err.message)
       return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 })
     }
 
@@ -52,12 +53,12 @@ export async function POST(request: NextRequest) {
         await handlePaymentIntentFailed(event.data.object as Stripe.PaymentIntent)
         break
       default:
-        console.log(`Unhandled event type: ${event.type}`)
+        logger.log(`Unhandled event type: ${event.type}`)
     }
 
     return NextResponse.json({ received: true })
   } catch (error: any) {
-    console.error('Error processing webhook:', error)
+    logger.error('Error processing webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -66,7 +67,7 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
   try {
     const tenantId = invoice.metadata?.tenant_id
     if (!tenantId) {
-      console.error('No tenant_id in invoice metadata')
+      logger.error('No tenant_id in invoice metadata')
       return
     }
 
@@ -96,7 +97,7 @@ async function handleInvoicePaymentSucceeded(invoice: Stripe.Invoice) {
       payment_date: new Date().toISOString(),
     })
   } catch (error) {
-    console.error('Error handling invoice payment succeeded:', error)
+    logger.error('Error handling invoice payment succeeded:', error)
   }
 }
 
@@ -113,7 +114,7 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
       })
       .eq('stripe_invoice_id', invoice.id)
   } catch (error) {
-    console.error('Error handling invoice payment failed:', error)
+    logger.error('Error handling invoice payment failed:', error)
   }
 }
 
@@ -134,7 +135,7 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
       })
       .eq('tenant_id', tenantId)
   } catch (error) {
-    console.error('Error handling subscription updated:', error)
+    logger.error('Error handling subscription updated:', error)
   }
 }
 
@@ -152,7 +153,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
       })
       .eq('tenant_id', tenantId)
   } catch (error) {
-    console.error('Error handling subscription deleted:', error)
+    logger.error('Error handling subscription deleted:', error)
   }
 }
 
@@ -162,9 +163,9 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
     if (!tenantId) return
 
     // Payment intent succeeded - invoice webhook will handle the rest
-    console.log(`Payment intent succeeded for tenant ${tenantId}`)
+    logger.log(`Payment intent succeeded for tenant ${tenantId}`)
   } catch (error) {
-    console.error('Error handling payment intent succeeded:', error)
+    logger.error('Error handling payment intent succeeded:', error)
   }
 }
 
@@ -184,7 +185,7 @@ async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
       failure_message: paymentIntent.last_payment_error?.message || 'Payment failed',
     })
   } catch (error) {
-    console.error('Error handling payment intent failed:', error)
+    logger.error('Error handling payment intent failed:', error)
   }
 }
 

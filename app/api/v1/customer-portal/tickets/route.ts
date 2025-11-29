@@ -1,16 +1,22 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import crypto from 'crypto'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/customer-portal/tickets
  * Get customer's tickets (requires session token)
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const authHeader = request.headers.get('authorization')
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return NextResponse.json({ error: 'Missing or invalid authorization header' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Missing or invalid authorization header')
     }
 
     const sessionToken = authHeader.replace('Bearer ', '')
@@ -26,7 +32,7 @@ export async function GET(request: NextRequest) {
       .single()
 
     if (sessionError || !session) {
-      return NextResponse.json({ error: 'Invalid or expired session' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Invalid or expired session')
     }
 
     // Update last activity
@@ -60,14 +66,15 @@ export async function GET(request: NextRequest) {
       .order('created_at', { ascending: false })
 
     if (ticketsError) {
-      console.error('Error fetching tickets:', ticketsError)
-      return NextResponse.json({ error: ticketsError.message }, { status: 500 })
+      logger.error('Error fetching tickets:', ticketsError)
+      throw ApiErrors.INTERNAL_ERROR()
     }
 
-    return NextResponse.json({ tickets: tickets || [] })
+    return createSuccessResponse({ tickets: tickets || []  })
   } catch (error: any) {
-    console.error('Error fetching customer tickets:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching customer tickets:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

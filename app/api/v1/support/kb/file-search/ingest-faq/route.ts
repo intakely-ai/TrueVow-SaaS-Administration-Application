@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { hasPermission, Permissions } from '@/lib/rbac'
 import { GoogleFileSearchClient } from '@/lib/integrations/google/fileSearch'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * POST /api/v1/support/kb/file-search/ingest-faq
@@ -60,7 +63,7 @@ export async function POST(request: NextRequest) {
         : 'FAQ content uploaded. Processing in background.',
     })
   } catch (error: any) {
-    console.error('Error ingesting FAQ:', error)
+    logger.error('Error ingesting FAQ:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

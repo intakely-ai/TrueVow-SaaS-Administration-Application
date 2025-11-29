@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/auth/sso/login/[provider]
  * Initiate SSO login flow (redirects to provider)
  */
-export async function GET(
+const querySchema = z.object({
+  limit: CommonSchemas.pagination.shape.limit,
+  offset: CommonSchemas.pagination.shape.offset,
+});
+
+export const GET = withErrorHandler(
+  withAuth(async (
   request: NextRequest,
   { params }: { params: { provider: string } }
 ) {
@@ -16,7 +26,7 @@ export async function GET(
 
     // Get provider configuration
     const { data: provider, error } = await adminSupabase
-      .from('auth_sso_providers')
+      .from('system_auth_sso_providers')
       .select('*')
       .eq('provider_name', providerName)
       .eq('is_enabled', true)
@@ -61,7 +71,7 @@ export async function GET(
 
     return NextResponse.json({ error: 'Unsupported SSO provider type' }, { status: 400 })
   } catch (error: any) {
-    console.error('Error initiating SSO login:', error)
+    logger.error('Error initiating SSO login:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

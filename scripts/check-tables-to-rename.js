@@ -18,7 +18,7 @@ async function checkTablesToRename() {
       'subscription_plan_features',
       'subscription_history',
       'notifications',
-      'usage_events',
+      'billing_usage_events',
       'pricing_tiers',
       'pricing_subscriptions',
       'pricing_plan_features',
@@ -64,9 +64,9 @@ async function checkTablesToRename() {
     }
     
     // Check usage_events
-    if (existing.includes('usage_events') && existing.includes('billing_usage_events')) {
+    if (existing.includes('billing_usage_events') && existing.includes('billing_usage_events')) {
       console.log('  ℹ️  usage_events and billing_usage_events both exist - need to determine if different purposes')
-    } else if (existing.includes('usage_events') && !existing.includes('billing_usage_events')) {
+    } else if (existing.includes('billing_usage_events') && !existing.includes('billing_usage_events')) {
       console.log('  ⚠️  usage_events → billing_usage_events (standardize to billing_*)')
     }
     

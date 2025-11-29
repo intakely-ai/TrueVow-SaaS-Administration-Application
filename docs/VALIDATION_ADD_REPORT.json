@@ -1,0 +1,514 @@
+{
+  "timestamp": "2025-11-28T21:48:30.632Z",
+  "totalFiles": 126,
+  "results": {
+    "fixed": [],
+    "skipped": [
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\modules\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\team-chat\\channels\\[channel_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tasks\\[task_id]\\dependencies\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tasks\\[task_id]\\time-log\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tasks\\[task_id]\\comments\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\workflows\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\workflows\\templates\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\templates\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\tickets\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\policies\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\metrics\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\initialize\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\escalated\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\escalate\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\portal\\tickets\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\recordings\\reminders\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\on-duty\\schedule\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\search\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\articles\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\email\\send\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\cs-territories\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\calendar\\events\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\calendar\\availability\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\automation-rules\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\analytics\\dashboard\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\ai\\chat\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\ai\\capabilities\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\ai\\analyze\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\security\\remediation\\actions\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\security\\audit\\report\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\qualification\\criteria\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\qualification\\assess\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\provisioning\\workflows\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\provisioning\\start\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\pipeline\\stages\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\pipeline\\automation\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\pipeline\\advance\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\onboarding\\templates\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\onboarding\\start\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\llm\\performance\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\llm\\agents\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\founding-members\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\closing\\activities\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\calendar\\integrations\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\leads\\[lead_id]\\process\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\leads\\[lead_id]\\duplicates\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\leads\\[lead_id]\\assign\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\twilio\\provision\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\twilio\\configure\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\helpscout\\sync\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\email\\test\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\email\\domains\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\providers\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\sync\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\disconnect\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\connections\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\connect\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\usage-pricing-rules\\[rule_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\usage\\invoice-items\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\prepaid\\credits\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\prepaid\\apply\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\outcomes\\tracking\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\billing\\outcomes\\invoices\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\auth\\sso\\providers\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\auth\\2fa\\verify\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\auth\\2fa\\setup\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\auth\\2fa\\disable\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\admin\\users\\[admin_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\admin\\tenant-instances\\provision\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\admin\\health\\run\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\admin\\audit-log\\export\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\time-tracking\\self-reported\\[entry_id]\\reject\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\subscription\\change-plan\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\settings\\voice-ai\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\settings\\notifications\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\calendar\\connections\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\calendar\\assignments\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\team-chat\\channels\\[channel_id]\\members\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\video\\zoom\\meeting\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\tags\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\send-survey\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\participants\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\reply\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\messages\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\escalate\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\collision\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\assign\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\sla\\policies\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\portal\\tickets\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\recordings\\[recording_id]\\export\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\articles\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\articles\\[article_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\file-search\\search\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\file-search\\generate\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\kb\\file-search\\ingest-faq\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\email\\outlook\\parse\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\email\\gmail\\parse\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\ai\\capabilities\\[id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\referrals\\[id]\\convert\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\onboarding\\tasks\\[tenant_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\onboarding\\tasks\\[task_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\sales\\llm\\conversations\\start\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\marketing\\campaigns\\[campaign_id]\\execute\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\oauth\\callback\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\oauth\\authorize\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\auth\\sso\\login\\[provider]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\calendar\\connections\\[connection_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\tenants\\[tenant_id]\\calendar\\assignments\\[assignment_id]\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\reply\\sms\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\reply\\facebook\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\tickets\\[id]\\reply\\chat\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\portal\\tickets\\[id]\\reply\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\support\\portal\\tickets\\[id]\\messages\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\marketing\\outreach\\sequences\\[sequence_id]\\start\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\email\\domains\\[id]\\ip-addresses\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\internal\\mycase\\sync-lead\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\integrations\\crm\\internal\\clio\\sync-lead\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\[message_id]\\reactions\\route.ts",
+        "reason": "Could not add validation automatically"
+      },
+      {
+        "file": "app\\api\\v1\\team-chat\\channels\\[channel_id]\\messages\\[message_id]\\pin\\route.ts",
+        "reason": "Could not add validation automatically"
+      }
+    ],
+    "errors": []
+  }
+}

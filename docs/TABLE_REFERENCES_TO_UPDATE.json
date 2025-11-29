@@ -1,0 +1,2760 @@
+{
+  "summary": {
+    "totalFiles": 129,
+    "totalReferences": 344
+  },
+  "byFile": {
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\billing\\page.tsx": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\billing\\page.tsx",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\new\\page.tsx": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\new\\page.tsx",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\new\\page.tsx",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\support\\sla-check\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\support\\sla-check\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\trials\\expiration-notifications\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\trials\\expiration-notifications\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\usage\\enforce-limits\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\usage\\enforce-limits\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\[id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\[id]\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\health\\run\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\health\\run\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\onboarding\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\onboarding\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\provision\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\provision\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\analytics\\usage-events\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\analytics\\usage-events\\route.ts",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\check-permission\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\check-permission\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\me\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\me\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\login\\[provider]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\login\\[provider]\\route.ts",
+        "oldName": "system_auth_sso_providers",
+        "newName": "system_auth_sso_providers",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\providers\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\providers\\route.ts",
+        "oldName": "system_auth_sso_providers",
+        "newName": "system_auth_sso_providers",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\invoices\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\invoices\\route.ts",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\apply\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\apply\\route.ts",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\credits\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\credits\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\webhook\\route.ts",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\webhook\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\subscriptions\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\subscriptions\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\usage\\invoice-items\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\usage\\invoice-items\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\business-development\\calls\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\business-development\\calls\\webhook\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\calendar\\staff\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\calendar\\staff\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\certificates\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\certificates\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-portal\\auth\\magic-link\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-portal\\auth\\magic-link\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-success\\calls\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-success\\calls\\webhook\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\dashboard\\overview\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\dashboard\\overview\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 4
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\dashboard\\overview\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\connect\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\connect\\route.ts",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\authorize\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\authorize\\route.ts",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\callback\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\callback\\route.ts",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\providers\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\providers\\route.ts",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 4
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\test\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\test\\route.ts",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\configure\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\configure\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\phone\\[phone_number]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\phone\\[phone_number]\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\provision\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\provision\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[id]\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 4
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\marketing\\lead-processing\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\marketing\\lead-processing\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\email\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\email\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\sms\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\sms\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\calls\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\calls\\webhook\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\calls\\webhook\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\founding-members\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\founding-members\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\llm\\conversations\\start\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\llm\\conversations\\start\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\onboarding\\start\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\onboarding\\start\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\pipeline\\advance\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\pipeline\\advance\\route.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\provisioning\\start\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\provisioning\\start\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\auto-assign\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\auto-assign\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\calls\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\calls\\webhook\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\gmail\\parse\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\gmail\\parse\\route.ts",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\outlook\\parse\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\outlook\\parse\\route.ts",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\webhook\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\webhook\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\team-members\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\team-members\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\reply\\chat\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\reply\\chat\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\route.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\route.ts",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\time-log\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\time-log\\route.ts",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 3
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\config\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\config\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\config\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\fsm-script\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\fsm-script\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\modules\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\modules\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\phone-numbers\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\phone-numbers\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 3
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 3
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\change-plan\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\change-plan\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\usage-limits\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\usage-limits\\route.ts",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\entries\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\entries\\route.ts",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\summary\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\summary\\route.ts",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\ModuleAccessToggle.tsx": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\ModuleAccessToggle.tsx",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\TenantStatusToggle.tsx": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\TenantStatusToggle.tsx",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\auth\\permissions.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\auth\\permissions.ts",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\auth\\permissions.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\billing\\taxCalculator.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\billing\\taxCalculator.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\email\\sender.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\email\\sender.ts",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\twilio\\provisioning.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\twilio\\provisioning.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\autoAssignment.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\autoAssignment.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\duplicateDetection.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\duplicateDetection.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 6
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\leadScoring.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\leadScoring.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\queries\\tenants.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\queries\\tenants.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 5
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\rbac.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\rbac.ts",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\guardrails\\contextValidation.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\guardrails\\contextValidation.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timesheet.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timesheet.ts",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timeTracker.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timeTracker.ts",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\monitoringAgent.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\monitoringAgent.ts",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\taskManager.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\taskManager.ts",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 4
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\utils\\tenantClient.ts": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\utils\\tenantClient.ts",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 3
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+        "oldName": "core_user_roles",
+        "newName": "core_user_roles",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+        "oldName": "core_contact_tags",
+        "newName": "core_contact_tags",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+        "oldName": "system_role_permissions",
+        "newName": "system_role_permissions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+        "oldName": "system_report_templates",
+        "newName": "system_report_templates",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+        "oldName": "system_report_runs",
+        "newName": "system_report_runs",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+        "oldName": "config_custom_field_values",
+        "newName": "config_custom_field_values",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-all-table-names.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-all-table-names.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 10
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-all-table-names.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 4
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_user_roles",
+        "newName": "core_user_roles",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "core_contact_tags",
+        "newName": "core_contact_tags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_communications_log",
+        "newName": "system_communications_log",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_staff_availability",
+        "newName": "system_staff_availability",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_organization_teams",
+        "newName": "system_organization_teams",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_role_permissions",
+        "newName": "system_role_permissions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_report_templates",
+        "newName": "system_report_templates",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "system_report_runs",
+        "newName": "system_report_runs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "integration_api_keys",
+        "newName": "integration_api_keys",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "integration_webhooks",
+        "newName": "integration_webhooks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "integration_webhook_logs",
+        "newName": "integration_webhook_logs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "billing_payment_methods",
+        "newName": "billing_payment_methods",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "pricing_discount_codes",
+        "newName": "pricing_discount_codes",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "sales_partners",
+        "newName": "sales_partners",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "sales_territories",
+        "newName": "sales_territories",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "config_custom_fields",
+        "newName": "config_custom_fields",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "config_custom_field_values",
+        "newName": "config_custom_field_values",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "analytics_platform",
+        "newName": "analytics_platform",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+        "oldName": "tenant_customer_success_metrics",
+        "newName": "tenant_customer_success_metrics",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-core-tenants-schema.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-core-tenants-schema.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-migration-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-migration-tables.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-migration-tables.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "integration_api_keys",
+        "newName": "integration_api_keys",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "integration_webhooks",
+        "newName": "integration_webhooks",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "integration_webhook_logs",
+        "newName": "integration_webhook_logs",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "billing_payment_methods",
+        "newName": "billing_payment_methods",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+        "oldName": "analytics_platform",
+        "newName": "analytics_platform",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "system_communications_log",
+        "newName": "system_communications_log",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "system_organization_teams",
+        "newName": "system_organization_teams",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "sales_partners",
+        "newName": "sales_partners",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "sales_territories",
+        "newName": "sales_territories",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "config_custom_fields",
+        "newName": "config_custom_fields",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+        "oldName": "tenant_customer_success_metrics",
+        "newName": "tenant_customer_success_metrics",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "system_communications_log",
+        "newName": "system_communications_log",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "system_staff_availability",
+        "newName": "system_staff_availability",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "system_organization_teams",
+        "newName": "system_organization_teams",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "sales_partners",
+        "newName": "sales_partners",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "sales_territories",
+        "newName": "sales_territories",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "config_custom_fields",
+        "newName": "config_custom_fields",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+        "oldName": "tenant_customer_success_metrics",
+        "newName": "tenant_customer_success_metrics",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tables-to-rename.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tables-to-rename.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 6
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tables-to-rename.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 3
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tenants-references.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tenants-references.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 11
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 4
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\deploy-saas-admin-schema.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\deploy-saas-admin-schema.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_user_roles",
+        "newName": "core_user_roles",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "core_contact_tags",
+        "newName": "core_contact_tags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_communications_log",
+        "newName": "system_communications_log",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_staff_availability",
+        "newName": "system_staff_availability",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_organization_teams",
+        "newName": "system_organization_teams",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_role_permissions",
+        "newName": "system_role_permissions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_report_templates",
+        "newName": "system_report_templates",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_report_runs",
+        "newName": "system_report_runs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_auth_2fa_verification_attempts",
+        "newName": "system_auth_2fa_verification_attempts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_auth_sso_providers",
+        "newName": "system_auth_sso_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_auth_sso_sessions",
+        "newName": "system_auth_sso_sessions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_auth_sso_user_mappings",
+        "newName": "system_auth_sso_user_mappings",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_auth_two_factor",
+        "newName": "system_auth_two_factor",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_has_contact_id",
+        "newName": "system_has_contact_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_has_id",
+        "newName": "system_has_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_has_practice_area_id",
+        "newName": "system_has_practice_area_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "system_has_source_id",
+        "newName": "system_has_source_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "integration_api_keys",
+        "newName": "integration_api_keys",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "integration_webhooks",
+        "newName": "integration_webhooks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "integration_webhook_logs",
+        "newName": "integration_webhook_logs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "billing_payment_methods",
+        "newName": "billing_payment_methods",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "pricing_discount_codes",
+        "newName": "pricing_discount_codes",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "sales_partners",
+        "newName": "sales_partners",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "sales_territories",
+        "newName": "sales_territories",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "config_custom_fields",
+        "newName": "config_custom_fields",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "config_custom_field_values",
+        "newName": "config_custom_field_values",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "analytics_platform",
+        "newName": "analytics_platform",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+        "oldName": "tenant_customer_success_metrics",
+        "newName": "tenant_customer_success_metrics",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+        "oldName": "system_has_contact_id",
+        "newName": "system_has_contact_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+        "oldName": "system_has_id",
+        "newName": "system_has_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+        "oldName": "system_has_practice_area_id",
+        "newName": "system_has_practice_area_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+        "oldName": "system_has_source_id",
+        "newName": "system_has_source_id",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-redundant-tenants.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-redundant-tenants.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 8
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_auth_2fa_verification_attempts",
+        "newName": "system_auth_2fa_verification_attempts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_auth_sso_providers",
+        "newName": "system_auth_sso_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_auth_sso_sessions",
+        "newName": "system_auth_sso_sessions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_auth_sso_user_mappings",
+        "newName": "system_auth_sso_user_mappings",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_auth_two_factor",
+        "newName": "system_auth_two_factor",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_has_contact_id",
+        "newName": "system_has_contact_id",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_has_id",
+        "newName": "system_has_id",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_has_practice_area_id",
+        "newName": "system_has_practice_area_id",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+        "oldName": "system_has_source_id",
+        "newName": "system_has_source_id",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "core_user_roles",
+        "newName": "core_user_roles",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\inspect-tenant-database.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\inspect-tenant-database.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\test-all-connections.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\test-all-connections.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_contacts",
+        "newName": "core_contacts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_users",
+        "newName": "core_users",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_tenants",
+        "newName": "core_tenants",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_user_roles",
+        "newName": "core_user_roles",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "core_contact_tags",
+        "newName": "core_contact_tags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_communications_log",
+        "newName": "system_communications_log",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_tasks",
+        "newName": "system_tasks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_staff_availability",
+        "newName": "system_staff_availability",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_organization_teams",
+        "newName": "system_organization_teams",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_role_permissions",
+        "newName": "system_role_permissions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_report_templates",
+        "newName": "system_report_templates",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_report_runs",
+        "newName": "system_report_runs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_auth_2fa_verification_attempts",
+        "newName": "system_auth_2fa_verification_attempts",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_auth_sso_providers",
+        "newName": "system_auth_sso_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_auth_sso_sessions",
+        "newName": "system_auth_sso_sessions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_auth_sso_user_mappings",
+        "newName": "system_auth_sso_user_mappings",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_auth_two_factor",
+        "newName": "system_auth_two_factor",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_has_contact_id",
+        "newName": "system_has_contact_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_has_id",
+        "newName": "system_has_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_has_practice_area_id",
+        "newName": "system_has_practice_area_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "system_has_source_id",
+        "newName": "system_has_source_id",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "integration_api_keys",
+        "newName": "integration_api_keys",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "integration_email_providers",
+        "newName": "integration_email_providers",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "integration_webhooks",
+        "newName": "integration_webhooks",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "integration_webhook_logs",
+        "newName": "integration_webhook_logs",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "integration_catalog",
+        "newName": "integration_catalog",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "billing_invoices",
+        "newName": "billing_invoices",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "billing_payment_methods",
+        "newName": "billing_payment_methods",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "billing_transactions",
+        "newName": "billing_transactions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "pricing_subscriptions",
+        "newName": "pricing_subscriptions",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "pricing_discount_codes",
+        "newName": "pricing_discount_codes",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "sales_partners",
+        "newName": "sales_partners",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "sales_territories",
+        "newName": "sales_territories",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "config_custom_fields",
+        "newName": "config_custom_fields",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "config_custom_field_values",
+        "newName": "config_custom_field_values",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "config_feature_flags",
+        "newName": "config_feature_flags",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "analytics_platform",
+        "newName": "analytics_platform",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+        "oldName": "tenant_customer_success_metrics",
+        "newName": "tenant_customer_success_metrics",
+        "matches": 2
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-migrations-executed.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-migrations-executed.js",
+        "oldName": "system_timesheet_entries",
+        "newName": "system_timesheet_entries",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-migrations-executed.js",
+        "oldName": "sales_leads",
+        "newName": "sales_leads",
+        "matches": 1
+      }
+    ],
+    "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js": [
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "core_addresses",
+        "newName": "core_addresses",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "core_contact_tags",
+        "newName": "core_contact_tags",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "system_role_permissions",
+        "newName": "system_role_permissions",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "system_report_templates",
+        "newName": "system_report_templates",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "system_report_runs",
+        "newName": "system_report_runs",
+        "matches": 1
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "billing_usage_events",
+        "newName": "billing_usage_events",
+        "matches": 2
+      },
+      {
+        "file": "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js",
+        "oldName": "config_custom_field_values",
+        "newName": "config_custom_field_values",
+        "matches": 1
+      }
+    ]
+  },
+  "byTable": {
+    "billing_invoices": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\billing\\page.tsx",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\invoices\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\apply\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\deploy-saas-admin-schema.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "core_tenants": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\new\\page.tsx",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\trials\\expiration-notifications\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\usage\\enforce-limits\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\[id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\health\\run\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\onboarding\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\provision\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\prepaid\\credits\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\business-development\\calls\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\certificates\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-portal\\auth\\magic-link\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\customer-success\\calls\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\dashboard\\overview\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\configure\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\phone\\[phone_number]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\twilio\\provision\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\email\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\notifications\\sms\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\calls\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\onboarding\\start\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\provisioning\\start\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\calls\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\reply\\chat\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\config\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\fsm-script\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\phone-numbers\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\TenantStatusToggle.tsx",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\auth\\permissions.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\billing\\taxCalculator.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\integrations\\twilio\\provisioning.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\queries\\tenants.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\guardrails\\contextValidation.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\utils\\tenantClient.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-core-tenants-schema.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-migration-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tenants-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-redundant-tenants.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\inspect-tenant-database.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\test-all-connections.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "pricing_subscriptions": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\(dashboard)\\tenants\\new\\page.tsx",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\dunning-workflow\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\billing\\generate-invoices\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\tenants\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\admin\\tenant-instances\\[tenant_id]\\health\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\create-subscription\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\stripe\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\subscriptions\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\billing\\usage\\invoice-items\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\dashboard\\overview\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-booking\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\sync-lead\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\founding-members\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\config\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\modules\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\settings\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\change-plan\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\subscription\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tenants\\[tenant_id]\\usage-limits\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\components\\admin\\ModuleAccessToggle.tsx",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-all-table-names.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-migration-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tables-to-rename.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "core_users": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\cron\\support\\sla-check\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\check-permission\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\me\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\calendar\\staff\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\auto-assign\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\team-members\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\tickets\\[id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\rbac.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "billing_usage_events": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\analytics\\usage-events\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage\\events\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\usage-events\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-all-table-names.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-tables-to-rename.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "system_auth_sso_providers": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\login\\[provider]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\auth\\sso\\providers\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "core_contacts": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\contacts\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\gmail\\parse\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\support\\email\\outlook\\parse\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tags\\usage\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\auth\\permissions.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-redundant-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "integration_catalog": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\connect\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\authorize\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\oauth\\callback\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\providers\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\crm\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "integration_email_providers": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\integrations\\email\\test\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\email\\sender.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "sales_leads": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\convert-to-tenant\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\leads\\[lead_id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\marketing\\lead-processing\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\calls\\webhook\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\llm\\conversations\\start\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\sales\\pipeline\\advance\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\autoAssignment.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\duplicateDetection.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\leadScoring.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\automation\\welcomeSequences.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\marketing\\outreach\\sequenceAutomation.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-migrations-executed.js"
+    ],
+    "system_tasks": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\tasks\\[task_id]\\time-log\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\monitoringAgent.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\tasks\\taskManager.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_timesheet_entries": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\entries\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\app\\api\\v1\\timesheet\\summary\\route.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timesheet.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\lib\\security\\timeTracking\\timeTracker.ts",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-migrations-executed.js"
+    ],
+    "core_user_roles": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\analyze-tenant-schema-for-migration.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "core_contact_tags": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "system_role_permissions": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "system_report_templates": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "system_report_runs": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "config_custom_field_values": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-additional-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "core_addresses": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-saas-admin-vs-tenant.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\verify-table-names.js"
+    ],
+    "system_communications_log": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_staff_availability": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_organization_teams": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "integration_api_keys": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "integration_webhooks": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "integration_webhook_logs": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "billing_payment_methods": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "billing_transactions": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "pricing_discount_codes": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "sales_partners": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "sales_territories": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "config_custom_fields": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "config_feature_flags": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\compare-schemas.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\detailed-field-comparison.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\identify-actually-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "analytics_platform": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-early-phase-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "tenant_customer_success_metrics": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-and-fix-all-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-missing-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\check-phase2-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_auth_2fa_verification_attempts": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_auth_sso_sessions": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_auth_sso_user_mappings": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_auth_two_factor": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_has_contact_id": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_has_id": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_has_practice_area_id": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ],
+    "system_has_source_id": [
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\find-all-table-references.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-last-4-has-tables.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\fix-remaining-9-violations.js",
+      "C:\\Users\\yasha\\OneDrive\\Documents\\TrueVow\\Cursor\\2025-TrueVow-SaaS-Administration\\scripts\\update-all-script-references.js"
+    ]
+  }
+}

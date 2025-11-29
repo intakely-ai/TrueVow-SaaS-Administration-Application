@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/v1/support/webhooks/form
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (ticketError) {
-      console.error('Error creating ticket from form:', ticketError)
+      logger.error('Error creating ticket from form:', ticketError)
       return NextResponse.json({ error: ticketError.message }, { status: 500 })
     }
 
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
       .single()
 
     if (messageError) {
-      console.error('Error creating form message:', messageError)
+      logger.error('Error creating form message:', messageError)
       return NextResponse.json({ error: messageError.message }, { status: 500 })
     }
 
@@ -79,7 +80,7 @@ export async function POST(request: NextRequest) {
       message_id: message.message_id 
     })
   } catch (error: any) {
-    console.error('Error processing form webhook:', error)
+    logger.error('Error processing form webhook:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

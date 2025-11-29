@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { formatCurrency } from '@/lib/utils/formatters'
+import { logger } from '@/lib/api/logger';
 
 /**
  * POST /api/cron/billing/dunning-workflow
@@ -44,7 +45,7 @@ export async function POST(request: NextRequest) {
       .order('next_billing_date', { ascending: true })
 
     if (subError) {
-      console.error('Error fetching past_due subscriptions:', subError)
+      logger.error('Error fetching past_due subscriptions:', subError)
       return NextResponse.json({ error: subError.message }, { status: 500 })
     }
 
@@ -63,7 +64,7 @@ export async function POST(request: NextRequest) {
         const invoice = subscription.billing_invoices?.[0]
 
         if (!invoice) {
-          console.warn(`No invoice found for subscription ${subscription.subscription_id}`)
+          logger.warn(`No invoice found for subscription ${subscription.subscription_id}`)
           continue
         }
 
@@ -120,7 +121,7 @@ export async function POST(request: NextRequest) {
             const stripeSecretKey = process.env.STRIPE_SECRET_KEY
 
             if (!stripeSecretKey) {
-              console.error('STRIPE_SECRET_KEY not configured')
+              logger.error('STRIPE_SECRET_KEY not configured')
               errors.push(`Subscription ${subscription.subscription_id}: Stripe not configured`)
               continue
             }
@@ -222,7 +223,7 @@ export async function POST(request: NextRequest) {
 
             retriesAttempted.push(subscription.subscription_id)
           } catch (stripeError: any) {
-            console.error(`Stripe retry error for subscription ${subscription.subscription_id}:`, stripeError)
+            logger.error(`Stripe retry error for subscription ${subscription.subscription_id}:`, { stripeError })
             errors.push(`Subscription ${subscription.subscription_id}: Stripe error - ${stripeError.message}`)
           }
         } else if (daysPastDue > 0 && daysPastDue < suspendDay && !retryDays.includes(daysPastDue)) {
@@ -239,7 +240,7 @@ export async function POST(request: NextRequest) {
           } as any)
         }
       } catch (error: any) {
-        console.error(`Error processing subscription ${subscription.subscription_id}:`, error)
+        logger.error(`Error processing subscription ${subscription.subscription_id}:`, { error })
         errors.push(`Subscription ${subscription.subscription_id}: ${error.message}`)
       }
     }
@@ -253,7 +254,7 @@ export async function POST(request: NextRequest) {
       errors: errors.length > 0 ? errors : undefined,
     })
   } catch (error: any) {
-    console.error('Error in dunning workflow job:', error)
+    logger.error('Error in dunning workflow job:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

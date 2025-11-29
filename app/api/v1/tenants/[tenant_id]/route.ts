@@ -1,19 +1,26 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/tenants/[tenant_id]
  * Get a single tenant with full details
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data: tenant, error } = await adminSupabase
@@ -24,7 +31,7 @@ export async function GET(
       .single()
 
     if (error || !tenant) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
     // Fetch subscription
@@ -65,8 +72,8 @@ export async function GET(
       },
     })
   } catch (error: any) {
-    console.error('Error fetching tenant:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching tenant:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -74,14 +81,16 @@ export async function GET(
  * PUT /api/v1/tenants/[tenant_id]
  * Update a tenant
  */
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -130,14 +139,14 @@ export async function PUT(
       .single()
 
     if (error) {
-      console.error('Error updating tenant:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error updating tenant:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ tenant })
+    return createSuccessResponse({ tenant  })
   } catch (error: any) {
-    console.error('Error updating tenant:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error updating tenant:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
@@ -145,14 +154,16 @@ export async function PUT(
  * DELETE /api/v1/tenants/[tenant_id]
  * Soft delete a tenant
  */
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { tenant_id: string } }
+export const DELETE = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { tenant_id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { error } = await adminSupabase
@@ -165,14 +176,14 @@ export async function DELETE(
       .eq('tenant_id', params.tenant_id)
 
     if (error) {
-      console.error('Error deleting tenant:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error deleting tenant:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ success: true })
+    return createSuccessResponse({ success: true  })
   } catch (error: any) {
-    console.error('Error deleting tenant:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error deleting tenant:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

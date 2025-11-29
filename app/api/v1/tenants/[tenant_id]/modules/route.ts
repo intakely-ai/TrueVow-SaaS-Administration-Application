@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { validateQuery, validateBody, CommonSchemas } from '@/lib/api/validation';
+import { z } from 'zod';
 
 /**
  * GET /api/v1/tenants/[tenant_id]/modules
@@ -93,7 +96,7 @@ export async function GET(
       },
     })
   } catch (error: any) {
-    console.error('Error fetching module access:', error)
+    logger.error('Error fetching module access:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }
@@ -142,7 +145,7 @@ export async function PATCH(
         .eq('setting_id', existing.setting_id)
 
       if (error) {
-        console.error('Error updating module override:', error)
+        logger.error('Error updating module override:', error)
         return NextResponse.json({ error: error.message }, { status: 500 })
       }
     } else {
@@ -161,7 +164,7 @@ export async function PATCH(
         })
 
       if (error) {
-        console.error('Error creating module override:', error)
+        logger.error('Error creating module override:', error)
         return NextResponse.json({ error: error.message }, { status: 500 })
       }
     }
@@ -180,7 +183,7 @@ export async function PATCH(
 
     return NextResponse.json({ success: true, module, enabled })
   } catch (error: any) {
-    console.error('Error updating module access:', error)
+    logger.error('Error updating module access:', error)
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
   }
 }

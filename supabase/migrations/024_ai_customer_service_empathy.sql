@@ -11,7 +11,7 @@
 
 CREATE TABLE IF NOT EXISTS ai_customer_service_config (
     config_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    tenant_id UUID REFERENCES core_tenants(tenant_id) ON DELETE CASCADE,
+    tenant_id VARCHAR(100),
     
     -- AI Settings
     llm_provider VARCHAR(50) DEFAULT 'openai' CHECK (llm_provider IN ('openai', 'anthropic', 'google')),
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS ai_customer_service_config (
     -- Audit
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_by UUID REFERENCES system_admin_users(admin_id)
+    updated_by UUID
 );
 
 CREATE INDEX IF NOT EXISTS idx_ai_customer_service_config_tenant ON ai_customer_service_config(tenant_id);
@@ -60,7 +60,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_customer_service_config_tenant ON ai_customer_
 
 CREATE TABLE IF NOT EXISTS ai_customer_service_capabilities (
     capability_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    tenant_id UUID REFERENCES core_tenants(tenant_id) ON DELETE CASCADE,
+    tenant_id VARCHAR(100),
     
     -- Capability Definition
     capability_name VARCHAR(255) NOT NULL,  -- e.g., "Process refunds", "Answer billing questions"
@@ -108,7 +108,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_capabilities_active ON ai_customer_service_cap
 CREATE TABLE IF NOT EXISTS ai_customer_service_conversations (
     conversation_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     ticket_id UUID REFERENCES support_tickets(ticket_id) ON DELETE CASCADE,
-    tenant_id UUID REFERENCES core_tenants(tenant_id) ON DELETE CASCADE,
+    tenant_id VARCHAR(100),
     
     -- Conversation State
     customer_email VARCHAR(255) NOT NULL,
@@ -203,7 +203,7 @@ CREATE INDEX IF NOT EXISTS idx_ai_responses_sentiment ON ai_customer_service_res
 
 CREATE TABLE IF NOT EXISTS ai_escalation_rules (
     rule_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    tenant_id UUID REFERENCES core_tenants(tenant_id) ON DELETE CASCADE,
+    tenant_id VARCHAR(100),
     
     -- Rule Definition
     rule_name VARCHAR(255) NOT NULL,

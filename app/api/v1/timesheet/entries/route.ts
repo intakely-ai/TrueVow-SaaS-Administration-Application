@@ -1,6 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * GET /api/v1/timesheet/entries
@@ -8,11 +13,12 @@ import { getCurrentUser } from '@/lib/auth'
  * 
  * Tenant App sends timesheet data here for centralized tracking
  */
-export async function GET(request: NextRequest) {
-  try {
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { searchParams } = new URL(request.url)
@@ -22,7 +28,7 @@ export async function GET(request: NextRequest) {
     const endDate = searchParams.get('end_date')
 
     if (!tenantId) {
-      return NextResponse.json({ error: 'Missing tenant_id' }, { status: 400 })
+      throw ApiErrors.BAD_REQUEST('Missing tenant_id')
     }
 
     let query = adminSupabase
@@ -47,26 +53,28 @@ export async function GET(request: NextRequest) {
     const { data: entries, error } = await query
 
     if (error) {
-      console.error('Error fetching timesheet entries:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error fetching timesheet entries:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ entries: entries || [] })
+    return createSuccessResponse({ entries: entries || []  })
   } catch (error: any) {
-    console.error('Error fetching timesheet entries:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error fetching timesheet entries:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 
 /**
  * POST /api/v1/timesheet/entries
  * Create/update timesheet entry (from Tenant App)
  */
-export async function POST(request: NextRequest) {
-  try {
+export const POST = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -87,10 +95,7 @@ export async function POST(request: NextRequest) {
     } = body
 
     if (!tenant_id || !user_id || !start_time) {
-      return NextResponse.json(
-        { error: 'Missing required fields: tenant_id, user_id, start_time' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('Missing required fields: tenant_id, user_id, start_time')
     }
 
     // Calculate duration if not provided
@@ -129,8 +134,8 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (updateError) {
-        console.error('Error updating timesheet entry:', updateError)
-        return NextResponse.json({ error: updateError.message }, { status: 500 })
+        logger.error('Error updating timesheet entry:', updateError)
+        throw ApiErrors.INTERNAL_ERROR()
       }
 
       entry = updatedEntry
@@ -143,8 +148,8 @@ export async function POST(request: NextRequest) {
         .single()
 
       if (createError) {
-        console.error('Error creating timesheet entry:', createError)
-        return NextResponse.json({ error: createError.message }, { status: 500 })
+        logger.error('Error creating timesheet entry:', createError)
+        throw ApiErrors.INTERNAL_ERROR()
       }
 
       entry = newEntry
@@ -152,8 +157,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ entry }, { status: entry_id ? 200 : 201 })
   } catch (error: any) {
-    console.error('Error saving timesheet entry:', error)
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 })
+    logger.error('Error saving timesheet entry:', error)
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
-}
+  })
+)
 

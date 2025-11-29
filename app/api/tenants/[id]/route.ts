@@ -1,16 +1,23 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { getCurrentUser } from '@/lib/auth'
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { logger } from '@/lib/api/logger'
+import { z } from 'zod'
 
 // GET /api/tenants/[id] - Get tenant by ID
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data, error } = await adminSupabase
@@ -21,28 +28,30 @@ export async function GET(
       .single()
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     if (!data) {
-      return NextResponse.json({ error: 'Tenant not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Tenant not found')
     }
 
-    return NextResponse.json({ data })
+    return createSuccessResponse({ data  })
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
 // PUT /api/tenants/[id] - Update tenant
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const PUT = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const body = await request.json()
@@ -74,24 +83,26 @@ export async function PUT(
       .single()
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ data })
+    return createSuccessResponse({ data  })
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 
 // DELETE /api/tenants/[id] - Soft delete tenant
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const DELETE = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const user = await getCurrentUser()
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+      return ApiErrors.UNAUTHORIZED('Unauthorized')
     }
 
     const { data, error } = await adminSupabase
@@ -106,12 +117,12 @@ export async function DELETE(
       .single()
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
-    return NextResponse.json({ data, message: 'Tenant deleted successfully' })
+    return createSuccessResponse({ data, message: 'Tenant deleted successfully'  })
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    throw ApiErrors.DATABASE_ERROR('Database error', error)
   }
 }
 

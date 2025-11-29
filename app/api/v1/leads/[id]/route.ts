@@ -1,14 +1,21 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { adminSupabase } from '@/lib/supabaseClient'
 import { callTenantAppAPI } from '@/lib/utils/tenantClient'
+import { logger } from '@/lib/api/logger';
+import { withErrorHandler, withAuth } from '@/lib/api/middleware'
+import { ApiErrors, createSuccessResponse, createPaginatedResponse } from '@/lib/api/errors'
+import { validateQuery, validateBody, validateParams, CommonSchemas } from '@/lib/api/validation'
+import { z } from 'zod'
 
 /**
  * PATCH /api/v1/leads/[id]
  * Update a lead (especially stage)
  */
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const PATCH = withErrorHandler(
+  withAuth(async (request: NextRequest, context?: { params: any }) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const body = await request.json()
@@ -55,18 +62,18 @@ export async function PATCH(
       .single()
 
     if (error) {
-      console.error('Error updating lead:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logger.error('Error updating lead:', error)
+      throw ApiErrors.DATABASE_ERROR('Database error', error)
     }
 
     if (!data) {
-      return NextResponse.json({ error: 'Lead not found' }, { status: 404 })
+      throw ApiErrors.NOT_FOUND('Lead not found')
     }
 
-    return NextResponse.json({ lead: data })
+    return createSuccessResponse({ lead: data  })
   } catch (error: any) {
-    console.error('Unexpected error in PATCH /api/v1/leads/[id]:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in PATCH /api/v1/leads/[id]:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
 }
 
@@ -76,9 +83,11 @@ export async function PATCH(
  * 
  * Fetches from Tenant App database
  */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { id: string } }
+export const GET = withErrorHandler(
+  withAuth(async (request: NextRequest) => {
+params
+  })
+): { params: { id: string } }
 ) {
   try {
     const leadId = params.id
@@ -86,10 +95,7 @@ export async function GET(
     const tenantId = searchParams.get('tenant_id')
 
     if (!tenantId) {
-      return NextResponse.json(
-        { error: 'tenant_id query parameter is required' },
-        { status: 400 }
-      )
+      throw ApiErrors.BAD_REQUEST('tenant_id query parameter is required')
     }
 
     // Fetch from Tenant App
@@ -106,10 +112,10 @@ export async function GET(
       )
     }
 
-    return NextResponse.json({ lead: result.data?.lead })
+    return createSuccessResponse({ lead: result.data?.lead  })
   } catch (error: any) {
-    console.error('Unexpected error in GET /api/v1/leads/[id]:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    logger.error('Unexpected error in GET /api/v1/leads/[id]:', error)
+    throw ApiErrors.INTERNAL_ERROR()
   }
 }
 

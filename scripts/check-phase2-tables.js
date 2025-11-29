@@ -19,37 +19,37 @@ async function checkPhase2Tables() {
       'marketing_sms_campaigns',
       
       // Partners
-      'partners',
+      'sales_partners',
       'affiliates',
-      'territories',
+      'sales_territories',
       
       // Customer Success
-      'customer_success_metrics',
+      'tenant_customer_success_metrics',
       
       // Calendar (already checked in migration 015)
       'tenant_calendar_assignments',
       'tenant_calendar_connections',
       'tenant_calendar_sync_settings',
       'appointments',
-      'staff_availability',
+      'system_staff_availability',
       
       // Billing
       'billing_discounts',
       'billing_disputes',
       
       // Communications
-      'communications_log',
+      'system_communications_log',
       
       // Tasks & Notifications
-      'tasks',
+      'system_tasks',
       'notifications', // Should be system_notifications
       
       // Tags & Custom Fields
       'tags',
-      'custom_fields',
+      'config_custom_fields',
       
       // Organization
-      'organization_teams',
+      'system_organization_teams',
       
       // System Admin
       'system_admin_roles',
@@ -86,15 +86,15 @@ async function checkPhase2Tables() {
           suggestion = 'system_notifications'
         } else if (t.startsWith('marketing_')) {
           // Already has prefix
-        } else if (t === 'partners' || t === 'affiliates' || t === 'territories') {
+        } else if (t === 'sales_partners' || t === 'affiliates' || t === 'sales_territories') {
           suggestion = `referral_${t}` // Check if referral_* prefix is used
-        } else if (t === 'tasks') {
+        } else if (t === 'system_tasks') {
           suggestion = 'support_tasks' // Or system_tasks
         } else if (t === 'tags') {
           suggestion = 'system_tags' // Or support_tags
-        } else if (t === 'custom_fields') {
+        } else if (t === 'config_custom_fields') {
           // Already correct
-        } else if (t === 'organization_teams') {
+        } else if (t === 'system_organization_teams') {
           suggestion = 'system_teams' // Or tenant_teams
         }
         
